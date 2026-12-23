@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPage, md } from '../../lib/content';
+import { langPaths, ui, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const page = await getPage('legal', lang);
+---
+<Base lang={lang} path="legal" title={`${page.title} | ${ui[lang].name}`}>
+  <article class="law"><h1>{page.title}</h1><div set:html={md(page.text)} /></article>
+</Base>

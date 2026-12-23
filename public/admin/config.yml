@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: pen-and-paper-47/arthandler-website
+  branch: main
+
+site_url: https://www.arthandler.online
+logo:
+  src: /favicon.svg
+
+media_folder: /src/assets/site
+public_folder: /src/assets/site
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      # Любое загруженное фото (JPG, PNG, HEIC) становится WebP не больше 2400 пикселей по длинной стороне
+      transformations: &compress
+        raster_image: { format: webp, quality: 86, width: 2400, height: 2400 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+i18n:
+  structure: single_file
+  locales: [en, ru]
+  default_locale: en
+
+collections:
+  - name: projects
+    label: Проекты
+    label_singular: Проект
+    description: Порядок в списке — это порядок на сайте. Меняется кнопкой «Изменить порядок».
+    icon: gallery_thumbnail
+    folder: /src/content/projects
+    extension: yml
+    format: yaml
+    create: true
+    reorder: true
+    i18n: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    preview_path: projects/{{slug}}
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Название, widget: string, i18n: true, required: [en], hint: Английское название обязательно — из него получается адрес страницы. }
+      - name: photos
+        label: Фото
+        widget: image
+        multiple: true
+        required: false
+        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на странице, обложкой она не становится.'
+        media_folder: /src/assets/projects
+        public_folder: /src/assets/projects
+        # Имя файла = имя проекта + случайный хвост, чтобы IMG_0001.jpg из разных проектов не перепутались
+        media_libraries: { default: { config: { filename_template: '{{slug}}-{{uuid_short}}', transformations: *compress } } }
+      - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Full production, default_localized: { ru: Полный производственный цикл } }
+      - { name: text, label: Описание, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
+      - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина».' }
+      - { name: wall, label: Цвет стены, widget: color, required: false, default: '#e5dbcf', hint: Фон вокруг фотографий проекта. Цвет надписей подберётся сам. }
+      - { name: year, label: Год, widget: string, required: false }
+      - name: videos
+        label: Видео с YouTube
+        label_singular: Видео
+        widget: list
+        required: false
+        fields:
+          - { name: url, label: Ссылка на видео, widget: string }
+          - { name: poster, label: Кадр-обложка, widget: image, required: false, media_folder: /src/assets/projects, public_folder: /src/assets/projects }
+
+singletons:
+  - name: home
+    label: Главная
+    icon: home
+    file: /src/content/site/home.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: greeting, label: Приветствие, widget: string, i18n: true }
+      - { name: lead, label: Подзаголовок, widget: string, i18n: true }
+      - { name: featured, label: Проекты на главной, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false }
+      - { name: portrait, label: Портрет, widget: image, required: false }
+      - { name: name, label: Имя, widget: string, i18n: true }
+      - { name: position, label: Должность, widget: string, i18n: true }
+      - { name: about, label: О себе, widget: richtext, i18n: true, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
+      - { name: seo, label: Описание для Google, widget: text, i18n: true, required: false }
+  - name: projects_page
+    label: Страница «Проекты»
+    icon: view_list
+    file: /src/content/site/projects.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: intro, label: Вступление, widget: text, i18n: true, required: false }
+      - { name: seo, label: Описание для Google, widget: text, i18n: true, required: false }
+  - name: resume
+    label: Резюме
+    icon: badge
+    file: /src/content/site/resume.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: cv, label: Файл резюме (PDF), widget: file, i18n: true, required: false, media_folder: /public/files, public_folder: /files }
+      - name: experience
+        label: Опыт
+        label_singular: Место работы
+        widget: list
+        i18n: true
+        required: false
+        summary: '{{fields.years}}, {{fields.place}}'
+        fields: &entry
+          - { name: years, label: Годы, widget: string, i18n: true }
+          - { name: position, label: Должность или специальность, widget: string, i18n: true }
+          - { name: place, label: Место, widget: string, i18n: true, required: false }
+          - { name: link, label: Ссылка, widget: string, i18n: true, required: false }
+          - { name: text, label: Описание, widget: text, i18n: true, required: false }
+      - name: education
+        label: Образование
+        label_singular: Место учёбы
+        widget: list
+        i18n: true
+        required: false
+        summary: '{{fields.years}}, {{fields.place}}'
+        fields: *entry
+      - { name: skills, label: Навыки, widget: list, i18n: true, required: false }
+      - { name: languages, label: Языки, widget: list, i18n: true, required: false }
+  - name: contact
+    label: Контакты и форма
+    icon: mail
+    file: /src/content/site/contact.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Заголовок, widget: string, i18n: true }
+      - { name: phone, label: Телефон, widget: string }
+      - { name: email, label: Почта, widget: string }
+      - { name: calendly, label: Ссылка на Calendly, widget: string, required: false }
+      - { name: linkedin, label: LinkedIn, widget: string, required: false }
+      - { name: facebook, label: Facebook, widget: string, required: false }
+      - { name: instagram, label: Instagram, widget: string, required: false }
+      - { name: form_key, label: Ключ Web3Forms, widget: string, required: false, hint: 'Бесплатный ключ с web3forms.com. Пока его нет, форма открывает почтовую программу посетителя.' }
+      - { name: thanks, label: Ответ после отправки формы, widget: string, i18n: true, required: false }
+      - { name: privacy, label: Политика конфиденциальности (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
+  - name: legal
+    label: Правовая информация
+    icon: gavel
+    file: /src/content/site/legal.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Заголовок, widget: string, i18n: true }
+      - { name: text, label: Текст, widget: richtext, i18n: true, modes: [rich_text], editor_components: [] }

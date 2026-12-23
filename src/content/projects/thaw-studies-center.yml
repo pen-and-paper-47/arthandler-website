@@ -1,0 +1,39 @@
+en:
+  title: Thaw Studies Center
+  role: Full production
+  photos:
+  - /src/assets/projects/thaw-studies-center-01.webp
+  - /src/assets/projects/thaw-studies-center-02.webp
+  - /src/assets/projects/thaw-studies-center-03.webp
+  - /src/assets/projects/thaw-studies-center-04.webp
+  - /src/assets/projects/thaw-studies-center-05.webp
+  - /src/assets/projects/thaw-studies-center-06.webp
+  - /src/assets/projects/thaw-studies-center-07.webp
+  - /src/assets/projects/thaw-studies-center-08.webp
+  - /src/assets/projects/thaw-studies-center-09.webp
+  - /src/assets/projects/thaw-studies-center-10.webp
+  - /src/assets/projects/thaw-studies-center-11.webp
+  - /src/assets/projects/thaw-studies-center-12.webp
+  - /src/assets/projects/thaw-studies-center-13.webp
+  wall: '#c49a72'
+  text: |-
+    The Thaw is the generally accepted name for a period of more relaxed Soviet domestic policy in the 60s.
+
+    For this project I have designed and manufactured a modernist-inspired modular showcase set with many nice custom details. The set served through a series of exhibitions.
+  credits: |-
+    Concept: Cyrill Blagodatskih
+    Technical design: Me
+    Production: Me
+    Manufacturing: Igor Kudryavtsev
+  order: 4
+ru:
+  title: Центр изучения оттепели
+  role: Полный производственный цикл
+  text: |-
+    Оттепель — общепринятое название периода смягчённой советской внутренней политики в 60-е годы.
+
+    Для этого проекта я спроектировал и изготовил модульный набор витрин, вдохновлённый модернистским дизайном 60-х, с множеством приятных кастомных деталей. Набор экспонировался в ряде выставок.
+  credits: |-
+    Концепция: Кирилл Благодатских
+    Технический дизайн: Я
+    Производство: Игорь Кудрявцев

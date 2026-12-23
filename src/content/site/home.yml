@@ -1,0 +1,29 @@
+en:
+  greeting: Hello
+  lead: I am handling art projects
+  featured:
+  - juno-and-avos
+  - sculpture-installation
+  - bronzino-dante
+  - blazar-art-fair
+  - physics-corridor
+  - habitat-for-life
+  - bam-architecture
+  portrait: /src/assets/site/theodor-ivanov.webp
+  name: Theodor Ivanov
+  position: Technical director
+  about: |-
+    Expert in creating a wide range of art objects and exhibition developments. Proven experience in managing projects with budgets up to $3M.
+
+    Handy, smart and empathic.
+  seo: Hello! I am Theodor Ivanov. I perform a seamless production of exhibitions and art objects, gathering technical tasks into a coherent workflow with predictable timing and budget. 10+ years of experience, diverse background in contemporary art and architecture.
+ru:
+  greeting: Привет
+  lead: Я воплощаю арт-проекты
+  name: Теодор Иванов
+  position: Технический директор
+  about: |-
+    Эксперт в создании широкого спектра арт-объектов и выставочной застройки. Подтверждённый опыт управления проектами с бюджетом до 3 миллионов долларов США.
+
+    Умный, быстрый и эмпатичный.
+  seo: Оформление музейных выставок. Целостный рабочий процесс с предсказуемыми сроками и бюджетом. Более 10 лет опыта работы с бюджетами до 3 миллионов долларов. Разносторонний опыт в сфере современного искусства и архитектуры.

@@ -1,0 +1,26 @@
+en:
+  title: Themed space on Blazar art fair
+  role: Full production
+  photos:
+  - /src/assets/projects/blazar-art-fair-01.webp
+  - /src/assets/projects/blazar-art-fair-02.webp
+  - /src/assets/projects/blazar-art-fair-03.webp
+  - /src/assets/projects/blazar-art-fair-04.webp
+  - /src/assets/projects/blazar-art-fair-05.webp
+  wall: '#b8393c'
+  text: My team manufactured a monochrome interior and furnishings with an integrated cafe. The sculptures are courtesy of the authors.
+  credits: |-
+    Artist: Flowgardenz
+    Curator: Julia Yousma
+    Lighting: Anastasia Golovanova
+    Production: Me
+  order: 1
+ru:
+  title: Коралловый зал
+  role: Полный производственный цикл
+  text: Моя команда изготовила кастомизированное пространство с комплектом мебели для кафе. Скульптуры были изготовлены коллективом авторов в рамках проекта.
+  credits: |-
+    Художник: Flowgardenz
+    Куратор: Юлия Юсма
+    Свет: Анастасия Голованова
+    Производство: Я

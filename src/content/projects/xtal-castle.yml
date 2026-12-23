@@ -1,0 +1,25 @@
+en:
+  title: Xtal Castle, HSE Art Gallery
+  role: Full production
+  photos:
+  - /src/assets/projects/xtal-castle-01.webp
+  - /src/assets/projects/xtal-castle-02.webp
+  - /src/assets/projects/xtal-castle-03.webp
+  - /src/assets/projects/xtal-castle-04.webp
+  - /src/assets/projects/xtal-castle-05.webp
+  - /src/assets/projects/xtal-castle-06.webp
+  wall: '#d79a9b'
+  text: It was a small but very enjoyable project.
+  credits: |-
+    Artist: thundergirl_xtal
+    Curators: Julia Yousma, Alexey Ryumin
+    Production: Me
+  order: 10
+ru:
+  title: Xtal Castle, HSE Art Gallery
+  role: Полный производственный цикл
+  text: Это был небольшой, но очень приятный проект.
+  credits: |-
+    Художница: thundergirl_xtal
+    Кураторы: Юлия Юсма, Алексей Рюмин
+    Производство: Я

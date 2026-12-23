@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, langs, ui } from '../lib/i18n';
+const says = { en: ['Nothing hangs here', 'The page was moved or never existed.'], ru: ['Здесь ничего не висит', 'Страницу перенесли, или её никогда не было.'] };
+---
+<Base lang="en" title="404 | Theodor Ivanov" noindex>
+  <script is:inline>
+    // Old Wix addresses go to the projects, an address with a slash at the end goes to the same one without it.
+    const p = location.pathname;
+    if (/^\/(ru\/)?(projects-2|blog|search)(\/|$)/.test(p)) location.replace(p.startsWith('/ru/') ? '/ru/projects' : '/projects');
+    else if (/.\/$/.test(p)) location.replace(p.replace(/\/+$/, '') + location.search + location.hash);
+  </script>
+  <div class="ground pink lost">
+    {langs.map((l) => (
+      <div lang={l}><h1>{says[l][0]}</h1><p>{says[l][1]}</p><p><a class="pill" href={href(l, 'projects')}>{ui[l].allProjects}</a></p></div>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+en:
+  title: Bronzino — Allegorical Portrait of Dante
+  role: Full production
+  photos:
+  - /src/assets/projects/bronzino-dante-01.webp
+  - /src/assets/projects/bronzino-dante-02.webp
+  - /src/assets/projects/bronzino-dante-03.webp
+  - /src/assets/projects/bronzino-dante-04.webp
+  - /src/assets/projects/bronzino-dante-05.webp
+  - /src/assets/projects/bronzino-dante-06.webp
+  - /src/assets/projects/bronzino-dante-07.webp
+  - /src/assets/projects/bronzino-dante-08.webp
+  wall: '#6e1019'
+  text: |-
+    I made some modest but elegant display cases for vintage books and Renaissance portraiture. Tidy accents are given here by layered vinyl applications with different textures, and the graphics are authentically printed directly onto the walls.
+
+    All the enclosures were produced and maintained within the requirements of preventive conservation.
+  credits: |-
+    Artist: Agnolo Bronzino
+    Curator: Viktoria Markowa
+    Architect: Anna Kamenskih
+    Production: Me
+  order: 5
+ru:
+  title: Бронзино — Аллегорический портрет Данте
+  role: Полный производственный цикл
+  text: |-
+    Я сделал несколько скромных, но элегантных витрин для старинных книг и портрета эпохи Возрождения кисти Бронзино. Аккуратные акценты здесь расставлены многослойными виниловыми аппликациями с различной текстурой, а графика аутентично напечатана прямо на стенах.
+
+    Все витрины изготовлены и обслуживались в соответствии с требованиями профилактической консервации.
+  credits: |-
+    Художник: Аньоло Бронзино
+    Кураторка: Виктория Маркова
+    Архитекторка: Анна Каменских
+    Производство: Игорь Кудрявцев

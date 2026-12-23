@@ -1,0 +1,29 @@
+en:
+  title: Rube Goldberg machine
+  role: Full production
+  wall: '#26305a'
+  videos:
+  - url: https://youtu.be/HJK6mNFfyH0
+    poster: /src/assets/projects/rube-goldberg-machine-video.webp
+  text: |-
+    This machine was commissioned by the Rukami Festival, an event for young engineers, which is why this project is so unlike the others; here all the complexity is turned outward instead of being decorated with beautiful cladding.
+
+    This project was born out of a request to do something big and unusual. It turned out to be personal — a metaphor for the journey of a young man in the pursuit of knowledge through doubt and failure.
+
+    I called two amazing professionals to work on this project. Because each of them put their unique skills into the project, we were able to convey this story through the work of the machine.
+  credits: |-
+    Manufacturer: Alexey Ivanchenko
+    Narrator: Nastassja Popova
+  order: 9
+ru:
+  title: Машина Руба Голдберга
+  role: Полный производственный цикл
+  text: |-
+    Эта машина была заказана фестивалем «Руками», ориентированным на молодых инженеров, поэтому этот проект так не похож на другие; здесь вся сложность выворачивается наружу вместо того, чтобы быть скрытой красивой облицовкой.
+
+    Этот проект родился из желания сделать что-то большое и необычное. Получилось личное — метафора путешествия молодого человека в поисках знаний через сомнения и неудачи.
+
+    Я пригласил двух замечательных профессионалов для работы над этим проектом. Поскольку каждый из них вложил в проект свои уникальные навыки, мы смогли передать эту историю через работу машины.
+  credits: |-
+    Производитель: Алексей Иванченко
+    Сценарист: Настасья Попова

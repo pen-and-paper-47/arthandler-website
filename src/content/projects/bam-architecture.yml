@@ -1,0 +1,26 @@
+en:
+  title: BAM Architecture
+  role: Full production
+  photos:
+  - /src/assets/projects/bam-architecture-01.webp
+  - /src/assets/projects/bam-architecture-02.webp
+  - /src/assets/projects/bam-architecture-03.webp
+  - /src/assets/projects/bam-architecture-04.webp
+  - /src/assets/projects/bam-architecture-05.webp
+  wall: '#b9c0c4'
+  text: This project had many different finished curved surfaces and some good lighting tasks.
+  credits: |-
+    Curator: Mark Akopian
+    Architect: Darya Kiselnikova
+    Production: Me
+    Technical design: Igor Kudryavtsev
+  order: 2
+ru:
+  title: Архитектура БАМ
+  role: Полный производственный цикл
+  text: В этом проекте было много различных готовых изогнутых поверхностей и несколько интересных задач по освещению.
+  credits: |-
+    Куратор: Марк Акопян
+    Архитектор: Дарья Кисельникова
+    Производство: Я
+    Технический дизайн: Игорь Кудрявцев

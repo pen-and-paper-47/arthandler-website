@@ -1,0 +1,37 @@
+en:
+  title: Temporary pavilion for Juno and Avos show
+  role: Full production
+  photos:
+  - /src/assets/projects/juno-and-avos-01.webp
+  - /src/assets/projects/juno-and-avos-02.webp
+  - /src/assets/projects/juno-and-avos-03.webp
+  - /src/assets/projects/juno-and-avos-04.webp
+  - /src/assets/projects/juno-and-avos-05.webp
+  - /src/assets/projects/juno-and-avos-06.webp
+  wall: '#17616c'
+  text: |-
+    I built a pavilion for the exhibition celebrating the 40th anniversary of the rock opera Juno and Avos.
+
+    I was lucky enough to work on this project with one of my favorite artists, Irina Korina. The project was transformed several times due to covid constraints. We got the last drawings from the architects literally on the construction site, picking up the idea and design on the fly.
+
+    Thanks to my wonderful team, we completed the full production run in just 9 days.
+  credits: |-
+    Artist: Irina Korina
+    Curator: Dmitry Khvorostov
+    Architect: Ilya Voznesensky
+    Production: Me
+  order: 6
+ru:
+  title: Временный павильон для шоу «Юнона и Авось»
+  role: Полный производственный цикл
+  text: |-
+    Я построил павильон для выставки, посвящённой 40-летию рок-оперы «Юнона и Авось».
+
+    Мне повезло работать над этим проектом с одним из моих любимых художников, Ириной Кориной. Проект несколько раз трансформировался из-за ограничений, связанных с ковидом. Последние чертежи мы получили от архитекторов буквально на стройплощадке, подхватывая идею и дизайн на лету.
+
+    Благодаря моей замечательной команде мы завершили весь цикл производства всего за 9 дней.
+  credits: |-
+    Художник: Ирина Корина
+    Куратор: Дмитрий Хворостов
+    Архитектор: Илья Вознесенский
+    Производство: Я

@@ -1,0 +1,25 @@
+name: Сайт
+
+# Сайт ещё не открыт, поэтому сборка и публикация запускаются только вручную.
+# Чтобы каждая правка из админки публиковалась сама, уберите решётку перед push.
+on:
+  workflow_dispatch:
+  # push: { branches: [main] }
+
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .node-version, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v5

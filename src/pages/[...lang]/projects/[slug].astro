@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hang from '../../../components/Hang.astro';
+import Flip from '../../../components/Flip.astro';
+import Pic from '../../../components/Pic.astro';
+import { getProjects, wallStyle } from '../../../lib/content';
+import { href, langs, ui, type Lang } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of langs) {
+    const all = await getProjects(lang);
+    all.forEach((p, i) => out.push({ params: { lang: lang === 'en' ? undefined : lang, slug: p.slug }, props: { lang, p, next: all[(i + 1) % all.length] } }));
+  }
+  return out;
+}
+const { lang, p, next } = Astro.props as { lang: Lang } & Record<'p' | 'next', Awaited<ReturnType<typeof getProjects>>[number]>;
+const t = ui[lang];
+// The best photo opens the wall, the video hangs next to it.
+const photos = p.photos.map((photo, i) => ({ photo, n: i + 1 }));
+const hung = [...photos.slice(0, 1), ...p.videos, ...photos.slice(1)];
+const plain = p.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const description = plain.length > 160 ? `${plain.slice(0, 157).replace(/\s\S*$/, '')}…` : plain;
+---
+<Base lang={lang} path={`projects/${p.slug}`} page="projects" title={`${p.title} | ${t.name}`} description={description} image={p.cover?.full}>
+  <Hang lang={lang} wall={p.wall} label={p.title}>
+    <Fragment slot="intro">
+      <h1 class:list={['title', { longer: p.title.length > 34 }]}>{p.title}</h1>
+      <div class="tag">
+        <p><b>{[p.role, p.year].filter(Boolean).join(', ')}</b></p>
+        {p.credits.length > 0 && <dl>{p.credits.map((c) => <div><dt>{c.who}</dt><dd>{c.name}</dd></div>)}</dl>}
+      </div>
+    </Fragment>
+    {hung.map((x) => 'id' in x ? (
+      <figure class="work video">
+        <a href={x.url} data-video={x.id} aria-label={t.play}>
+          {x.poster ? <Pic p={x.poster} alt="" eager={!p.photos.length} sizes="(max-width:760px) 86vw, 66vw" /> : <span class="blank"></span>}
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
+        </a>
+      </figure>
+    ) : x.photo.frames ? (
+      <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} eager={x.n === 1} sizes="(max-width:760px) 86vw, 66vw" />
+    ) : (
+      <figure class:list={['work', { portrait: x.photo.portrait }]}>
+        <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} eager={x.n === 1} sizes="(max-width:760px) 86vw, 66vw" /></button>
+      </figure>
+    ))}
+  </Hang>
+  {p.html && <section class:list={['story', { long: p.long }]} set:html={p.html} />}
+  {next && next.slug !== p.slug && (
+    <a class="next" href={href(lang, `projects/${next.slug}`)} style={wallStyle(next.wall)}>
+      <span class="t"><span>{t.next}</span><strong>{next.title}</strong></span>
+      {next.cover && <Pic p={next.cover} alt="" sizes="(max-width:760px) 86vw, 46vw" />}
+    </a>
+  )}
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hang from '../../components/Hang.astro';
+import Pic from '../../components/Pic.astro';
+import { getPage, getProjects, md, photo } from '../../lib/content';
+import { href, langPaths, ui, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const home = await getPage('home', lang);
+const contact = await getPage('contact', lang);
+const all = await getProjects(lang);
+const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter((p: any) => p?.cover);
+const works = picked.length ? picked : all.filter((p) => p.cover).slice(0, 6);
+const face = await photo(home.portrait);
+---
+<Base lang={lang} page="home" title={`${home.name} | ${t.titles.home}`} description={home.seo} image={works[0]?.cover.full}>
+  <Hang lang={lang} wall="#d5a99e" label={t.projects}>
+    <Fragment slot="intro">
+      <h1><span class="hello">{home.greeting}</span> {home.lead}</h1>
+      <p class="go"><a class="pill" href={href(lang, 'projects')}>{t.projects}</a><a class="pill line" href={href(lang, 'resume')}>{t.resume}</a></p>
+    </Fragment>
+    {works.map((p: any, i: number) => (
+      <figure class:list={['work', { portrait: p.cover.portrait }]}>
+        <a href={href(lang, `projects/${p.slug}`)}><Pic p={p.cover} alt={p.title} eager={i === 0} sizes="(max-width:760px) 86vw, 66vw" /></a>
+        <figcaption class="tag"><a href={href(lang, `projects/${p.slug}`)}>{p.title}</a><span>{p.role}</span></figcaption>
+      </figure>
+    ))}
+    <p class="tail"><a class="pill" href={href(lang, 'projects')}>{t.allProjects}</a></p>
+  </Hang>
+
+  <section class="me">
+    {face && <Pic p={face} alt={home.name} sizes="(max-width:760px) 60vw, 380px" />}
+    <div>
+      <h2>{home.name}</h2>
+      <p class="pos">{home.position}</p>
+      <div class="big" set:html={md(home.about)} />
+      <p class="go"><a class="pill" href={contact.calendly || href(lang, 'contact')}>{t.book}</a><a class="pill line" href={href(lang, 'contact')}>{t.contact}</a></p>
+    </div>
+  </section>
+</Base>
