@@ -7,16 +7,16 @@ const says = {
   he: ['כאן לא תלוי כלום', 'הדף הועבר, או שמעולם לא היה קיים.'],
 };
 ---
-<Base lang="en" title="404 | Theodor Ivanov" noindex>
+<Base lang="en" title="404 | Theodor Ivanov" lost>
   <script is:inline>
     // Old Wix addresses go to the projects, an address with a slash at the end goes to the same one without it.
     const p = location.pathname;
-    if (/^\/(ru\/)?(projects-2|blog|search)(\/|$)/.test(p)) location.replace(p.startsWith('/ru/') ? '/ru/projects' : '/projects');
+    if (/^\/(ru\/)?(projects-2|blog|search)(\/|$)/.test(p)) location.replace(p.startsWith('/ru/') ? '/ru#projects' : '/#projects');
     else if (/.\/$/.test(p)) location.replace(p.replace(/\/+$/, '') + location.search + location.hash);
   </script>
-  <div class="ground lost">
+  <div class="lost">
     {langs.map((l) => (
-      <div lang={l} dir={dirOf(l)}><h1>{says[l][0]}</h1><p>{says[l][1]}</p><p class="go"><a class="glass" href={href(l, 'projects')}>{ui[l].allProjects}</a></p></div>
+      <div lang={l} dir={dirOf(l)}><h1>{says[l][0]}</h1><p>{says[l][1]}</p><p class="go"><a class="glass" href={`${href(l)}#projects`}>{ui[l].projects}</a></p></div>
     ))}
   </div>
 </Base>

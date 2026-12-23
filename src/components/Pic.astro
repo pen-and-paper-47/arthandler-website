@@ -1,7 +1,7 @@
 ---
 import type { Photo } from '../lib/content';
-interface Props { p: Photo; alt: string; sizes: string; eager?: boolean; name?: string }
-const { p, alt, sizes, eager, name } = Astro.props;
+interface Props { p: Photo; alt: string; sizes: string; eager?: boolean }
+const { p, alt, sizes, eager } = Astro.props;
 ---
-<img src={p.src} srcset={p.srcset} sizes={sizes} width={p.width} height={p.height} alt={alt} style={`--r:${(p.width / p.height).toFixed(4)}${name ? `;view-transition-name:photo-${name}` : ''}`}
+<img src={p.src} srcset={p.srcset} sizes={sizes} width={p.width} height={p.height} alt={alt} style={`--r:${(p.width / p.height).toFixed(4)}`}
   loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" draggable="false" />

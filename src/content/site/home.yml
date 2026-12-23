@@ -1,6 +1,7 @@
 en:
   greeting: Hello
   lead: I am handling art projects
+  intro: Here are just a few of the projects I completed as lead technical director with an indication of the area of responsibility.
   featured:
   - juno-and-avos
   - sculpture-installation
@@ -20,6 +21,7 @@ en:
 ru:
   greeting: Привет
   lead: Я воплощаю арт-проекты
+  intro: Вот лишь некоторые из проектов, которые я выполнил в качестве ведущего технического директора, с указанием зоны ответственности.
   name: Теодор Иванов
   position: Технический директор
   about: |-
@@ -30,6 +32,7 @@ ru:
 he:
   greeting: שלום
   lead: אני מגשים פרויקטים של אמנות
+  intro: הנה כמה מהפרויקטים שהשלמתי כמנהל טכני ראשי, עם ציון תחום האחריות שלי.
   name: תיאודור איבנוב
   position: מנהל טכני
   about: |-

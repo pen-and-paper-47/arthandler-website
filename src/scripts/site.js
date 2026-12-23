@@ -2,41 +2,65 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* In Hebrew a row starts at the right edge and scrolls to negative numbers. */
 const way = (el) => (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
 
-/* Walls: arrows, drag with the mouse. Touch, trackpad and arrow keys scroll natively. */
-for (const wall of $$('[data-hang]')) {
-  const track = wall.querySelector('.track'), works = wall.querySelector('.works'), [back, on] = $$(':scope>[data-step]', wall);
-  const box = () => (getComputedStyle(works).display === 'contents' ? track : works);
+/* Rows of works: arrows, drag with the mouse. Touch, trackpad and arrow keys scroll natively. */
+for (const hang of $$('[data-hang]')) {
+  const track = hang.querySelector('.track'), [back, on] = $$(':scope>[data-step]', hang);
   const state = () => {
-    const b = box(), room = b.scrollWidth - b.clientWidth, at = Math.abs(b.scrollLeft);
+    const room = track.scrollWidth - track.clientWidth, at = Math.abs(track.scrollLeft);
     back.hidden = at < 8;
     on.hidden = at > room - 8;
   };
   const go = (dir) => {
-    const b = box(), pad = parseFloat(getComputedStyle(b).scrollPaddingInlineStart) || 0, to = way(b), r = b.getBoundingClientRect();
-    const stops = $$('.intro,.work,.tail', wall).map((e) => { const x = e.getBoundingClientRect(); return (to > 0 ? x.left - r.left : r.right - x.right) - pad; });
+    const pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0, to = way(track), r = track.getBoundingClientRect();
+    const stops = $$('.work', track).map((e) => { const x = e.getBoundingClientRect(); return (to > 0 ? x.left - r.left : r.right - x.right) - pad; });
     const next = dir > 0 ? stops.find((x) => x > 8) : stops.filter((x) => x < -8).pop();
-    b.scrollBy({ left: to * (next ?? dir * b.clientWidth * 0.8) });
+    track.scrollBy({ left: to * (next ?? dir * track.clientWidth * 0.8) });
   };
   back.addEventListener('click', () => go(-1));
   on.addEventListener('click', () => go(1));
-  for (const b of [track, works]) b.addEventListener('scroll', state, { passive: true });
+  track.addEventListener('scroll', state, { passive: true });
   new ResizeObserver(state).observe(track);
   let from = null;
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, left: box().scrollLeft, moved: false }; });
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, left: track.scrollLeft, moved: false }; });
   addEventListener('pointermove', (e) => {
     if (!from) return;
     const d = e.clientX - from.x;
     if (!from.moved && Math.abs(d) < 6) return;
     from.moved = true;
-    wall.classList.add('dragging');
-    box().scrollLeft = from.left - d;
+    hang.classList.add('dragging');
+    track.scrollLeft = from.left - d;
   });
   addEventListener('pointerup', () => {
     if (from?.moved) addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
-    setTimeout(() => wall.classList.remove('dragging'));
+    setTimeout(() => hang.classList.remove('dragging'));
     from = null;
   });
 }
+
+/* A link to something folded (a project under "More projects", the policy) unfolds it first. */
+const unfold = (id) => {
+  const el = id ? document.getElementById(id) : null, fold = el?.closest('details:not([open])');
+  if (fold) fold.open = true;
+  return fold && el;
+};
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) unfold(a.hash.slice(1)); }, true);
+addEventListener('hashchange', () => unfold(location.hash.slice(1))?.scrollIntoView());
+unfold(location.hash.slice(1))?.scrollIntoView();
+
+/* An address with a place in it opens right there; smooth scrolling starts after that. */
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('loaded'), 100));
+
+/* The menu marks the part of the page you are in. */
+const above = (el) => el?.offsetParent && el.getBoundingClientRect().top < innerHeight / 3;
+const menus = $$('.top nav').map((nav) => $$('a', nav).map((a) => [a, a.hash && document.getElementById(a.hash.slice(1))]));
+const mark = () => {
+  for (const menu of menus) {
+    const here = menu.findLast(([, part]) => above(part)) ?? menu[0];
+    for (const m of menu) m === here && here[1] ? m[0].setAttribute('aria-current', 'true') : m[0].removeAttribute('aria-current');
+  }
+};
+addEventListener('scroll', mark, { passive: true });
+mark();
 
 /* Flipbook: turns by itself while it is in view, stops on a chosen frame */
 for (const flip of $$('[data-flip]')) {
@@ -78,7 +102,7 @@ if (zoom) {
     const b = e.target.closest('button[data-full]');
     if (!b) return;
     opener = b;
-    const wall = b.closest('[data-hang]'), all = $$('button[data-full]', wall);
+    const wall = b.closest('.wall'), all = $$('button[data-full]', wall);
     zoom.dir = getComputedStyle(wall).direction;
     zoom.style.setProperty('--wall', getComputedStyle(wall).getPropertyValue('--wall'));
     slides.replaceChildren(...all.map((x) => {
@@ -115,8 +139,11 @@ document.addEventListener('click', (e) => {
   a.replaceWith(f);
 });
 
-/* Remember the language the visitor picked */
+/* Another language opens at the same place and is remembered. */
 document.addEventListener('click', (e) => {
   const l = e.target.closest('[data-lang]');
-  if (l) try { localStorage.lang = l.dataset.lang; } catch {}
+  if (!l) return;
+  const part = $$('main section[id]').findLast(above);
+  if (part && !l.hash) l.hash = part.id;
+  try { localStorage.lang = l.dataset.lang; } catch {}
 });

@@ -1,0 +1,48 @@
+---
+// One project: a wall with its title, works hung in a row, label and text. The page is made of these, one under another.
+import Flip from './Flip.astro';
+import Pic from './Pic.astro';
+import Way from './Way.astro';
+import { wallStyle, type Project } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; p: Project; next?: string }
+const { lang, p, next } = Astro.props;
+const t = ui[lang];
+const sizes = '(max-width:760px) 86vw, 56vw';
+// The best photo opens the row, the video hangs next to it.
+const photos = p.photos.map((photo, i) => ({ photo, n: i + 1 }));
+const hung = [...photos.slice(0, 1), ...p.videos, ...photos.slice(1)];
+---
+<section class:list={['wall', { tall: p.photos.some((x) => x.portrait) }]} id={p.slug} style={wallStyle(p.wall)} aria-labelledby={`${p.slug}-title`}>
+  <header>
+    <h2 id={`${p.slug}-title`}>{p.title}</h2>
+    {next && <a class="glass" href={`#${next}`} aria-label={t.next}><span>{t.next}</span><Way to="down" /></a>}
+  </header>
+  <div class="hang" data-hang>
+    <div class="track" tabindex="0" role="region" aria-label={p.title}>
+      {hung.map((x) => 'id' in x ? (
+        <figure class="work video">
+          <a href={x.url} data-video={x.id} aria-label={t.play}>
+            {x.poster ? <Pic p={x.poster} alt="" sizes={sizes} /> : <span class="blank"></span>}
+            <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
+          </a>
+        </figure>
+      ) : x.photo.frames ? (
+        <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} sizes={sizes} />
+      ) : (
+        <figure class="work">
+          <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} sizes={sizes} /></button>
+        </figure>
+      ))}
+    </div>
+    <button class="glass over sq back" data-step="-1" aria-label={t.prevPhoto} hidden><Way to="back" /></button>
+    <button class="glass over sq on" data-step="1" aria-label={t.nextPhoto} hidden><Way to="on" /></button>
+  </div>
+  <div class="about">
+    <div class="tag">
+      <p><b>{[p.role, p.year].filter(Boolean).join(', ')}</b></p>
+      {p.credits.length > 0 && <dl>{p.credits.map((c) => <div><dt>{c.who}</dt><dd>{c.name}</dd></div>)}</dl>}
+    </div>
+    {p.html && <div class:list={['text', { long: p.long }]} set:html={p.html} />}
+  </div>
+</section>

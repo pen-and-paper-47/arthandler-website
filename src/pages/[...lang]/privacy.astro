@@ -1,8 +1,0 @@
----
-import Law from '../../components/Law.astro';
-import { langPaths, type Lang } from '../../lib/i18n';
-
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
----
-<Law lang={lang} id="privacy" />

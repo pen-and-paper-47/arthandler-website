@@ -41,16 +41,16 @@ collections:
     i18n: true
     slug: '{{title}}'
     summary: '{{title}}'
-    preview_path: projects/{{slug}}
+    preview_path: '#{{slug}}'
     editor: { preview: false }
     fields:
-      - { name: title, label: Название, widget: string, i18n: true, required: [en], hint: Английское название обязательно — из него получается адрес страницы. }
+      - { name: title, label: Название, widget: string, i18n: true, required: [en], hint: Английское название обязательно — из него получается ссылка на проект. }
       - name: photos
         label: Фото
         widget: image
         multiple: true
         required: false
-        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на странице проекта.'
+        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на стене проекта.'
         media_folder: /src/assets/projects
         public_folder: /src/assets/projects
         # Имя файла = имя проекта + случайный хвост, чтобы IMG_0001.jpg из разных проектов не перепутались
@@ -71,7 +71,7 @@ collections:
 
 singletons:
   - name: home
-    label: Главная
+    label: Заголовок и проекты
     icon: home
     file: /src/content/site/home.yml
     i18n: true
@@ -79,20 +79,12 @@ singletons:
     fields:
       - { name: greeting, label: Приветствие, widget: string, i18n: true }
       - { name: lead, label: Подзаголовок, widget: string, i18n: true }
-      - { name: featured, label: Проекты на главной, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false }
+      - { name: intro, label: Вступление к проектам, widget: text, i18n: true, required: false }
+      - { name: featured, label: Первые проекты, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false, hint: 'Идут сразу после заголовка, в этом порядке. Остальные открывает кнопка «Больше проектов».' }
       - { name: portrait, label: Портрет, widget: image, required: false }
       - { name: name, label: Имя, widget: string, i18n: true }
       - { name: position, label: Должность, widget: string, i18n: true }
       - { name: about, label: О себе, widget: richtext, i18n: true, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
-      - { name: seo, label: Описание для Google, widget: text, i18n: true, required: false }
-  - name: projects_page
-    label: Страница «Проекты»
-    icon: view_list
-    file: /src/content/site/projects.yml
-    i18n: true
-    editor: { preview: false }
-    fields:
-      - { name: intro, label: Вступление, widget: text, i18n: true, required: false }
       - { name: seo, label: Описание для Google, widget: text, i18n: true, required: false }
   - name: resume
     label: Резюме
