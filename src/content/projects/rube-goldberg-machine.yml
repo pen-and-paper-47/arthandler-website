@@ -1,7 +1,6 @@
 en:
   title: Rube Goldberg machine
   role: Full production
-  wall: '#26305a'
   videos:
   - url: https://youtu.be/HJK6mNFfyH0
     poster: /src/assets/projects/rube-goldberg-machine-video.webp

@@ -14,7 +14,6 @@ const project = z
     year: text,
     text,
     credits: text,
-    wall: text,
     photos: list(z.string()),
     videos: list(z.object({ url: text, poster: text })),
     order: z.coerce.number().nullish(),

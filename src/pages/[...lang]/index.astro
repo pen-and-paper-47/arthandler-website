@@ -16,29 +16,36 @@ const all = await getProjects(lang);
 const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter(Boolean) as typeof all;
 const first = picked.length ? picked : all, rest = all.filter((p) => !first.includes(p)), row = [...first, ...rest];
 const next = (i: number) => row[i + 1]?.slug;
+const covers = rest.map((p) => p.cover).filter((p) => p !== undefined).slice(0, 6);
 const face = await photo(home.portrait);
 const parts = [[t.experience, cv.experience], [t.education, cv.education]] as [string, any[]][];
 const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], ['Instagram', contact.instagram]].filter(([, url]) => url);
 ---
 <Base lang={lang} title={`${home.name} | ${t.title}`} description={home.seo} image={first[0]?.cover?.full}>
   <section class="hero" id="top">
-    <div>
-      <h1><span class="hello">{home.greeting}</span> {home.lead}</h1>
+    <h1><span class="hello">{home.greeting}</span> {home.lead}</h1>
+    {face && <figure><Pic p={face} alt={home.name} eager sizes="(max-width:699px) 56vw, 330px" /><figcaption class="tag"><b>{home.name}</b><br />{home.position}</figcaption></figure>}
+    <div class="lead">
       <div class="text" set:html={md(home.about)} />
-      <p class="go"><a class="glass" href="#projects">{t.projects}<Way to="down" /></a>{contact.calendly && <a class="glass" href={contact.calendly}>{t.book}</a>}</p>
+      {contact.calendly && <a class="glass" href={contact.calendly}>{t.book}</a>}
     </div>
-    {face && <figure><Pic p={face} alt={home.name} eager sizes="(max-width:760px) 60vw, 330px" /><figcaption class="tag"><b>{home.name}</b><br />{home.position}</figcaption></figure>}
+    <a class="glass sign" href="#projects">{t.projects}<Way to="down" /></a>
   </section>
 
   <section class="start" id="projects"><h2>{t.projects}</h2><p>{home.intro}</p></section>
-  {first.map((p, i) => <Show lang={lang} p={p} next={next(i)} />)}
+  {first.map((p, i) => <Show lang={lang} p={p} next={next(i)} dark={i % 2 > 0} />)}
   {rest.length > 0 && (
     <details class="more">
       <summary>
-        <span class="rest">{rest.filter((p) => p.cover).slice(0, 6).map((p) => <Pic p={p.cover!} alt="" sizes="(max-width:760px) 34vw, 17vw" />)}</span>
-        <span class="glass over">{t.moreProjects}<Way to="down" /></span>
+        <span class="room" aria-hidden="true">
+          <span class="sky"></span><span class="ground"></span><span class="end"></span>
+          {[covers.filter((_, i) => i % 2 === 0), covers.filter((_, i) => i % 2)].map((side, n) => (
+            <span class={n ? 'side far' : 'side'}>{side.map((p) => <Pic p={p} alt="" sizes="(max-width:699px) 60vw, 30vw" />)}</span>
+          ))}
+        </span>
+        <span class="door"><b>{t.moreProjects}</b><span class="glass sq"><Way to="down" /></span></span>
       </summary>
-      {rest.map((p, i) => <Show lang={lang} p={p} next={next(first.length + i)} />)}
+      {rest.map((p, i) => <Show lang={lang} p={p} next={next(first.length + i)} dark={(first.length + i) % 2 > 0} />)}
     </details>
   )}
 

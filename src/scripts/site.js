@@ -2,24 +2,42 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* In Hebrew a row starts at the right edge and scrolls to negative numbers. */
 const way = (el) => (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
 
-/* Rows of works: arrows, drag with the mouse. Touch, trackpad and arrow keys scroll natively. */
+/* Strips of works: arrows, drag with the mouse, a miniature plan. Touch, trackpad and arrow keys scroll natively. */
+const columns = (track) => {
+  const to = way(track), r = track.getBoundingClientRect(), pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+  return $$('.stop', track).filter((s) => s.offsetWidth).map((s) => { const x = s.getBoundingClientRect(); return to > 0 ? { from: x.left - r.left - pad, till: x.right - r.left } : { from: r.right - x.right - pad, till: r.right - x.left }; });
+};
 for (const hang of $$('[data-hang]')) {
-  const track = hang.querySelector('.track'), [back, on] = $$(':scope>[data-step]', hang);
+  const track = hang.querySelector('.track'), plan = hang.parentElement.querySelector('.plan'), [back, on] = $$(':scope>[data-step]', hang);
+  const room = () => track.scrollWidth - track.clientWidth;
+  plan.prepend(...$$('.work', track).map((w) => { const i = document.createElement('i'); i.style.cssText = w.style.cssText; return i; }));
   const state = () => {
-    const room = track.scrollWidth - track.clientWidth, at = Math.abs(track.scrollLeft);
+    const max = room(), at = Math.abs(track.scrollLeft);
     back.hidden = at < 8;
-    on.hidden = at > room - 8;
+    on.hidden = at > max - 8;
+    plan.hidden = max < 8;
+    plan.style.setProperty('--at', max > 0 ? Math.min(1, at / max).toFixed(4) : 0);
+    plan.classList.toggle('stride', Math.floor(at / 44) % 2 > 0);
   };
+  // Forward: the first column that does not fit comes to the front. Back: as many columns as fit.
   const go = (dir) => {
-    const pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0, to = way(track), r = track.getBoundingClientRect();
-    const stops = $$('.work', track).map((e) => { const x = e.getBoundingClientRect(); return (to > 0 ? x.left - r.left : r.right - x.right) - pad; });
-    const next = dir > 0 ? stops.find((x) => x > 8) : stops.filter((x) => x < -8).pop();
-    track.scrollBy({ left: to * (next ?? dir * track.clientWidth * 0.8) });
+    const all = columns(track), view = track.clientWidth;
+    const next = dir > 0 ? all.find((c) => c.from > 8 && c.till > view) ?? all.at(-1) : all.find((c) => c.from < -8 && c.from > 60 - view) ?? all.findLast((c) => c.from < -8);
+    if (next) track.scrollBy({ left: way(track) * next.from });
   };
   back.addEventListener('click', () => go(-1));
   on.addEventListener('click', () => go(1));
   track.addEventListener('scroll', state, { passive: true });
   new ResizeObserver(state).observe(track);
+
+  const walk = (e) => {
+    const r = plan.getBoundingClientRect(), x = way(plan) > 0 ? e.clientX - r.left : r.right - e.clientX;
+    track.scrollTo({ left: way(track) * room() * Math.min(1, Math.max(0, (x - 10) / (r.width - 20))) });
+  };
+  plan.addEventListener('pointerdown', (e) => { plan.setPointerCapture(e.pointerId); walk(e); });
+  plan.addEventListener('pointermove', (e) => { if (plan.hasPointerCapture(e.pointerId)) { track.classList.add('held'); walk(e); } });
+  plan.addEventListener('lostpointercapture', () => track.classList.remove('held'));
+
   let from = null;
   track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, left: track.scrollLeft, moved: false }; });
   addEventListener('pointermove', (e) => {
@@ -47,11 +65,16 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href^=
 addEventListener('hashchange', () => unfold(location.hash.slice(1))?.scrollIntoView());
 unfold(location.hash.slice(1))?.scrollIntoView();
 
+/* "More projects" lets you into the next room at once. */
+for (const more of $$('.more')) more.firstElementChild.addEventListener('click', () => { if (!more.open) requestAnimationFrame(() => more.querySelector('.wall').scrollIntoView()); });
+
 /* An address with a place in it opens right there; smooth scrolling starts after that. */
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('loaded'), 100));
 
 /* The menu marks the part of the page you are in. */
-const above = (el) => el?.offsetParent && el.getBoundingClientRect().top < innerHeight / 3;
+// Contacts are low, so at the very end of the page they are "here" although they never reach the top.
+const atEnd = () => scrollY + innerHeight > document.documentElement.scrollHeight - 60;
+const above = (el) => el?.offsetParent && el.getBoundingClientRect().top < (atEnd() ? innerHeight : innerHeight / 3);
 const menus = $$('.top nav').map((nav) => $$('a', nav).map((a) => [a, a.hash && document.getElementById(a.hash.slice(1))]));
 const mark = () => {
   for (const menu of menus) {
@@ -90,43 +113,78 @@ for (const flip of $$('[data-flip]')) {
   run();
 }
 
-/* Full-screen photos */
+/* Step up to a photo, step back: a tap enlarges it, a second tap returns it to its place on the wall. */
 const zoom = document.querySelector('[data-zoom]');
 if (zoom) {
   const slides = zoom.querySelector('.slides'), [prev, next] = $$('[data-step]', zoom);
-  let opener;
+  let shown = [], home;
   const at = () => Math.round(Math.abs(slides.scrollLeft) / slides.clientWidth);
   const show = () => { prev.hidden = at() === 0; next.hidden = at() >= slides.children.length - 1; };
   const to = (n) => ({ left: way(slides) * n * slides.clientWidth });
+  // The photo itself moves between the wall and the screen where the browser can do that.
+  const move = (from, change) => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return change();
+    let end;
+    from.style.viewTransitionName = 'work';
+    const going = document.startViewTransition(() => { from.style.viewTransitionName = ''; end = change(); end.style.viewTransitionName = 'work'; });
+    const done = () => { if (end) end.style.viewTransitionName = ''; };
+    going.ready.catch(() => {});
+    going.finished.then(done, done);
+  };
+  // Photos in the order they hang: column by column, from top to bottom.
+  const hung = (wall) => $$('.hang', wall).flatMap((hang) => {
+    const track = hang.querySelector('.track'), side = track.getBoundingClientRect(), stops = columns(track), pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+    return $$('button[data-full]', track).map((b) => {
+      const r = b.getBoundingClientRect(), x = (way(track) > 0 ? r.left - side.left : side.right - r.right) - pad;
+      return { b, x, y: r.top, col: stops.findLastIndex((s) => s.from < x + 2) };
+    }).sort((m, n) => m.col - n.col || Math.round(m.y - n.y) || Math.round(m.x - n.x)).map(({ b }) => b);
+  });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-full]');
     if (!b) return;
-    opener = b;
-    const wall = b.closest('.wall'), all = $$('button[data-full]', wall);
+    const wall = b.closest('.wall'), n = (shown = hung(wall)).indexOf(b);
     zoom.dir = getComputedStyle(wall).direction;
-    zoom.style.setProperty('--wall', getComputedStyle(wall).getPropertyValue('--wall'));
-    slides.replaceChildren(...all.map((x) => {
-      const d = document.createElement('div'), i = new Image(), from = x.querySelector('img');
-      i.style.setProperty('--r', from.style.getPropertyValue('--r'));
-      Object.assign(i, { loading: 'lazy', alt: from.alt, width: from.getAttribute('width'), height: from.getAttribute('height'), src: x.dataset.full });
+    slides.replaceChildren(...shown.map((x) => {
+      const d = document.createElement('div'), i = new Image(), small = x.querySelector('img');
+      i.style.setProperty('--r', small.style.getPropertyValue('--r'));
+      if (small.currentSrc) i.style.backgroundImage = `url("${small.currentSrc}")`;
+      Object.assign(i, { loading: 'lazy', alt: small.alt, width: small.getAttribute('width'), height: small.getAttribute('height'), src: x.dataset.full });
       d.append(i);
       return d;
     }));
-    zoom.showModal();
-    slides.scrollTo({ ...to(all.indexOf(b)), behavior: 'instant' });
-    show();
+    move(b.querySelector('img'), () => {
+      zoom.showModal();
+      slides.scrollTo({ ...to(n), behavior: 'instant' });
+      show();
+      return slides.children[n].firstChild;
+    });
   });
+  const shut = () => {
+    if (!zoom.open) return;
+    const n = at();
+    home = shown[n];
+    const track = home.closest('.track'), view = track.getBoundingClientRect(), r = home.getBoundingClientRect();
+    // After leafing through, the strip on the wall is already at the last photo.
+    if (r.left < view.left || r.right > view.right) {
+      const mid = r.left + r.width / 2, column = columns(track).findLast((c) => c.from < (way(track) > 0 ? mid - view.left : view.right - mid));
+      if (column) track.scrollBy({ left: way(track) * column.from, behavior: 'instant' });
+    }
+    const flip = home.closest('[data-flip]');
+    if (flip) flip.querySelector(`[data-frame="${[...home.parentElement.children].indexOf(home)}"]`).click();
+    move(slides.children[n].firstChild, () => { zoom.close(); return home.querySelector('img'); });
+  };
   slides.addEventListener('scroll', show, { passive: true });
   zoom.addEventListener('click', (e) => {
     const s = e.target.closest('[data-step]');
     if (s) slides.scrollTo(to(at() + +s.dataset.step));
-    else if (e.target.closest('[data-shut]') || e.target.tagName === 'DIV') zoom.close();
+    else shut();
   });
+  zoom.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
   zoom.addEventListener('keydown', (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (dir) { e.preventDefault(); slides.scrollTo(to(at() + dir * way(slides))); }
   });
-  zoom.addEventListener('close', () => { slides.replaceChildren(); opener?.focus(); });
+  zoom.addEventListener('close', () => { home?.focus({ preventScroll: true }); slides.replaceChildren(); });
 }
 
 /* A video loads from YouTube only after a click */

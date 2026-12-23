@@ -6,7 +6,6 @@ en:
   - /src/assets/projects/sculpture-installation-02.webp
   - /src/assets/projects/sculpture-installation-03.webp
   - /src/assets/projects/sculpture-installation-04.webp
-  wall: '#0f4b9a'
   text: In this project, I was responsible for preparing the design for the sculpture installation, site selection, production of the foundation slab, and installation of the sculpture. I coordinated the sculpture manufacturer, the operating company, the construction and design organizations.
   credits: |-
     Artist: Dmitri Aske
@@ -17,7 +16,7 @@ en:
   order: 8
 ru:
   title: Установка скульптуры
-  role: Полный производственный цикл
+  role: Технический директор
   text: В этом проекте я отвечал за подготовку проекта установки скульптуры, выбор места, изготовление фундаментной плиты и монтаж скульптуры. Я координировал работу производителя скульптуры, эксплуатирующей компании, строительной и проектной организаций.
   credits: |-
     Художник: Дмитрий Аске

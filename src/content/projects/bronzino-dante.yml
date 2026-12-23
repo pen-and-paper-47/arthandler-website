@@ -8,7 +8,6 @@ en:
   - /src/assets/projects/bronzino-dante-05.webp
   - /src/assets/projects/bronzino-dante-07.webp
   - /src/assets/projects/bronzino-dante-08.webp
-  wall: '#6e1019'
   text: |-
     I made some modest but elegant display cases for vintage books and Renaissance portraiture. Tidy accents are given here by layered vinyl applications with different textures, and the graphics are authentically printed directly onto the walls.
 
@@ -17,7 +16,7 @@ en:
     Artist: Agnolo Bronzino
     Curator: Viktoria Markowa
     Architect: Anna Kamenskih
-    Production: Me
+    Manufacturing: Igor Kudryavtsev
   order: 5
 ru:
   title: Бронзино — Аллегорический портрет Данте
@@ -42,4 +41,4 @@ he:
     אמנות: אניולו ברונזינו
     אוצרות: ויקטוריה מרקובה
     אדריכלות: אנה קמנסקיך
-    הפקה: אני
+    ייצור: איגור קודריאבצב

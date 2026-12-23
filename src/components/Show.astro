@@ -1,48 +1,58 @@
 ---
-// One project: a wall with its title, works hung in a row, label and text. The page is made of these, one under another.
+// One project is one wall: the title and text on a partition, works hung in an even strip, a floor to walk along.
 import Flip from './Flip.astro';
 import Pic from './Pic.astro';
 import Way from './Way.astro';
-import { wallStyle, type Project } from '../lib/content';
+import { hang, type Spot } from '../lib/hang';
+import type { Project } from '../lib/content';
 import { ui, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; p: Project; next?: string }
-const { lang, p, next } = Astro.props;
+interface Props { lang: Lang; p: Project; next?: string; dark: boolean }
+const { lang, p, next, dark } = Astro.props;
 const t = ui[lang];
-const sizes = '(max-width:760px) 86vw, 56vw';
 // The best photo opens the row, the video hangs next to it.
 const photos = p.photos.map((photo, i) => ({ photo, n: i + 1 }));
-const hung = [...photos.slice(0, 1), ...p.videos, ...photos.slice(1)];
+const works = [...photos.slice(0, 1), ...p.videos, ...photos.slice(1)];
+const shape = (x: (typeof works)[number]) => ('id' in x ? { ratio: 16 / 9, big: true } : { ratio: x.photo.width / x.photo.height, big: !!x.photo.frames });
+const { wide, tall } = hang(works.map(shape));
+const cut = (n: number) => +n.toFixed(4);
+const at = (s: Spot, k = '') => `--x${k}:${cut(s.x)};--y${k}:${cut(s.y)};--w${k}:${cut(s.w)};--h${k}:${cut(s.h)}`;
+const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] })).sort((m, n) => m.a.x - n.a.x || m.a.y - n.a.y)
+  .map(({ work, a, b }) => ({ work, style: `${at(a)};${at(b, 's')}`, sizes: `(min-width:1100px) calc(${cut(a.w)}*(100vh - 252px)), (min-width:700px) ${Math.round(a.w * 57)}vw, ${Math.round(b.w * tall.scale * 88)}vw` }));
 ---
-<section class:list={['wall', { tall: p.photos.some((x) => x.portrait) }]} id={p.slug} style={wallStyle(p.wall)} aria-labelledby={`${p.slug}-title`}>
-  <header>
-    <h2 id={`${p.slug}-title`}>{p.title}</h2>
-    {next && <a class="glass" href={`#${next}`} aria-label={t.next}><span>{t.next}</span><Way to="down" /></a>}
-  </header>
+<section class:list={['wall', { dark, fit: wide.length < 2, lone: tall.length * tall.scale < 1, last: !next }]} id={p.slug} aria-labelledby={`${p.slug}-title`}
+  style={`--len:${cut(wide.length)};--lens:${cut(tall.length)};--ks:${cut(tall.scale)}`}>
+  <h2 id={`${p.slug}-title`}>{p.title}</h2>
   <div class="hang" data-hang>
     <div class="track" tabindex="0" role="region" aria-label={p.title}>
-      {hung.map((x) => 'id' in x ? (
-        <figure class="work video">
-          <a href={x.url} data-video={x.id} aria-label={t.play}>
-            {x.poster ? <Pic p={x.poster} alt="" sizes={sizes} /> : <span class="blank"></span>}
-            <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
-          </a>
-        </figure>
-      ) : x.photo.frames ? (
-        <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} sizes={sizes} />
-      ) : (
-        <figure class="work">
-          <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} sizes={sizes} /></button>
-        </figure>
-      ))}
+      <div class="row">
+        {wide.stops.map((s) => <i class="stop" style={at(s)}></i>)}
+        {tall.stops.map((s) => <i class="stop small" style={at(s, 's')}></i>)}
+        {hung.map(({ work: x, style, sizes }) => 'id' in x ? (
+          <figure class="work video" style={style}>
+            <a href={x.url} data-video={x.id} aria-label={t.play}>
+              {x.poster && <Pic p={x.poster} alt="" sizes={sizes} />}
+              <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
+            </a>
+          </figure>
+        ) : x.photo.frames ? (
+          <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} sizes={sizes} style={style} />
+        ) : (
+          <figure class="work" style={style}>
+            <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} sizes={sizes} /></button>
+          </figure>
+        ))}
+      </div>
     </div>
     <button class="glass over sq back" data-step="-1" aria-label={t.prevPhoto} hidden><Way to="back" /></button>
     <button class="glass over sq on" data-step="1" aria-label={t.nextPhoto} hidden><Way to="on" /></button>
   </div>
+  <div class="plan" aria-hidden="true" hidden><svg class="who" viewBox="0 0 16 34"><circle cx="8" cy="3.4" r="3" /><path d="M4 9.6C4 8 5 7.2 6.4 7.2h3.2C11 7.2 12 8 12 9.6V20H4z" /><path class="stand" d="M4.6 19h2.9v15H4.6zM8.5 19h2.9v15H8.5z" /><path class="step" d="M4.8 19h3L5.6 34H2.5zM8.2 19h3l2.3 15h-3.1z" /></svg></div>
   <div class="about">
+    {p.html && <div class="text" set:html={p.html} />}
     <div class="tag">
       <p><b>{[p.role, p.year].filter(Boolean).join(', ')}</b></p>
       {p.credits.length > 0 && <dl>{p.credits.map((c) => <div><dt>{c.who}</dt><dd>{c.name}</dd></div>)}</dl>}
     </div>
-    {p.html && <div class:list={['text', { long: p.long }]} set:html={p.html} />}
   </div>
+  {next && <a class="glass next" href={`#${next}`}>{t.next}<Way to="down" /></a>}
 </section>

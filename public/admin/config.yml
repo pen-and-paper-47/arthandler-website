@@ -50,7 +50,7 @@ collections:
         widget: image
         multiple: true
         required: false
-        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на стене проекта.'
+        hint: 'Первое фото — обложка, оно висит крупно. Можно перетащить сразу все. Порядок меняется мышкой, вертикальные и горизонтальные сайт развесит сам. Гифка до 12 кадров листается прямо на стене проекта.'
         media_folder: /src/assets/projects
         public_folder: /src/assets/projects
         # Имя файла = имя проекта + случайный хвост, чтобы IMG_0001.jpg из разных проектов не перепутались
@@ -58,7 +58,6 @@ collections:
       - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Full production, default_localized: { ru: Полный производственный цикл, he: הפקה מלאה } }
       - { name: text, label: Описание, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
       - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина», «Фото: Женя Жуланова».' }
-      - { name: wall, label: Цвет стены, widget: color, required: false, default: '#e5dbcf', hint: Фон вокруг фотографий проекта. Цвет надписей подберётся сам. }
       - { name: year, label: Год, widget: string, required: false }
       - name: videos
         label: Видео с YouTube
