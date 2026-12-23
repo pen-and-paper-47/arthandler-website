@@ -14,6 +14,7 @@ en:
     Artist: thundergirl_xtal
     Curators: Julia Yousma, Alexey Ryumin
     Production: Me
+    Photo: Dmitry Lyalin
   order: 10
 ru:
   title: Xtal Castle, HSE Art Gallery
@@ -23,3 +24,13 @@ ru:
     Художница: thundergirl_xtal
     Кураторы: Юлия Юсма, Алексей Рюмин
     Производство: Я
+    Фото: Дмитрий Лялин
+he:
+  title: Xtal Castle, HSE Art Gallery
+  role: הפקה מלאה
+  text: פרויקט קטן אבל מהנה מאוד.
+  credits: |-
+    אמנות: thundergirl_xtal
+    אוצרות: יוליה יוסמה, אלכסיי ריומין
+    הפקה: אני
+    צילום: דמיטרי ליאלין

@@ -9,24 +9,16 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const page = await getPage('projects', lang);
 const all = await getProjects(lang);
-const count = (p: (typeof all)[number]) => [p.photos.length && t.photos(p.photos.length), p.videos.length && t.video].filter(Boolean).join(', ');
 ---
 <Base lang={lang} path="projects" page="projects" title={`${t.projects} | ${t.name}`} description={page.seo} image={all[0]?.cover?.full}>
-  <section class="list">
-    <div><h1>{t.projects}</h1><p>{page.intro}</p></div>
-    <ol>{all.map((p) => <li><a href={href(lang, `projects/${p.slug}`)}>{p.title}</a></li>)}</ol>
-  </section>
-  {all.map((p, i) => (
-    <article class="room" style={wallStyle(p.wall)}>
-      <a href={href(lang, `projects/${p.slug}`)}>
-        {p.cover && <Pic p={p.cover} alt="" eager={i === 0} sizes="(max-width:760px) 92vw, 72vw" />}
-        <div class="tag">
-          <h2>{p.title}</h2>
-          <p>{[p.role, p.year].filter(Boolean).join(', ')}</p>
-          {p.credits.length > 0 && <p class="who">{p.credits.map((c) => <span>{c.who && `${c.who}: `}{c.name}</span>)}</p>}
-          <p class="n">{count(p)}</p>
-        </div>
+  <div class="rooms">
+    <header><h1>{t.projects}</h1><p>{page.intro}</p></header>
+    {all.map((p, i) => (
+      <a class="room" id={p.slug} href={href(lang, `projects/${p.slug}`)} style={wallStyle(p.wall)}>
+        <i class="bg" style={`view-transition-name:wall-${p.slug}`}></i>
+        {p.cover && <Pic p={p.cover} alt="" eager={i < 4} sizes="(max-width:900px) 46vw, (max-width:1240px) 30vw, 22vw" name={p.slug} />}
+        <span><strong>{p.title}</strong><span>{[p.role, p.year].filter(Boolean).join(', ')}</span></span>
       </a>
-    </article>
-  ))}
+    ))}
+  </div>
 </Base>

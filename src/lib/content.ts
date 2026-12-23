@@ -69,44 +69,42 @@ export const inkOn = (hex: string) => {
   return (l + 0.05) / 0.05 > 1.05 / (l + 0.05) ? '#000' : '#fff';
 };
 
-/** Installers switch to a green laser when a red one is lost on the wall. So does this line. */
-export const laserOn = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return r > 90 && r - Math.max(g, b) > 60 && Math.max(g, b) < 130 ? '#4dff6a' : '#f0231b';
+/** Colours a wall gives to what hangs on it: lettering and the tint of the glass buttons. */
+export const wallStyle = (hex: string) => {
+  const ink = inkOn(hex), [pane, shine] = ink === '#000' ? [0.34, 0.42] : [0.1, 0.1];
+  return `--wall:${hex};--ink:${ink};--pane:rgb(255 255 255/${pane});--shine:rgb(255 255 255/${shine})`;
 };
-export const wallStyle = (hex: string) => `--wall:${hex};--ink:${inkOn(hex)};--laser:${laserOn(hex)}`;
 
 const videoId = (url: string) => url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1] ?? '';
 
+/** Text of a field in this language. An untranslated field shows in the first language that has it. */
+const reader = (data: any, lang: Lang) => {
+  const order = [data[lang], ...langs.filter((l) => l !== lang).map((l) => data[l])].map((x) => x ?? {});
+  const full = (v: any) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+  return (k: string) => order.map((x) => x[k]).find(full);
+};
+
 export async function getProjects(lang: Lang): Promise<Project[]> {
-  const other = langs.find((l) => l !== lang)!;
-  const entries = await getCollection('projects');
-  const all = await Promise.all(entries.map(async ({ id, data }) => {
-    const own: any = data[lang] ?? {}, alt: any = data[other] ?? {}, en: any = data.en ?? {};
-    // Text falls back to the other language, so a project written in one language still shows in both.
-    const t = (k: string) => own[k] || alt[k] || '';
-    const pick = (k: string) => (own[k]?.length ? own[k] : alt[k]) ?? [];
+  const all = await Promise.all((await getCollection('projects')).map(async ({ id, data }) => {
+    const read = reader(data, lang), t = (k: string): string => read(k) ?? '';
     const wall = isHex(t('wall')) ? t('wall').slice(0, 7) : '#e5dbcf';
-    const photos = (await Promise.all(pick('photos').map(photo))).filter(Boolean) as Photo[];
-    const videos = (await Promise.all(pick('videos').map(async (v: any) => ({ id: videoId(v.url ?? ''), url: v.url, poster: await photo(v.poster) })))).filter((v) => v.id) as Video[];
+    const photos = (await Promise.all((read('photos') ?? []).map(photo))).filter(Boolean) as Photo[];
+    const videos = (await Promise.all((read('videos') ?? []).map(async (v: any) => ({ id: videoId(v.url ?? ''), url: v.url, poster: await photo(v.poster) })))).filter((v) => v.id) as Video[];
     return {
-      slug: id, order: data.order ?? en.order ?? alt.order ?? 1e6, title: t('title') || id, role: t('role'), year: t('year'),
+      slug: id, order: data.order ?? read('order') ?? 1e6, title: t('title') || id, role: t('role'), year: t('year'),
       html: md(t('text')), long: t('text').length > 420,
       credits: t('credits').split('\n').map((l: string) => l.trim()).filter(Boolean).map((l: string) => {
         const i = l.indexOf(':');
         return i > 0 ? { who: l.slice(0, i).trim(), name: l.slice(i + 1).trim() } : { who: '', name: l };
       }),
-      wall, ink: inkOn(wall), photos, videos, cover: photos.find((p) => !p.frames) ?? photos[0] ?? videos.find((v) => v.poster)?.poster,
+      wall, ink: inkOn(wall), photos, videos, cover: photos[0] ?? videos.find((v) => v.poster)?.poster,
     };
   }));
   return all.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
-/** Texts of a page (home, projects, resume, contact, legal) with a fallback to the other language. */
+/** Texts of a page (home, projects, resume, contact, legal, privacy) with a fallback to the other languages. */
 export async function getPage(id: string, lang: Lang): Promise<Record<string, any>> {
-  const data = (await getEntry('site', id))?.data ?? { en: {}, ru: {} };
-  const own = data[lang] ?? {}, alt = data[lang === 'en' ? 'ru' : 'en'] ?? {};
-  const out: Record<string, any> = { ...alt };
-  for (const [k, v] of Object.entries(own)) if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) out[k] = v;
-  return out;
+  const data: any = (await getEntry('site', id))?.data ?? {}, read = reader(data, lang);
+  return Object.fromEntries(langs.flatMap((l) => Object.keys(data[l] ?? {})).map((k) => [k, read(k)]));
 }

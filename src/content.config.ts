@@ -24,10 +24,10 @@ const project = z
 export const collections = {
   projects: defineCollection({
     loader: glob({ pattern: '*.yml', base: './src/content/projects' }),
-    schema: z.object({ en: project.nullish(), ru: project.nullish(), order: z.coerce.number().nullish() }),
+    schema: z.object({ en: project.nullish(), ru: project.nullish(), he: project.nullish(), order: z.coerce.number().nullish() }),
   }),
   site: defineCollection({
     loader: glob({ pattern: '*.yml', base: './src/content/site' }),
-    schema: z.object({ en: z.any(), ru: z.any() }),
+    schema: z.object({ en: z.any(), ru: z.any(), he: z.any() }),
   }),
 };

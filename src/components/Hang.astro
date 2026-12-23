@@ -1,18 +1,18 @@
 ---
 // A wall with works hung along one centre line. Scrolls sideways, natively.
+import Way from './Way.astro';
 import { wallStyle } from '../lib/content';
 import { ui, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; wall: string; label: string }
-const { lang, wall, label } = Astro.props;
+interface Props { lang: Lang; wall: string; label: string; name?: string }
+const { lang, wall, label, name } = Astro.props;
 const t = ui[lang];
 ---
 <section class="wall hang" style={wallStyle(wall)} data-hang>
+  <i class="bg" style={name && `view-transition-name:wall-${name}`}></i>
   <div class="track" tabindex="0" role="region" aria-label={label}>
     <div class="intro"><slot name="intro" /></div>
     <div class="works"><slot /></div>
   </div>
-  <div class="steps" hidden>
-    <button class="sq" data-step="-1" aria-label={t.prevPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
-    <button class="sq" data-step="1" aria-label={t.nextPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
-  </div>
+  <button class="glass sq back" data-step="-1" aria-label={t.prevPhoto} hidden><Way to="back" /></button>
+  <button class="glass sq on" data-step="1" aria-label={t.nextPhoto} hidden><Way to="on" /></button>
 </section>

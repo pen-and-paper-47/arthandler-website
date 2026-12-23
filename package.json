@@ -11,7 +11,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/golos-text": "5.3.1",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/ibm-plex-sans-hebrew": "5.3.1",
     "astro": "7.5.3",
     "marked": "18.0.10",
     "sharp": "0.35.6"

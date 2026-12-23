@@ -8,27 +8,15 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const c = await getPage('contact', lang);
 const home = await getPage('home', lang);
+const social = [['LinkedIn', c.linkedin], ['Facebook', c.facebook], ['Instagram', c.instagram]].filter(([, url]) => url);
 ---
 <Base lang={lang} path="contact" page="contact" title={`${t.contact} | ${t.name}`} description={home.seo}>
-  <div class="ground pink talk">
-    <div class="say">
-      <h1>{c.title}</h1>
-      {c.calendly && <p><a class="pill huge" href={c.calendly}>{t.book}</a></p>}
-      <p class="ways"><a href={`tel:${String(c.phone).replace(/[^+\d]/g, '')}`}>{c.phone}</a><a href={`mailto:${c.email}`}>{c.email}</a></p>
-    </div>
-    <form class="paper" data-form data-to={c.email} data-key={c.form_key || undefined} data-sending={t.sending} data-failed={`${t.failed} ${c.email}`}>
-      <h2>{t.question}</h2>
-      <div class="pair">
-        <label for="f-first">{t.first}<input id="f-first" name="first" autocomplete="given-name" required /></label>
-        <label for="f-last">{t.last}<input id="f-last" name="last" autocomplete="family-name" required /></label>
-      </div>
-      <label for="f-email">{t.email}<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
-      <label for="f-subject">{t.subject}<input id="f-subject" name="subject" /></label>
-      <label for="f-message">{t.message}<textarea id="f-message" name="message" rows="5" required></textarea></label>
-      <p class="hint">{t.formHint}{!c.form_key && ` ${t.mailHint}`}</p>
-      <input class="trap" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <button class="pill">{t.send}</button>
-      <p class="done" role="status" data-thanks={c.thanks}></p>
-    </form>
+  <div class="ground say">
+    <h1>{c.title}</h1>
+    <p class="ways"><a href={`tel:${String(c.phone).replace(/[^+\d]/g, '')}`} dir="ltr">{c.phone}</a><a href={`mailto:${c.email}`} dir="ltr">{c.email}</a></p>
+    <p class="go">
+      {c.calendly && <a class="glass" href={c.calendly}>{t.book}</a>}
+      {social.map(([name, url]) => <a class="glass" href={url} rel="me">{name}</a>)}
+    </p>
   </div>
 </Base>

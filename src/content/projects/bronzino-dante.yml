@@ -3,11 +3,9 @@ en:
   role: Full production
   photos:
   - /src/assets/projects/bronzino-dante-01.webp
-  - /src/assets/projects/bronzino-dante-02.webp
   - /src/assets/projects/bronzino-dante-03.webp
   - /src/assets/projects/bronzino-dante-04.webp
   - /src/assets/projects/bronzino-dante-05.webp
-  - /src/assets/projects/bronzino-dante-06.webp
   - /src/assets/projects/bronzino-dante-07.webp
   - /src/assets/projects/bronzino-dante-08.webp
   wall: '#6e1019'
@@ -33,3 +31,15 @@ ru:
     Кураторка: Виктория Маркова
     Архитекторка: Анна Каменских
     Производство: Игорь Кудрявцев
+he:
+  title: 'ברונזינו: דיוקן אלגורי של דנטה'
+  role: הפקה מלאה
+  text: |-
+    בניתי כמה ויטרינות צנועות אבל אלגנטיות לספרים עתיקים ולדיוקן מתקופת הרנסנס. את ההדגשים המדויקים יוצרות כאן שכבות ויניל במרקמים שונים, והגרפיקה הודפסה ישירות על הקירות.
+
+    כל הוויטרינות יוצרו ותוחזקו לפי הדרישות של שימור מונע.
+  credits: |-
+    אמנות: אניולו ברונזינו
+    אוצרות: ויקטוריה מרקובה
+    אדריכלות: אנה קמנסקיך
+    הפקה: אני

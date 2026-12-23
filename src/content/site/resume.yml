@@ -1,9 +1,13 @@
 en:
+  cv: /files/theodor-ivanov-cv.pdf
+  handshake: |-
+    When we shake hands on a project, you get a calm person, even on the night before the opening. If something breaks, I look for the reason first and then fix it, quickly and once. I check everything twice and tell you early which part of the plan is risky.
+
+    I treat your budget as if it were my own. I answer messages and talk plainly with artists, curators, suppliers and accountants. I know what I do well, and when it is better to call someone else.
   experience:
-  - years: 2015–2022
-    position: Founder and technical director
-    place: Arthandler LLC
-    link: https://arthandler.cargo.site/
+  - years: 2015–present
+    position: Technical director
+    place: Self-employed
     text: |-
       Experience as the lead technical director of art projects with budgets up to $3M.
       Leading the full production cycle of exhibition development.
@@ -20,37 +24,34 @@ en:
 
       Contributed as an inhouse science-artist for several public projects.
   education:
-  - years: 2011–2012
+  - years: 2011–2015
+    position: Art history and curatorial studies
+    place: Russian University for the Humanities
+    link: https://www.rsuh.ru/en/
+    text: 'I took a course in art history and curatorial work. Also, in 2012, I organized my own workshop for curatorial students with guest speakers: directors of museums and galleries, producers, independent curators and technicians.'
+  - years: 2011–2015
     position: Contemporary art
     place: Institute of Contemporary Art Moscow
     link: https://icamoscow.ru/en/
     text: Here I got my first contacts with practicing artists and began my career as a technician in the world of contemporary art.
-  - years: 2011–2015
-    position: Art history
+  - years: 2008–2011
+    position: Social anthropology and cross-cultural studies
     place: Russian University for the Humanities
     link: https://www.rsuh.ru/en/
-    text: 'I took a course in art history and curatorial work. Also, in 2012, I organized my own workshop for curatorial students with guest speakers: directors of museums and galleries, producers, independent curators and technicians.'
-  skills:
-  - Entrepreneurial mindset
-  - Calm
-  - Business communications
-  - Quick and accurate problem solving
-  - Analytical mind
-  - Double checker
-  - Low risk approach
-  - Self awareness
   languages:
   - English (fluent)
   - Russian (fluent)
-  - Hebrew (in progress)
+  - Hebrew (fluent)
   - Spanish (basic)
-  - Georgian (basic)
 ru:
+  handshake: |-
+    Если мы ударили по рукам, вы получаете спокойного человека, даже в ночь перед открытием. Когда что-то ломается, я сначала ищу причину, а потом чиню: быстро и один раз. Всё проверяю дважды и заранее говорю, какая часть плана рискованная.
+
+    К вашему бюджету отношусь как к своему. Отвечаю на сообщения и говорю понятным языком с художниками, кураторами, подрядчиками и бухгалтерами. Знаю, что умею хорошо и когда лучше позвать кого-то ещё.
   experience:
-  - years: 2015–2022
-    position: Основатель и технический директор
-    place: ООО Артхэндлер
-    link: https://arthandler.cargo.site/
+  - years: 2015 — настоящее время
+    position: Технический директор
+    place: Работаю на себя
     text: |-
       Опыт работы ведущим техническим директором арт-проектов с бюджетом до $3 млн.
       Ведение полного производственного цикла выставочной застройки.
@@ -67,28 +68,66 @@ ru:
 
       Создавал работы в качестве штатного science-artist.
   education:
-  - years: 2011–2012
+  - years: 2011–2015
+    position: История искусства и кураторские практики
+    place: Российский государственный гуманитарный университет
+    link: https://www.rsuh.ru/en/
+    text: Я прошёл курс искусствоведения и кураторских практик. Также в 2012 году я организовал собственный практикум для студентов-кураторов с приглашёнными спикерами — директорами музеев и галерей, продюсерами, независимыми кураторами и техническими специалистами.
+  - years: 2011–2015
     position: Современное искусство
     place: Институт проблем современного искусства
     link: https://icamoscow.ru/en/
     text: Здесь у меня появились первые контакты с практикующими художниками и началась моя карьера техника в мире современного искусства.
-  - years: 2011–2015
-    position: История искусства
+  - years: 2008–2011
+    position: Социальная антропология и кросс-культурные исследования
     place: Российский государственный гуманитарный университет
     link: https://www.rsuh.ru/en/
-    text: Я прошёл курс искусствоведения и кураторских практик. Также в 2012 году я организовал собственный практикум для студентов-кураторов с приглашёнными спикерами — директорами музеев и галерей, продюсерами, независимыми кураторами и техническими специалистами.
-  skills:
-  - Предпринимательский склад ума
-  - Производство арт-объектов
-  - Бизнес-коммуникация
-  - Быстрое и точное решение проблем
-  - Планирование мероприятий
-  - Дабл-чекер
-  - Низкорисковый подход
-  - Осознанность
   languages:
-  - Английский (свободный)
-  - Русский (свободный)
-  - Иврит (в процессе)
+  - Английский (свободно)
+  - Русский (свободно)
+  - Иврит (свободно)
   - Испанский (базовый)
-  - Грузинский (базовый)
+he:
+  handshake: |-
+    כשאנחנו לוחצים ידיים על פרויקט, אתם מקבלים אדם רגוע, גם בלילה שלפני הפתיחה. אם משהו מתקלקל, אני קודם מחפש את הסיבה ורק אז מתקן: מהר ופעם אחת. אני בודק הכול פעמיים ואומר מראש איזה חלק בתוכנית כרוך בסיכון.
+
+    אני מתייחס לתקציב שלכם כאילו היה שלי. אני עונה להודעות ומדבר בשפה ברורה עם אמנים, אוצרים, ספקים ורואי חשבון. אני יודע מה אני עושה טוב, ומתי עדיף לקרוא למישהו אחר.
+  experience:
+  - years: 2015 – היום
+    position: מנהל טכני
+    place: עצמאי
+    text: |-
+      ניסיון כמנהל טכני ראשי של פרויקטים אמנותיים בתקציבים של עד 3 מיליון דולר.
+      הובלת מחזור ההפקה המלא של הקמת תערוכות.
+      רקע חזק באמנות עכשווית ובאדריכלות.
+      ניסיון גם כמנהל טכני ראשי וגם בשיתוף פעולה עם אנשי מקצוע מתחומים משיקים.
+
+      אני אוהב במיוחד לקחת פרויקטים עם אמנים בתחילת הדרך.
+  - years: 2017–2022
+    position: מנהל תכנון טכני (משרה חלקית)
+    place: המוזיאון הפוליטכני
+    link: https://en.wikipedia.org/wiki/Polytechnic_Museum
+    text: |-
+      פיתחתי טכנולוגיות לייצור מוצגים חדשים עבור האגף החינוכי ומיצבים זמניים.
+
+      יצרתי כאמן־מדען של המוזיאון בכמה פרויקטים ציבוריים.
+  education:
+  - years: 2011–2015
+    position: תולדות האמנות ולימודי אוצרות
+    place: האוניברסיטה הרוסית למדעי הרוח
+    link: https://www.rsuh.ru/en/
+    text: 'למדתי תולדות האמנות ועבודה אוצרותית. ב־2012 גם ארגנתי סדנה משלי לסטודנטים לאוצרות עם מרצים אורחים: מנהלי מוזיאונים וגלריות, מפיקים, אוצרים עצמאיים וטכנאים.'
+  - years: 2011–2015
+    position: אמנות עכשווית
+    place: המכון לאמנות עכשווית, מוסקבה
+    link: https://icamoscow.ru/en/
+    text: כאן יצרתי את הקשרים הראשונים עם אמנים פעילים והתחלתי את הקריירה שלי כטכנאי בעולם האמנות העכשווית.
+  - years: 2008–2011
+    position: אנתרופולוגיה חברתית ומחקר בין־תרבותי
+    place: האוניברסיטה הרוסית למדעי הרוח
+    link: https://www.rsuh.ru/en/
+  languages:
+  - אנגלית (שוטפת)
+  - רוסית (שוטפת)
+  - עברית (שוטפת)
+  - ספרדית (בסיסית)

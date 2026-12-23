@@ -11,25 +11,22 @@ const home = await getPage('home', lang);
 const parts = [[t.experience, r.experience], [t.education, r.education]] as [string, any[]][];
 ---
 <Base lang={lang} path="resume" page="resume" title={`${t.resume} | ${t.name}`} description={home.seo}>
-  <div class="ground pink">
-    <div class="paper cv">
-      <header><h1>{t.resume}</h1>{r.cv && <a class="pill" href={r.cv}>{t.cv}</a>}</header>
+  <div class="ground cv">
+    <header><h1>{t.resume}</h1>{r.cv && <a class="glass" href={r.cv}>{t.cv}</a>}</header>
+    <div class="paper">
+      {r.handshake && <section class="shake"><h2>{t.handshake}</h2><div class="text" set:html={md(r.handshake)} /></section>}
       {parts.map(([title, items]) => items?.length > 0 && (
         <section>
           <h2>{title}</h2>
-          {items.map((x) => (
+          <div>{items.map((x) => (
             <article>
-              <div><strong>{x.years}</strong><p>{x.position}</p>{x.place && (x.link ? <a href={x.link}>{x.place}</a> : <p>{x.place}</p>)}</div>
-              <div set:html={md(x.text)} />
+              <div><b><bdi>{x.years}</bdi></b><p>{x.position}</p>{x.place && (x.link ? <a href={x.link}>{x.place}</a> : <p>{x.place}</p>)}</div>
+              <div class="text" set:html={md(x.text)} />
             </article>
-          ))}
+          ))}</div>
         </section>
       ))}
-      <section class="two">
-        {[[t.skills, r.skills], [t.languages, r.languages]].map(([title, items]) => items?.length > 0 && (
-          <div><h2>{title}</h2><ul>{items.map((s: string) => <li>{s}</li>)}</ul></div>
-        ))}
-      </section>
+      {r.languages?.length > 0 && <section><h2>{t.languages}</h2><ul>{r.languages.map((s: string) => <li>{s}</li>)}</ul></section>}
     </div>
   </div>
 </Base>

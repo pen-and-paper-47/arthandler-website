@@ -24,7 +24,7 @@ slug:
 
 i18n:
   structure: single_file
-  locales: [en, ru]
+  locales: [en, ru, he]
   default_locale: en
 
 collections:
@@ -50,14 +50,14 @@ collections:
         widget: image
         multiple: true
         required: false
-        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на странице, обложкой она не становится.'
+        hint: 'Первое фото — обложка. Можно перетащить сразу все. Порядок меняется мышкой. Гифка до 12 кадров листается прямо на странице проекта.'
         media_folder: /src/assets/projects
         public_folder: /src/assets/projects
         # Имя файла = имя проекта + случайный хвост, чтобы IMG_0001.jpg из разных проектов не перепутались
         media_libraries: { default: { config: { filename_template: '{{slug}}-{{uuid_short}}', transformations: *compress } } }
-      - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Full production, default_localized: { ru: Полный производственный цикл } }
+      - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Full production, default_localized: { ru: Полный производственный цикл, he: הפקה מלאה } }
       - { name: text, label: Описание, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
-      - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина».' }
+      - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина», «Фото: Женя Жуланова».' }
       - { name: wall, label: Цвет стены, widget: color, required: false, default: '#e5dbcf', hint: Фон вокруг фотографий проекта. Цвет надписей подберётся сам. }
       - { name: year, label: Год, widget: string, required: false }
       - name: videos
@@ -101,7 +101,8 @@ singletons:
     i18n: true
     editor: { preview: false }
     fields:
-      - { name: cv, label: Файл резюме (PDF), widget: file, i18n: true, required: false, media_folder: /public/files, public_folder: /files }
+      - { name: cv, label: Файл резюме (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
+      - { name: handshake, label: Моё рукопожатие, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
       - name: experience
         label: Опыт
         label_singular: Место работы
@@ -123,10 +124,9 @@ singletons:
         required: false
         summary: '{{fields.years}}, {{fields.place}}'
         fields: *entry
-      - { name: skills, label: Навыки, widget: list, i18n: true, required: false }
       - { name: languages, label: Языки, widget: list, i18n: true, required: false }
   - name: contact
-    label: Контакты и форма
+    label: Контакты
     icon: mail
     file: /src/content/site/contact.yml
     i18n: true
@@ -139,13 +139,19 @@ singletons:
       - { name: linkedin, label: LinkedIn, widget: string, required: false }
       - { name: facebook, label: Facebook, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
-      - { name: form_key, label: Ключ Web3Forms, widget: string, required: false, hint: 'Бесплатный ключ с web3forms.com. Пока его нет, форма открывает почтовую программу посетителя.' }
-      - { name: thanks, label: Ответ после отправки формы, widget: string, i18n: true, required: false }
-      - { name: privacy, label: Политика конфиденциальности (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
   - name: legal
     label: Правовая информация
     icon: gavel
     file: /src/content/site/legal.yml
+    i18n: true
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Заголовок, widget: string, i18n: true }
+      - { name: text, label: Текст, widget: richtext, i18n: true, modes: [rich_text], editor_components: [] }
+  - name: privacy
+    label: Политика конфиденциальности
+    icon: shield_person
+    file: /src/content/site/privacy.yml
     i18n: true
     editor: { preview: false }
     fields:

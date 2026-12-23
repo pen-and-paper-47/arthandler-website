@@ -3,19 +3,19 @@
 import Pic from './Pic.astro';
 import type { Photo } from '../lib/content';
 import { ui, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; p: Photo; alt: string; label: string; sizes: string; eager?: boolean }
-const { lang, p, alt, label, sizes, eager } = Astro.props;
+interface Props { lang: Lang; p: Photo; alt: string; label: string; sizes: string; eager?: boolean; name?: string }
+const { lang, p, alt, label, sizes, eager, name } = Astro.props;
 const t = ui[lang], frames = p.frames!;
 ---
 <figure class:list={['work', 'flip', { portrait: p.portrait }]} data-flip={p.hold}>
   <div class="frames">
     {frames.map((f, i) => (
       <button class:list={{ on: i === 0 }} data-full={f.full} aria-label={`${label}, ${t.frame(i + 1, frames.length)}`}>
-        <Pic p={f} alt={`${alt}, ${t.frame(i + 1, frames.length)}`} eager={eager && i === 0} sizes={sizes} />
+        <Pic p={f} alt={`${alt}, ${t.frame(i + 1, frames.length)}`} eager={eager && i === 0} sizes={sizes} name={i === 0 ? name : undefined} />
       </button>
     ))}
   </div>
-  <div class="turn" role="group" aria-label={t.series(frames.length)} hidden>
+  <div class="glass turn" role="group" aria-label={t.series(frames.length)} hidden>
     <button data-play aria-label={t.stop} data-stop={t.stop} data-go={t.turn}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-on" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" /><path class="is-off" d="M8 4.5v15l12-7.5z" /></svg>
     </button>

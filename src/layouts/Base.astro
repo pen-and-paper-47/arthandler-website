@@ -1,20 +1,20 @@
 ---
-import '@fontsource-variable/golos-text';
 import '../styles/site.css';
-import { href, ui, type Lang } from '../lib/i18n';
+import Way from '../components/Way.astro';
+import { dirOf, href, langNames, langs, ui, type Lang } from '../lib/i18n';
 import { getPage } from '../lib/content';
 
 interface Props { lang: Lang; path?: string; title: string; description?: string; image?: string; page?: string; noindex?: boolean }
 const { lang, path = '', title, description, image, page, noindex } = Astro.props;
 const t = ui[lang];
-const other: Lang = lang === 'en' ? 'ru' : 'en';
 const c = await getPage('contact', lang);
 const abs = (p: string) => new URL(p, Astro.site).href.replace(/\/$/, '');
 const nav = [['', t.about, 'home'], ['projects', t.projects, 'projects'], ['resume', t.resume, 'resume'], ['contact', t.contact, 'contact']];
 const tel = String(c.phone ?? '').replace(/[^+\d]/g, '');
+const own = { ru: href('ru', path), he: href('he', path) };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} dir={dirOf(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -23,8 +23,7 @@ const tel = String(c.phone ?? '').replace(/[^+\d]/g, '');
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
         <link rel="canonical" href={abs(href(lang, path))} />
-        <link rel="alternate" hreflang="en" href={abs(href('en', path))} />
-        <link rel="alternate" hreflang="ru" href={abs(href('ru', path))} />
+        {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
         <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Arthandler" />
@@ -38,9 +37,9 @@ const tel = String(c.phone ?? '').replace(/[^+\d]/g, '');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
     {!noindex && lang === 'en' && (
-      <script is:inline define:vars={{ ru: href('ru', path) }}>
-        // First visit with a Russian browser opens the Russian version, as the old site did.
-        try { if (!localStorage.lang && /^ru\b/i.test(navigator.language) && !document.referrer.startsWith(location.origin)) location.replace(ru); } catch {}
+      <script is:inline define:vars={{ own }}>
+        // First visit with a Russian or Hebrew browser opens that version.
+        try { const to = own[navigator.language.slice(0, 2).toLowerCase().replace('iw', 'he')]; if (to && !localStorage.lang && !document.referrer.startsWith(location.origin)) location.replace(to); } catch {}
       </script>
     )}
   </head>
@@ -53,25 +52,27 @@ const tel = String(c.phone ?? '').replace(/[^+\d]/g, '');
       </a>
       <nav aria-label={t.menu}>
         {nav.map(([p, label, id]) => <a href={href(lang, p)} aria-current={page === id ? 'page' : undefined}>{label}</a>)}
-        <a class="lang" href={href(other, path)} hreflang={other} lang={other} data-lang={other} aria-label={t.other}>{t.otherShort}</a>
       </nav>
+      <p class="langs" role="group" aria-label={t.language}>
+        {langs.map((l) => <a href={href(l, path)} hreflang={l} lang={l} data-lang={l} aria-label={langNames[l][1]} aria-current={l === lang ? 'true' : undefined}>{langNames[l][0]}</a>)}
+      </p>
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
-      <p><span>{t.call}</span><a href={`tel:${tel}`}>{c.phone}</a></p>
-      <p><span>{t.write}</span><a href={`mailto:${c.email}`}>{c.email}</a></p>
+      <p><span>{t.call}</span><a href={`tel:${tel}`} dir="ltr">{c.phone}</a></p>
+      <p><span>{t.write}</span><a href={`mailto:${c.email}`} dir="ltr">{c.email}</a></p>
       <p><span>{t.follow}</span>
         {c.linkedin && <a href={c.linkedin} rel="me">LinkedIn</a>}
         {c.facebook && <a href={c.facebook} rel="me">Facebook</a>}
         {c.instagram && <a href={c.instagram} rel="me">Instagram</a>}
       </p>
-      <p class="small"><span>© {new Date().getFullYear()} {t.name}</span><a href={href(lang, 'legal')}>{t.legal}</a>{c.privacy && <a href={c.privacy}>{t.privacy}</a>}</p>
+      <p class="end"><span>© {new Date().getFullYear()} {t.name}</span><a href={href(lang, 'privacy')}>{t.privacy}</a><a href={href(lang, 'legal')}>{t.legal}</a></p>
     </footer>
     <dialog class="zoom" data-zoom>
       <div class="slides" tabindex="0"></div>
-      <button class="sq back" data-step="-1" aria-label={t.prevPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
-      <button class="sq fwd" data-step="1" aria-label={t.nextPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
-      <button class="sq shut" data-shut aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg></button>
+      <button class="glass sq back" data-step="-1" aria-label={t.prevPhoto}><Way to="back" /></button>
+      <button class="glass sq on" data-step="1" aria-label={t.nextPhoto}><Way to="on" /></button>
+      <button class="glass sq shut" data-shut aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg></button>
     </dialog>
     <script>import '../scripts/site.js';</script>
   </body>

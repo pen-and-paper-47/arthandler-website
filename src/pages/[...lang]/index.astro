@@ -10,33 +10,37 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const home = await getPage('home', lang);
 const contact = await getPage('contact', lang);
-const all = await getProjects(lang);
-const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter((p: any) => p?.cover);
-const works = picked.length ? picked : all.filter((p) => p.cover).slice(0, 6);
+const all = (await getProjects(lang)).filter((p) => p.cover);
+const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter(Boolean);
+const works = picked.length ? picked : all.slice(0, 6);
+const rest = all.filter((p) => !works.includes(p)).slice(0, 6);
 const face = await photo(home.portrait);
 ---
 <Base lang={lang} page="home" title={`${home.name} | ${t.titles.home}`} description={home.seo} image={works[0]?.cover.full}>
   <Hang lang={lang} wall="#d5a99e" label={t.projects}>
     <Fragment slot="intro">
       <h1><span class="hello">{home.greeting}</span> {home.lead}</h1>
-      <p class="go"><a class="pill" href={href(lang, 'projects')}>{t.projects}</a><a class="pill line" href={href(lang, 'resume')}>{t.resume}</a></p>
+      <p class="go"><a class="glass" href={href(lang, 'projects')}>{t.moreProjects}</a><a class="glass" href={href(lang, 'resume')}>{t.resume}</a></p>
     </Fragment>
     {works.map((p: any, i: number) => (
       <figure class:list={['work', { portrait: p.cover.portrait }]}>
-        <a href={href(lang, `projects/${p.slug}`)}><Pic p={p.cover} alt={p.title} eager={i === 0} sizes="(max-width:760px) 86vw, 66vw" /></a>
+        <a href={href(lang, `projects/${p.slug}`)}><Pic p={p.cover} alt={p.title} eager={i === 0} sizes="(max-width:760px) 86vw, 66vw" name={p.slug} /></a>
         <figcaption class="tag"><a href={href(lang, `projects/${p.slug}`)}>{p.title}</a><span>{p.role}</span></figcaption>
       </figure>
     ))}
-    <p class="tail"><a class="pill" href={href(lang, 'projects')}>{t.allProjects}</a></p>
+    <a class="tail" href={href(lang, 'projects')}>
+      <span class="rest">{rest.map((p) => <Pic p={p.cover!} alt="" sizes="(max-width:760px) 44vw, 24vw" />)}</span>
+      <span class="glass over">{t.moreProjects}</span>
+    </a>
   </Hang>
 
   <section class="me">
-    {face && <Pic p={face} alt={home.name} sizes="(max-width:760px) 60vw, 380px" />}
+    {face && <Pic p={face} alt={home.name} sizes="(max-width:760px) 60vw, 340px" />}
     <div>
       <h2>{home.name}</h2>
-      <p class="pos">{home.position}</p>
-      <div class="big" set:html={md(home.about)} />
-      <p class="go"><a class="pill" href={contact.calendly || href(lang, 'contact')}>{t.book}</a><a class="pill line" href={href(lang, 'contact')}>{t.contact}</a></p>
+      <p>{home.position}</p>
+      <div class="text" set:html={md(home.about)} />
+      <p class="go"><a class="glass" href={contact.calendly || href(lang, 'contact')}>{t.book}</a><a class="glass" href={href(lang, 'contact')}>{t.contact}</a></p>
     </div>
   </section>
 </Base>

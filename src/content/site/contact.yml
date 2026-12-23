@@ -3,10 +3,9 @@ en:
   phone: '+972533507646'
   email: 1385179@gmail.com
   calendly: https://calendly.com/arthandler/30-minute-meeting
-  facebook: https://www.facebook.com/fedor.vonavi/
   linkedin: https://www.linkedin.com/in/theodor-ivanov-93b2ab117/
-  thanks: Thanks for submitting. On workdays, I will answer you within a day!
-  privacy: /files/privacy-policy.pdf
+  facebook: https://www.facebook.com/fedor.vonavi/
 ru:
   title: Напишите мне!
-  thanks: Спасибо за обращение, по будням я отвечаю в течение дня!
+he:
+  title: בואו נדבר

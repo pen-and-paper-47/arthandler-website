@@ -1,0 +1,7 @@
+---
+// Arrow that follows the reading direction: "on" points forward, which is left in Hebrew.
+interface Props { to: 'back' | 'on'; long?: boolean }
+const { to, long } = Astro.props;
+const d = long ? { back: 'M20 12H5m7-7-7 7 7 7', on: 'M4 12h15m-7-7 7 7-7 7' } : { back: 'M15 4 7 12l8 8', on: 'm9 4 8 8-8 8' };
+---
+<svg class="way" viewBox="0 0 24 24" aria-hidden="true"><path d={d[to]} /></svg>
