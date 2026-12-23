@@ -179,7 +179,10 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .paper article+article{padding-top:22px;margin-top:22px;border-top:1px solid #ccc}
 .paper section>.text{max-width:62ch}
 .paper li+li{margin-top:4px}
-.say{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;align-items:center;gap:20px var(--gap);padding:clamp(26px,3vw,44px) var(--edge);background:var(--blush)}
+.say{display:grid;grid-template-columns:max-content auto max-content;justify-content:space-between;align-items:center;gap:20px var(--gap);padding:clamp(26px,3vw,44px) var(--edge);background:var(--blush)}
+.say .glass{white-space:nowrap}
+@media(min-width:1180px){.say .go{flex-wrap:nowrap}}
+@media(max-width:1179px){.say{display:flex;flex-wrap:wrap}.say .go{flex:1 0 100%}}
 .ways{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:var(--h2);font-weight:700}
 .ways a{color:#000;text-decoration-thickness:2px}
 
@@ -219,7 +222,6 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 @media(max-width:999px){
   .hero{grid-template:auto auto var(--rail)/auto auto;justify-content:center;min-height:0}
   .hero .lead{grid-column:1/-1;display:grid;justify-items:center;padding:0;text-align:center}
-  .say{grid-template-columns:auto auto}.say .go{grid-column:1/-1}
 }
 /* Phones */
 @media(max-width:699px){
@@ -241,7 +243,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   .about{grid-template-columns:minmax(0,1fr)}
   .about .tag{order:-1;justify-self:start}
   .paper section,.paper article{grid-template-columns:minmax(0,1fr)}
-  .say{grid-template-columns:minmax(0,1fr);gap:14px}
+  .say{gap:14px}
   .lost{grid-template-columns:minmax(0,1fr)}
   .more>summary{border-width:12px 0}
   .room{--H:96vw;--P:150vw;--far:.54}.door b{width:min-content}
