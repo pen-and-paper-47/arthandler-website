@@ -34,6 +34,7 @@ const own = { ru: href('ru'), he: href('he') };
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
+    <noscript><style>.rest{display:block!important;content-visibility:visible!important}.base{display:none!important}</style></noscript>
     {!lost && lang === 'en' && (
       <script is:inline define:vars={{ own }}>
         // First visit with a Russian or Hebrew browser opens that version.
@@ -45,8 +46,8 @@ const own = { ru: href('ru'), he: href('he') };
     <a class="skip" href="#main">{t.skip}</a>
     <header class="top">
       <a class="brand" href={`${home}#top`}>
-        <span class="mark" aria-hidden="true"></span>
-        <span><strong>{t.name}</strong><span class="trades">{t.trades.map((x) => <span>/ {x} </span>)}</span></span>
+        <strong><span class="mark" aria-hidden="true"></span>{t.name}</strong>
+        <span class="trades">{t.trades.map((x, i) => <>{i > 0 && <i>/</i>}{x}</>)}</span>
       </a>
       <nav aria-label={t.menu}>{nav.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
       <p class="langs" role="group" aria-label={t.language}>

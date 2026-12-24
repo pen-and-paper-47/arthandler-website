@@ -6,8 +6,8 @@ import Way from './Way.astro';
 import { hang, type Spot } from '../lib/hang';
 import type { Project } from '../lib/content';
 import { ui, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; p: Project; next?: string; dark: boolean }
-const { lang, p, next, dark } = Astro.props;
+interface Props { lang: Lang; p: Project; dark: boolean }
+const { lang, p, dark } = Astro.props;
 const t = ui[lang];
 // The best photo opens the row, the video hangs next to it.
 const photos = p.photos.map((photo, i) => ({ photo, n: i + 1 }));
@@ -19,7 +19,7 @@ const at = (s: Spot, k = '') => `--x${k}:${cut(s.x)};--y${k}:${cut(s.y)};--w${k}
 const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] })).sort((m, n) => m.a.x - n.a.x || m.a.y - n.a.y)
   .map(({ work, a, b }) => ({ work, style: `${at(a)};${at(b, 's')}`, sizes: `(min-width:1100px) calc(${cut(a.w)}*(100vh - 252px)), (min-width:700px) ${Math.round(a.w * 57)}vw, ${Math.round(b.w * tall.scale * 88)}vw` }));
 ---
-<section class:list={['wall', { dark, fit: wide.length < 2, lone: tall.length * tall.scale < 1, last: !next }]} id={p.slug} aria-labelledby={`${p.slug}-title`}
+<section class:list={['wall', { dark, fit: wide.length < 2, lone: tall.length * tall.scale < 1 }]} id={p.slug} aria-labelledby={`${p.slug}-title`}
   style={`--len:${cut(wide.length)};--lens:${cut(tall.length)};--ks:${cut(tall.scale)}`}>
   <h2 id={`${p.slug}-title`}>{p.title}</h2>
   <div class="hang" data-hang>
@@ -54,5 +54,4 @@ const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] 
       {p.credits.length > 0 && <dl>{p.credits.map((c) => <div><dt>{c.who}</dt><dd>{c.name}</dd></div>)}</dl>}
     </div>
   </div>
-  {next && <a class="glass next" href={`#${next}`}>{t.next}<Way to="down" /></a>}
 </section>

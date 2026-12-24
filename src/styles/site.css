@@ -14,7 +14,7 @@
   --bar:72px;--edge:clamp(20px,4.4vw,68px);--gap:clamp(24px,3.2vw,56px);--col:clamp(290px,27vw,460px);
   --ink:#000;--pane:rgb(255 255 255/.34);--shine:rgb(255 255 255/.42);
   --hung:0 1px 1px rgb(0 0 0/.35),0 5px 9px rgb(0 0 0/.18);
-  --rail:76px;--ground:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%) bottom/100% var(--rail) no-repeat,linear-gradient(var(--floor),var(--floor)) bottom/100% var(--rail) no-repeat;
+  --rail:64px;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar)}
@@ -55,18 +55,22 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 
 /* Header: a strip of glass that stays on top and scrolls to the parts of the page */
 .top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 34px;min-height:var(--bar);padding:8px var(--edge);background:rgb(255 255 255/.86);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
-.brand{display:flex;gap:11px;margin-inline-end:auto;color:#000;line-height:1.3;text-decoration:none}
-.mark{flex:none;width:14px;height:14px;margin-top:.55em;background:#000}
-.brand strong{display:block;font-size:var(--h2)}
-.trades{font-size:var(--s);color:#555}.trades span{white-space:nowrap}
+.brand{display:grid;margin-inline-end:auto;color:#000;line-height:1.3;text-decoration:none}
+.brand strong{font-size:var(--h2)}
+.mark{display:inline-block;width:.7em;height:.7em;margin-inline-end:.46em;background:#000}
+:lang(he) .mark{width:.64em;height:.64em}
+.trades{font-size:var(--s);color:#555;white-space:nowrap}.trades i{margin:0 .22em;font-style:normal}
 .top nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .langs{display:flex;gap:16px}
 .top nav a,.langs a{padding:10px 0;color:#000;text-decoration:none}
 .top nav a:hover,.langs a:hover,.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 .top [aria-current]{font-weight:700}
 
+/* Every room stands on the same floor, --rail high. */
+.hero,.wall{background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%),linear-gradient(var(--floor),var(--floor));background-position:bottom;background-size:100% var(--rail);background-repeat:no-repeat}
+
 /* Entrance: everything gathers around the portrait */
-.hero{--tag:86px;display:grid;grid-template:minmax(0,1fr) var(--rail)/minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(22px,4svh,44px) var(--gap);min-height:calc(100svh - var(--bar));padding:clamp(26px,5svh,60px) var(--edge) 0;background:var(--ground),var(--blush)}
+.hero{--tag:86px;--rail:76px;display:grid;grid-template:minmax(0,1fr) var(--rail)/minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(22px,4svh,44px) var(--gap);min-height:calc(100svh - var(--bar));padding:clamp(26px,5svh,60px) var(--edge) 0;background-color:var(--blush)}
 .sign{grid-column:1/-1;justify-self:center}
 .hero h1,.hero .lead{padding-bottom:var(--tag)}
 .hero h1{text-align:end}
@@ -79,9 +83,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 
 /* A project is a wall. --S is the height of the strip of works, every size on the strip is a share of it. */
 .wall{--pad:var(--edge);--paint:var(--light);--panel:var(--grey);--S:min(57vw,56svh);--room:calc(100vw - 2*var(--edge) - 18px);
-  position:relative;display:grid;gap:clamp(18px,2.6svh,28px) var(--gap);padding-top:clamp(28px,5svh,60px);color:#000;
-  background:var(--ground),var(--paint)}
-.wall.last{padding-bottom:calc(var(--rail) + 26px)}
+  position:relative;display:grid;gap:clamp(18px,2.6svh,28px) var(--gap);padding-block:clamp(28px,5svh,60px) calc(var(--rail) + 26px);color:#000;background-color:var(--paint)}
 .wall.dark{--paint:var(--grey);--panel:var(--light)}
 .wall.fit{--S:min(57vw,56svh,var(--room)/var(--len))}
 .wall>h2,.wall>.about{margin-inline:var(--edge)}
@@ -112,11 +114,10 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px var(--gap);align-items:start}
 .about .text{max-width:62ch}
 .about .tag{max-width:24em}
-.next{justify-self:end;align-self:center;height:52px;margin:0 var(--edge) calc((var(--rail) - 52px)/2)}
 
 /* Wide screens: the text stands on a partition in front of the wall, the strip passes behind it */
 @media(min-width:1100px) and (min-aspect-ratio:1/1){
-  .wall,.wall.fit,.wall.last{--w1:clamp(384px,34vw,580px);--pad:clamp(28px,3.2vw,60px);--room:calc(100vw - var(--w1) - var(--pad) - var(--edge) - 18px);--tall:calc(100svh - var(--bar) - var(--rail) - 104px);
+  .wall,.wall.fit{--w1:clamp(384px,34vw,580px);--pad:clamp(28px,3.2vw,60px);--room:calc(100vw - var(--w1) - var(--pad) - var(--edge) - 18px);--tall:calc(100svh - var(--bar) - var(--rail) - 104px);
     --S:max(240px,min(var(--tall),var(--room)/1.5));
     grid-template:auto minmax(0,1fr) var(--rail)/var(--w1) minmax(0,1fr);gap:0;min-height:calc(100svh - var(--bar));padding:0}
   .wall.fit{--S:max(200px,min(var(--tall),var(--room)/var(--len)))}
@@ -129,7 +130,6 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   .hang{--air:max(24px,(100svh - var(--bar) - var(--rail) - var(--S))/2);grid-area:1/2/3/3;align-self:start;position:sticky;top:calc(var(--bar) + var(--air));margin-block:var(--air);overflow-x:clip}
   .plan{grid-area:3/2;align-self:center}
   .plan i{background-color:rgb(255 255 255/.55)}
-  .wall>.next{grid-area:3/2;margin-block:0}
 }
 
 /* Labels, like the ones next to a work in a museum */
@@ -154,20 +154,11 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .turn [aria-current]{background:#000;color:#fff}
 .turn .is-off,.turn.idle .is-on{display:none}.turn.idle .is-off{display:block}
 
-/* The rest of the projects: a cut through the building shows the next room */
-.more>summary{position:relative;display:grid;place-items:center;border:solid #000;border-width:16px 0}
-.room{--H:min(62svh,46vw);--P:56vw;--far:.42;--in:calc(50% - 50%*var(--far));--out:calc(50% + 50%*var(--far));--D:calc(var(--P)*(1/var(--far) - 1));
-  direction:ltr;position:relative;display:block;width:100%;height:var(--H);overflow:hidden;perspective:var(--P);background:linear-gradient(90deg,transparent,rgb(0 0 0/.12) 30% 70%,transparent) var(--grey)}
-.room>*{position:absolute;inset:0}
-.sky{background:linear-gradient(#fff,rgb(255 255 255/.86));clip-path:polygon(0 0,100% 0,var(--out) var(--in),var(--in) var(--in))}
-.ground{background:linear-gradient(transparent 66%,rgb(0 0 0/.2) 72%,transparent) var(--floor);clip-path:polygon(0 100%,var(--in) var(--out),var(--out) var(--out),100% 100%)}
-.room>.end{inset:var(--in);background:var(--light)}
-.side{display:flex;align-items:center;justify-content:space-evenly;width:var(--D);transform-origin:left;transform:rotateY(90deg)}
-.room>.far{left:auto;transform-origin:right;transform:rotateY(-90deg);flex-direction:row-reverse}
-.side img{width:27%;height:auto;aspect-ratio:var(--r);object-fit:cover;box-shadow:0 8px 14px rgb(0 0 0/.3)}
-.door{position:absolute;display:grid;justify-items:center;gap:14px;font-size:var(--h1);line-height:1.1;text-align:center}
-@media(max-height:560px){.door{display:flex;align-items:center;gap:20px}}
-.door svg{transition:rotate .3s}[open]>summary .door svg{rotate:180deg}
+/* The rest of the projects: a button on the floor of the last wall. The floor slides down and uncovers them. */
+.base{position:relative;z-index:2;display:grid;place-items:center end;height:max(64px,var(--rail));margin-top:calc(-1*var(--rail));padding-inline:var(--edge);background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%) var(--floor)}
+.base[hidden]{display:none}
+.rest{isolation:isolate}
+.plan{z-index:3}
 
 /* Resume and contacts */
 .cv{padding:clamp(36px,4.4vw,70px) var(--edge);background:var(--light)}
@@ -200,14 +191,33 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .lost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;min-height:calc(100svh - var(--bar));align-content:center;padding:48px var(--edge);background:var(--blush)}
 .lost p{margin-top:16px}
 
-/* Full-screen photos */
-.zoom{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--light);overflow:hidden}
+/* Close-up. --side and --lid keep the space around a photo free for buttons and for the edges of its neighbours. */
+.zoom{--side:clamp(76px,6vw,100px);--lid:24px;position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--light);overflow:hidden}
 .zoom::backdrop{background:#000}
 .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:zoom-out}
-.slides div{flex:none;display:grid;place-items:center;width:100%;height:100%;padding:clamp(0px,1.4vw,24px);scroll-snap-align:center;scroll-snap-stop:always}
-.slides img{background:center/cover;width:min(100%,(100dvh - clamp(0px,2.8vw,48px))*var(--r));height:auto}
+.slides div{flex:none;display:grid;place-items:center;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.slides img{background:center/cover;width:min(100vw - 2*var(--side),(100dvh - 2*var(--lid))*var(--r));height:auto}
 .zoom .sq{position:absolute;top:calc(50% - 28px)}
 .zoom .back{inset-inline-start:12px}.zoom .on{inset-inline-end:12px}.zoom .shut{inset-inline-end:12px;top:12px}
+/* Mouse: the arrows come up when it moves, beside the photo or under it. */
+@media(hover:hover){
+  .zoom .back,.zoom .on{opacity:0;transition:opacity .25s,background-color .2s}
+  .zoom.awake .sq,.zoom .sq:hover,.zoom .sq:focus-visible{opacity:1}
+  @media(max-aspect-ratio:6/5){
+    .zoom{--side:12px;--lid:84px}
+    .zoom .back,.zoom .on{top:auto;bottom:14px}.zoom .back{inset-inline-start:calc(50% - 62px)}.zoom .on{inset-inline-end:calc(50% - 62px)}
+  }
+}
+/* Touch: no arrows, the neighbours look in from both sides. */
+@media(hover:none){
+  .zoom{--side:20px;--lid:68px}
+  .zoom .back,.zoom .on{display:none}
+  .slides{gap:8px}
+  .slides div{width:auto}
+  .slides::before,.slides::after{content:'';flex:none;width:calc((100vw - min(100vw - 2*var(--side),(100dvh - 2*var(--lid))*var(--first,1.5)))/2 - 8px)}
+  .slides::after{width:calc((100vw - min(100vw - 2*var(--side),(100dvh - 2*var(--lid))*var(--final,1.5)))/2 - 8px)}
+  @media(orientation:landscape){.zoom{--lid:12px}}
+}
 
 ::view-transition-group(work){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.1,.2,1)}
 ::view-transition-group(root){animation-duration:.3s}
@@ -215,9 +225,10 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 /* Narrow screens: two rows in the header, only the menu stays on top */
 @media(max-width:1000px){
   :root{--bar:48px}
-  .top{top:-66px;display:grid;grid-template:66px var(--bar)/minmax(0,1fr) auto;gap:0 14px;padding-block:0}
+  .top{top:-62px;display:grid;grid-template:62px var(--bar)/minmax(0,1fr) auto;gap:0 14px;padding-block:0}
+  .brand,.langs{align-self:first baseline}.brand{grid-area:1/1/2/3;padding-top:10px}.langs{grid-area:1/2;z-index:1}
   .top nav{grid-area:2/1/3/3;gap:0 32px}
-  .langs{align-self:start;margin-top:13px}.langs a{padding:3px 0}
+  .langs a{padding:3px 0}
 }
 @media(max-width:999px){
   .hero{grid-template:auto auto var(--rail)/auto auto;justify-content:center;min-height:0}
@@ -227,6 +238,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 @media(max-width:699px){
   :root{--hello:25vw;--p:16px}
   .top nav{justify-content:space-between;gap:0 10px}
+  .trades{font-size:13px}
   .hero{grid-template:auto auto auto var(--rail)/minmax(0,1fr);justify-items:center;gap:22px;padding-block:30px 0}
   .hero h1{padding:0;text-align:center}
   .hero img{width:56vw}
@@ -245,12 +257,11 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   .paper section,.paper article{grid-template-columns:minmax(0,1fr)}
   .say{gap:14px}
   .lost{grid-template-columns:minmax(0,1fr)}
-  .more>summary{border-width:12px 0}
-  .room{--H:96vw;--P:150vw;--far:.54}.door b{width:min-content}
+  .wall{--rail:44px}.base{--rail:44px;place-items:center}
   .say .go{flex-wrap:nowrap;gap:8px}.say .glass.glass{flex:auto;min-height:46px;padding-inline:8px;font-size:var(--s)}
   .ways{gap:4px 20px;font-size:17px}
 }
 @media(prefers-reduced-motion:no-preference){.loaded,.track,.slides{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.frames .on{transition:none}}
 .dragging .track,.track.held{scroll-behavior:auto;scroll-snap-type:none}
-@media print{.top,.hero,.start,.wall,.more,.say,.foot,.cv header .glass{display:none}.cv{padding:0;background:none}.paper{box-shadow:none;padding:0}.paper article{break-inside:avoid}}
+@media print{.top,.hero,.start,.wall,.base,.say,.foot,.cv header .glass{display:none}.cv{padding:0;background:none}.paper{box-shadow:none;padding:0}.paper article{break-inside:avoid}}

@@ -55,18 +55,34 @@ for (const hang of $$('[data-hang]')) {
   });
 }
 
-/* A link to something folded (a project under "More projects", the policy) unfolds it first. */
+/* "More projects" is a button on the floor under the last wall. The floor slides down and uncovers the walls behind it. */
+const uncover = (rest) => { rest.hidden = false; rest.nextElementSibling.hidden = true; };
+for (const rest of $$('.rest')) {
+  const base = rest.nextElementSibling;
+  rest.addEventListener('beforematch', () => uncover(rest));
+  base.firstElementChild.addEventListener('click', (e) => {
+    const keys = e.detail === 0, end = () => { uncover(rest); if (keys) rest.querySelector('.track').focus({ preventScroll: true }); };
+    if (rest.style.overflow) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+    // The next wall needs some room on the screen to be seen.
+    const low = base.getBoundingClientRect().top - innerHeight * 0.45;
+    rest.hidden = false;
+    rest.style.overflow = 'clip';
+    rest.animate([{ height: 0 }, { height: `${innerHeight * 1.5}px` }], { duration: 1500, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.then(() => { rest.style.overflow = ''; end(); });
+    if (low > 0) scrollBy({ top: low });
+  });
+}
+
+/* A link to something folded (a project further down, the policy) unfolds it first. */
 const unfold = (id) => {
-  const el = id ? document.getElementById(id) : null, fold = el?.closest('details:not([open])');
-  if (fold) fold.open = true;
+  const el = id ? document.getElementById(id) : null, fold = el?.closest('details:not([open]),.rest[hidden]');
+  if (fold?.matches('.rest')) uncover(fold);
+  else if (fold) fold.open = true;
   return fold && el;
 };
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) unfold(a.hash.slice(1)); }, true);
 addEventListener('hashchange', () => unfold(location.hash.slice(1))?.scrollIntoView());
 unfold(location.hash.slice(1))?.scrollIntoView();
-
-/* "More projects" lets you into the next room at once. */
-for (const more of $$('.more')) more.firstElementChild.addEventListener('click', () => { if (!more.open) requestAnimationFrame(() => more.querySelector('.wall').scrollIntoView()); });
 
 /* An address with a place in it opens right there; smooth scrolling starts after that. */
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('loaded'), 100));
@@ -74,7 +90,7 @@ addEventListener('load', () => setTimeout(() => document.documentElement.classLi
 /* The menu marks the part of the page you are in. */
 // Contacts are low, so at the very end of the page they are "here" although they never reach the top.
 const atEnd = () => scrollY + innerHeight > document.documentElement.scrollHeight - 60;
-const above = (el) => el?.offsetParent && el.getBoundingClientRect().top < (atEnd() ? innerHeight : innerHeight / 3);
+const above = (el) => el?.offsetParent && !el.closest('[hidden]') && el.getBoundingClientRect().top < (atEnd() ? innerHeight : innerHeight / 3);
 const menus = $$('.top nav').map((nav) => $$('a', nav).map((a) => [a, a.hash && document.getElementById(a.hash.slice(1))]));
 const mark = () => {
   for (const menu of menus) {
@@ -118,9 +134,15 @@ const zoom = document.querySelector('[data-zoom]');
 if (zoom) {
   const slides = zoom.querySelector('.slides'), [prev, next] = $$('[data-step]', zoom);
   let shown = [], home;
-  const at = () => Math.round(Math.abs(slides.scrollLeft) / slides.clientWidth);
-  const show = () => { prev.hidden = at() === 0; next.hidden = at() >= slides.children.length - 1; };
-  const to = (n) => ({ left: way(slides) * n * slides.clientWidth });
+  // Photos differ in width, so the current one is the one nearest to the middle of the screen.
+  const off = (d) => { const r = d.getBoundingClientRect(); return r.left + r.width / 2 - innerWidth / 2; };
+  const at = () => [...slides.children].reduce((best, d, i, all) => (Math.abs(off(d)) < Math.abs(off(all[best])) ? i : best), 0);
+  const to = (n, behavior) => { const d = slides.children[n]; if (d) slides.scrollBy({ left: off(d), behavior }); };
+  const show = () => { const n = at(); prev.hidden = n === 0; next.hidden = n === slides.children.length - 1; };
+  // The arrows come up when the mouse moves and leave when it rests.
+  let rest;
+  const wake = () => { zoom.classList.add('awake'); clearTimeout(rest); rest = setTimeout(() => zoom.classList.remove('awake'), 1800); };
+  zoom.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') wake(); });
   // The photo itself moves between the wall and the screen where the browser can do that.
   const move = (from, change) => {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return change();
@@ -152,10 +174,13 @@ if (zoom) {
       d.append(i);
       return d;
     }));
+    slides.style.setProperty('--first', slides.firstChild.firstChild.style.getPropertyValue('--r'));
+    slides.style.setProperty('--final', slides.lastChild.firstChild.style.getPropertyValue('--r'));
     move(b.querySelector('img'), () => {
       zoom.showModal();
-      slides.scrollTo({ ...to(n), behavior: 'instant' });
+      to(n, 'instant');
       show();
+      wake();
       return slides.children[n].firstChild;
     });
   });
@@ -175,14 +200,15 @@ if (zoom) {
   };
   slides.addEventListener('scroll', show, { passive: true });
   zoom.addEventListener('click', (e) => {
-    const s = e.target.closest('[data-step]');
-    if (s) slides.scrollTo(to(at() + +s.dataset.step));
+    const s = e.target.closest('[data-step]'), near = [...slides.children].indexOf(e.target.closest('.slides div')), n = at();
+    if (s) to(n + +s.dataset.step);
+    else if (near >= 0 && near !== n) to(near);
     else shut();
   });
   zoom.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
   zoom.addEventListener('keydown', (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (dir) { e.preventDefault(); slides.scrollTo(to(at() + dir * way(slides))); }
+    if (dir) { e.preventDefault(); to(at() + dir * way(slides)); }
   });
   zoom.addEventListener('close', () => { home?.focus({ preventScroll: true }); slides.replaceChildren(); });
 }
