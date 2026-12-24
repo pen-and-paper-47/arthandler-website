@@ -108,7 +108,8 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .plan{position:relative;width:calc(var(--len)*var(--S));height:calc(var(--S) + 7px);margin-inline:var(--pad);border-bottom:1px solid;cursor:pointer;touch-action:pan-y}
 .plan i{inset-inline-start:calc(var(--x0)*var(--S));border:1px solid transparent;background:rgb(0 0 0/.24) padding-box}
 .plan[hidden]{display:block;visibility:hidden}.fit .plan.plan{display:none}
-.who{position:absolute;bottom:0;overflow:visible;translate:0 calc(var(--S)*.38*(1 - cos(var(--swing,0)*1deg)));inset-inline-start:calc(var(--S)*(.35 + var(--at,0)*(var(--len) - .7)));width:calc(var(--S)*.38);margin-inline-start:calc(var(--S)*-.19);fill:#000;stroke:none}
+.who{position:absolute;bottom:0;overflow:visible;translate:calc(var(--way,1)*var(--at,0)*var(--S)*(var(--len) - .7)) calc(var(--S)*.38*(1 - cos(var(--swing,0)*1deg)));inset-inline-start:calc(var(--S)*.35);width:calc(var(--S)*.38);margin-inline-start:calc(var(--S)*-.19);fill:#000;stroke:none}
+[dir=rtl] .who{--way:-1}
 /* --swing turns the legs in opposite directions, both around the hips; at rest they stand side by side. */
 .leg{transform-origin:8px 19px;transform:rotate(calc(var(--swing,0)*1deg)) translateX(var(--in,0px));transition:transform .25s}
 .leg+.leg{transform:rotate(calc(var(--swing,0)*-1deg)) translateX(calc(-1*var(--in,0px)))}

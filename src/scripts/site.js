@@ -18,6 +18,12 @@ const drift = (from, to, time, draw, end, speed = 0) => {
   });
   return run;
 };
+/* One step of a gallery: short, it starts at once and slows down before it stops. A throw of the mouse or a second click
+   during the step keeps its speed. */
+const stride = (from, to, draw, end, speed = 0) => {
+  const path = to - from, time = between(380, 340 + Math.abs(path) * 0.06, 900), brisk = (2 * path) / time;
+  return drift(from, to, time, draw, end, speed * path < 0 || Math.abs(speed) > Math.abs(brisk) ? speed : brisk);
+};
 /* Only a flight across the whole screen is left out for those who asked their system for less motion. */
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover)');
 
@@ -27,36 +33,33 @@ const columns = (track) => {
   return $$('.stop', track).filter((s) => s.offsetWidth).map((s) => { const x = s.getBoundingClientRect(); return to > 0 ? { from: x.left - r.left - pad, till: x.right - r.left } : { from: r.right - x.right - pad, till: r.right - x.left }; });
 };
 for (const hang of $$('[data-hang]')) {
-  const track = hang.querySelector('.track'), plan = hang.parentElement.querySelector('.plan'), [back, on] = $$(':scope>[data-step]', hang);
+  const track = hang.querySelector('.track'), plan = hang.parentElement.querySelector('.plan'), [back, on] = $$(':scope>[data-step]', hang), who = plan.querySelector('.who');
   const room = () => track.scrollWidth - track.clientWidth, here = () => Math.abs(track.scrollLeft);
   plan.prepend(...$$('.work', track).map((w) => { const i = document.createElement('i'); i.style.cssText = w.style.cssText; return i; }));
 
-  // `hand` is the speed at which the mouse has thrown the strip: then it only slows down.
+  // `goal` is where the strip is going, `hand` the speed at which the mouse has thrown it.
   let move = null, goal = null;
   const halt = () => { move?.stop(); move = goal = null; track.classList.remove('held'); };
   const glide = (to, hand = 0) => {
-    const from = here(), till = between(0, to, room()), path = Math.abs(till - from), side = way(track), speed = hand || move?.speed;
+    const from = here(), till = between(0, to, room()), side = way(track), speed = hand || move?.speed;
     halt();
-    if (path < 1) return;
+    if (Math.abs(till - from) < 1) return;
     goal = till;
     track.classList.add('held');
-    move = drift(from, till, hand ? between(420, (3 * path) / Math.abs(hand), 1000) : between(650, 600 + path * 0.7, 1500), (x) => { track.scrollLeft = side * x; }, halt, speed);
+    move = stride(from, till, (x) => { track.scrollLeft = side * x; }, halt, speed);
   };
-  // Forward: the first column that does not fit comes to the front. Back: as many columns as fit.
-  const go = (dir) => {
-    const at = here(), base = goal ?? at, view = track.clientWidth, all = columns(track).map((c) => ({ x: at + c.from, from: at + c.from - base, till: at + c.till - base }));
-    const next = dir > 0 ? all.find((c) => c.from > 8 && c.till > view) ?? all.at(-1) : all.find((c) => c.from < -8 && c.from > 60 - view) ?? all.findLast((c) => c.from < -8);
-    if (next) glide(next.x);
-  };
-  // The strip always comes to rest at a whole work: after a drag, a wheel, a click on the miniature.
+  // The strip always rests at a whole work, and every click moves it on by one: the next column comes to the front.
   const rests = () => columns(track).map((c) => between(0, here() + c.from, room()));
   const whole = (x) => rests().reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a), 0);
-  // Left between two works it goes on the way it was moving, and turns back only from the very first steps.
+  const next = (x) => rests().find((s) => s > x) ?? room(), previous = (x) => rests().findLast((s) => s < x) ?? 0;
+  const go = (dir) => { const x = goal ?? here(); glide(dir > 0 ? next(x + 8) : previous(x - 8)); };
+  // Left between two works after a drag or a wheel, it finishes the step it was making; a touch by accident takes it back.
   let heading = 1, was = 0;
   const settle = (speed = 0) => {
-    if (Math.abs(speed) > 0.2) return glide(whole(here() + speed * 260), speed);
-    const x = here(), a = Math.max(0, ...rests().filter((s) => s <= x + 1)), b = Math.min(room(), ...rests().filter((s) => s >= x - 1)), share = b > a ? (x - a) / (b - a) : 0;
-    glide(share > (heading > 0 ? 0.12 : 0.88) ? b : a);
+    const thrown = Math.abs(speed) > 0.2, dir = Math.sign(thrown ? speed : heading), x = here(), far = whole(x + speed * 260);
+    if (thrown && (far - x) * dir > 8) return glide(dir > 0 ? Math.max(far, next(x)) : Math.min(far, previous(x)), speed);
+    const slack = thrown ? 0 : 48;
+    glide(dir > 0 ? next(x - slack) : previous(x + slack), speed);
   };
 
   // Photos of the next screen load before the strip gets there, but only on a wall that is near.
@@ -72,17 +75,22 @@ for (const hang of $$('[data-hang]')) {
   };
   new IntersectionObserver(([e], all) => { if (e.isIntersecting) { near = true; all.disconnect(); fetchNext(); } }, { rootMargin: '50% 0px' }).observe(track);
 
-  // The visitor under the strip walks after it, he never jumps.
-  let at = 0, to = 0, last = 0, walking = 0;
+  // The visitor in the miniature has a pace of his own, about his own height per second, however fast the strip moves.
+  // He sets off, walks up to the photos in view and stops; only when they are far away he hurries, with longer steps.
+  let at = 0, to = 0, pace = 0, steps = 0, last = 0, walking = 0;
   const walk = (now) => {
-    const path = plan.clientWidth;
-    at += (to - at) * (1 - Math.exp(-between(1, now - last, 50) / 90));
+    const tall = who.getBoundingClientRect().height, path = plan.clientWidth - 0.87 * tall, left = (to - at) * path, ms = between(1, now - last, 50);
+    const stroll = tall / 1000, push = stroll / 220, long = Math.max(1, 0.7 + (0.3 * Math.abs(pace)) / stroll);
+    const wish = Math.sign(left) * Math.min(between(stroll, Math.abs(left) / 1500, stroll * 2.6), Math.sqrt(1.5 * push * Math.abs(left)));
+    const there = Math.abs(left) < 0.2 && Math.abs(pace) < stroll / 2;
     last = now;
-    if (Math.abs(to - at) * path < 0.15) at = to;
+    pace = there ? 0 : pace + between(-push * ms, wish - pace, push * ms);
+    at = there ? to : at + (pace * ms) / path;
+    steps += (Math.abs(pace) * ms) / (0.123 * tall * long);
     plan.style.setProperty('--at', at.toFixed(5));
-    plan.style.setProperty('--swing', at === to ? 0 : (Math.sin((at * path * 11.8) / plan.clientHeight) * 25).toFixed(1));
-    plan.classList.toggle('walking', at !== to);
-    walking = at === to ? 0 : requestAnimationFrame(walk);
+    plan.style.setProperty('--swing', (Math.sin(steps) * 25 * long * Math.min(1, Math.abs(pace) / (0.6 * stroll))).toFixed(1));
+    plan.classList.toggle('walking', !there);
+    walking = there ? 0 : requestAnimationFrame(walk);
   };
   const state = () => {
     const max = room(), x = here();
@@ -92,8 +100,8 @@ for (const hang of $$('[data-hang]')) {
     back.hidden = x < 8;
     on.hidden = x > max - 8;
     plan.hidden = max < 8;
-    to = max > 0 ? between(0, x / max, 1) : 0;
-    if (!walking) { last = performance.now(); walking = requestAnimationFrame(walk); }
+    to = max > 0 ? between(0, (goal ?? x) / max, 1) : 0;
+    if (!walking && to !== at && !plan.hidden) { last = performance.now(); walking = requestAnimationFrame(walk); }
   };
 
   back.addEventListener('click', () => go(-1));
@@ -238,7 +246,7 @@ if (zoom) {
     halt();
     aim = n;
     slides.classList.add('held');
-    move = drift(from, from + path, between(450, 380 + Math.abs(path) * 0.2, 1000), (x) => { slides.scrollLeft = x; }, halt, speed);
+    move = stride(from, from + path, (x) => { slides.scrollLeft = x; }, halt, speed);
   };
   const show = () => { const n = at(); prev.hidden = n === 0; next.hidden = n === slides.children.length - 1; };
   // The arrows come up when the mouse moves and leave when it rests.
