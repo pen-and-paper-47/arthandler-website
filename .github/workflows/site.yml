@@ -1,10 +1,9 @@
 name: Сайт
 
-# Сайт ещё не открыт, поэтому сборка и публикация запускаются только вручную.
-# Чтобы каждая правка из админки публиковалась сама, уберите решётку перед push.
+# Сайт собирается и обновляется сам: после каждого сохранения в админке и каждой правки в ветке main.
 on:
+  push: { branches: [main] }
   workflow_dispatch:
-  # push: { branches: [main] }
 
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
