@@ -3,7 +3,10 @@ backend:
   name: github
   repo: pen-and-paper-47/arthandler-website
   branch: main
+  # Кнопка «Войти через GitHub» заработает, когда к ней будет подключён сервис входа. До этого вход по токену.
+  auth_methods: [token]
 
+app_title: arthandler.online
 site_url: https://www.arthandler.online
 logo:
   src: /favicon.svg
