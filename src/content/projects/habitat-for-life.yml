@@ -1,18 +1,19 @@
 en:
+  order: 8
   title: 'Habitat for Life: City and Water'
-  role: Technical director
   photos:
-  - /src/assets/projects/habitat-for-life-01.webp
-  - /src/assets/projects/habitat-for-life-02.webp
-  - /src/assets/projects/habitat-for-life-03.webp
-  - /src/assets/projects/habitat-for-life-04.webp
-  - /src/assets/projects/habitat-for-life-05.webp
-  - /src/assets/projects/habitat-for-life-06.webp
-  - /src/assets/projects/habitat-for-life-07.webp
-  - /src/assets/projects/habitat-for-life-08.webp
-  - /src/assets/projects/habitat-for-life-09.webp
-  - /src/assets/projects/habitat-for-life-10.webp
-  - /src/assets/projects/habitat-for-life-11.webp
+    - /src/assets/projects/habitat-for-life-01.webp
+    - /src/assets/projects/habitat-for-life-02.webp
+    - /src/assets/projects/habitat-for-life-03.webp
+    - /src/assets/projects/habitat-for-life-04.webp
+    - /src/assets/projects/habitat-for-life-05.webp
+    - /src/assets/projects/habitat-for-life-06.webp
+    - /src/assets/projects/habitat-for-life-07.webp
+    - /src/assets/projects/habitat-for-life-08.webp
+    - /src/assets/projects/habitat-for-life-09.webp
+    - /src/assets/projects/habitat-for-life-10.webp
+    - /src/assets/projects/habitat-for-life-11.webp
+  role: Technical director
   text: |-
     In this project I acted as technical director, i.e. I coordinated the work of the developers and technical contractors, and in critical cases I acted as a reserve force to eliminate problems. Throughout the project, I was involved in the development of technical solutions and provided logistics and quality control.
 
@@ -23,8 +24,8 @@ en:
     AV: BSS Group
     Development: Art Drive
     Photo: Julia Zaharova
-  order: 7
 ru:
+  order: 8
   title: 'Среда обитания для жизни: город и вода'
   role: Технический директор
   text: |-
@@ -38,6 +39,7 @@ ru:
     Разработка: Арт Драйв
     Фото: Юлия Захарова
 he:
+  order: 8
   title: 'סביבת חיים: עיר ומים'
   role: מנהל טכני
   text: |-

@@ -1,22 +1,23 @@
 en:
+  order: 12
   title: Urban Art in Russia, Artmossphere biennale
-  role: Full production
   photos:
-  - /src/assets/projects/urban-art-in-russia-01.webp
-  - /src/assets/projects/urban-art-in-russia-02.webp
-  - /src/assets/projects/urban-art-in-russia-03.webp
-  - /src/assets/projects/urban-art-in-russia-04.webp
-  - /src/assets/projects/urban-art-in-russia-05.webp
-  - /src/assets/projects/urban-art-in-russia-06.webp
-  - /src/assets/projects/urban-art-in-russia-07.webp
-  - /src/assets/projects/urban-art-in-russia-08.webp
+    - /src/assets/projects/urban-art-in-russia-01.webp
+    - /src/assets/projects/urban-art-in-russia-02.webp
+    - /src/assets/projects/urban-art-in-russia-03.webp
+    - /src/assets/projects/urban-art-in-russia-04.webp
+    - /src/assets/projects/urban-art-in-russia-05.webp
+    - /src/assets/projects/urban-art-in-russia-06.webp
+    - /src/assets/projects/urban-art-in-russia-07.webp
+    - /src/assets/projects/urban-art-in-russia-08.webp
+  role: Full production
   text: Here I practised some hanging math, managing the exhibition about the history of urban art in Russia from the 1980s to the present day. It was the special project of urban contemporary art biennale Artmossphere in Moscow.
   credits: |-
     Curator: Dmitri Aske
     Producer: Julia Vasilenko
     Production: Me
-  order: 11
 ru:
+  order: 12
   title: Городское искусство в России, биеннале Артмоссфера
   role: Полный производственный цикл
   text: Выдающаяся развеска! Я подготовил и воплотил застройку выставки об истории городского искусства в России с 1980-х до наших дней. Это был специальный проект городской биеннале современного искусства Артмоссфера в Москве.
@@ -25,6 +26,7 @@ ru:
     Продюсерка: Юлия Василенко
     Производство: Я
 he:
+  order: 12
   title: אמנות אורבנית ברוסיה, הביאנלה Artmossphere
   role: הפקה מלאה
   text: 'כאן תרגלתי קצת מתמטיקה של תלייה: ניהלתי את הקמת התערוכה על תולדות האמנות האורבנית ברוסיה, משנות ה־80 ועד היום. זה היה הפרויקט המיוחד של Artmossphere, הביאנלה לאמנות אורבנית עכשווית במוסקבה.'

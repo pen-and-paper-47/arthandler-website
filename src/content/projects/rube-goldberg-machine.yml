@@ -1,9 +1,7 @@
 en:
+  order: 10
   title: Rube Goldberg machine
   role: Full production
-  videos:
-  - file: /video/goldberg-machine.mp4
-    poster: /src/assets/projects/rube-goldberg-machine-video.webp
   text: |-
     This machine was commissioned by the Rukami Festival, an event for young engineers, which is why this project is so unlike the others; here all the complexity is turned outward instead of being decorated with beautiful cladding.
 
@@ -13,8 +11,11 @@ en:
   credits: |-
     Manufacturer: Alexey Ivanchenko
     Narrator: Nastassja Popova
-  order: 9
+  videos:
+    - file: /video/goldberg-machine.mp4
+      poster: /src/assets/projects/rube-goldberg-machine-video.webp
 ru:
+  order: 10
   title: Машина Руба Голдберга
   role: Полный производственный цикл
   text: |-
@@ -27,6 +28,7 @@ ru:
     Производитель: Алексей Иванченко
     Сценарист: Настасья Попова
 he:
+  order: 10
   title: מכונת רוב גולדברג
   role: הפקה מלאה
   text: |-

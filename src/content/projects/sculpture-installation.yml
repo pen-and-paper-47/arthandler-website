@@ -1,11 +1,12 @@
 en:
+  order: 9
   title: Installation of the sculpture
-  role: Technical director
   photos:
-  - /src/assets/projects/sculpture-installation-01.webp
-  - /src/assets/projects/sculpture-installation-02.webp
-  - /src/assets/projects/sculpture-installation-03.webp
-  - /src/assets/projects/sculpture-installation-04.webp
+    - /src/assets/projects/sculpture-installation-01.webp
+    - /src/assets/projects/sculpture-installation-02.webp
+    - /src/assets/projects/sculpture-installation-03.webp
+    - /src/assets/projects/sculpture-installation-04.webp
+  role: Technical director
   text: In this project, I was responsible for preparing the design for the sculpture installation, site selection, production of the foundation slab, and installation of the sculpture. I coordinated the sculpture manufacturer, the operating company, the construction and design organizations.
   credits: |-
     Artist: Dmitri Aske
@@ -13,8 +14,8 @@ en:
     Producer: Julia Vasilenko
     Manufacturing: Basebeauty
     Photo: Dmitri Aske
-  order: 8
 ru:
+  order: 9
   title: Установка скульптуры
   role: Технический директор
   text: В этом проекте я отвечал за подготовку проекта установки скульптуры, выбор места, изготовление фундаментной плиты и монтаж скульптуры. Я координировал работу производителя скульптуры, эксплуатирующей компании, строительной и проектной организаций.
@@ -25,6 +26,7 @@ ru:
     Производство: Basebeauty
     Фото: Дмитрий Аске
 he:
+  order: 9
   title: הצבת הפסל
   role: מנהל טכני
   text: בפרויקט הזה הייתי אחראי על הכנת תוכנית ההצבה של הפסל, על בחירת המקום, על הכנת פלטת היסוד ועל ההצבה עצמה. תיאמתי בין יצרן הפסל, חברת התפעול, חברת הבנייה ומשרד התכנון.

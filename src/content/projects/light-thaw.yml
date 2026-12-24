@@ -1,25 +1,26 @@
 en:
+  order: 7
   title: Light Thaw
-  role: Full production
   photos:
-  - /src/assets/projects/light-thaw-01.webp
-  - /src/assets/projects/light-thaw-02.webp
-  - /src/assets/projects/light-thaw-03.webp
-  - /src/assets/projects/light-thaw-04.webp
-  - /src/assets/projects/light-thaw-05.webp
-  - /src/assets/projects/light-thaw-06.webp
-  - /src/assets/projects/light-thaw-07.webp
-  - /src/assets/projects/light-thaw-08.webp
-  - /src/assets/projects/light-thaw-09.webp
-  - /src/assets/projects/light-thaw-10.webp
-  - /src/assets/projects/light-thaw-11.webp
-  - /src/assets/projects/light-thaw-12.webp
-  - /src/assets/projects/light-thaw-13.webp
-  - /src/assets/projects/light-thaw-14.webp
-  - /src/assets/projects/light-thaw-15.webp
-  - /src/assets/projects/light-thaw-16.webp
-  - /src/assets/projects/light-thaw-17.webp
-  - /src/assets/projects/light-thaw-18.webp
+    - /src/assets/projects/light-thaw-01.webp
+    - /src/assets/projects/light-thaw-02.webp
+    - /src/assets/projects/light-thaw-03.webp
+    - /src/assets/projects/light-thaw-04.webp
+    - /src/assets/projects/light-thaw-05.webp
+    - /src/assets/projects/light-thaw-06.webp
+    - /src/assets/projects/light-thaw-07.webp
+    - /src/assets/projects/light-thaw-08.webp
+    - /src/assets/projects/light-thaw-09.webp
+    - /src/assets/projects/light-thaw-10.webp
+    - /src/assets/projects/light-thaw-11.webp
+    - /src/assets/projects/light-thaw-12.webp
+    - /src/assets/projects/light-thaw-13.webp
+    - /src/assets/projects/light-thaw-14.webp
+    - /src/assets/projects/light-thaw-15.webp
+    - /src/assets/projects/light-thaw-16.webp
+    - /src/assets/projects/light-thaw-17.webp
+    - /src/assets/projects/light-thaw-18.webp
+  role: Full production
   text: |-
     I took this project to heart. Working on it brought me in touch with the artifacts of the famous student design bureau Prometheus and with the people who maintain and restore these unique objects.
 
@@ -30,8 +31,8 @@ en:
     Electromechanics: Evgeny Klimin
     Audio engineer: Petr Smirnov
     Lighting: Anastasia Golovanova
-  order: 14
 ru:
+  order: 7
   title: Светлая Оттепель
   role: Полный производственный цикл
   text: |-
@@ -45,6 +46,7 @@ ru:
     Аудиоинженер: Петр Смирнов
     Свет: Анастасия Голованова
 he:
+  order: 7
   title: ההפשרה המוארת
   role: הפקה מלאה
   text: |-

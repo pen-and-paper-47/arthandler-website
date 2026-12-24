@@ -1,21 +1,22 @@
 en:
+  order: 13
   title: The Forest, Almet centre
-  role: Full production
   photos:
-  - /src/assets/projects/the-forest-01.webp
-  - /src/assets/projects/the-forest-02.webp
-  - /src/assets/projects/the-forest-03.webp
-  - /src/assets/projects/the-forest-04.webp
-  - /src/assets/projects/the-forest-05.webp
-  - /src/assets/projects/the-forest-06.webp
-  - /src/assets/projects/the-forest-07.webp
+    - /src/assets/projects/the-forest-01.webp
+    - /src/assets/projects/the-forest-02.webp
+    - /src/assets/projects/the-forest-03.webp
+    - /src/assets/projects/the-forest-04.webp
+    - /src/assets/projects/the-forest-05.webp
+    - /src/assets/projects/the-forest-06.webp
+    - /src/assets/projects/the-forest-07.webp
+  role: Full production
   text: I came up with and created such a light and mysterious development for the debut exhibition of a young artist. The architectural concept I worked from was quite approximate, I like to work on projects like this because I can put my feelings into this work thanks to such broad initial conditions.
   credits: |-
     Curator: Anna Naumova
     Architect: Studio Shoo
     Production: Me
-  order: 12
 ru:
+  order: 13
   title: Лес, Алмет центр
   role: Полный производственный цикл
   text: Я придумал и создал такую лёгкую и загадочную разработку для дебютной выставки молодой художницы. Архитектурная концепция, с которой я работал, была довольно приблизительной, мне нравится работать над такими проектами, потому что благодаря таким широким исходным условиям я могу вложить в эту работу немножко себя.
@@ -24,6 +25,7 @@ ru:
     Архитекторы: Studio Shoo
     Производство: Я
 he:
+  order: 13
   title: היער, מרכז Almet
   role: הפקה מלאה
   text: תכננתי ובניתי חלל קל ומסתורי לתערוכת הבכורה של אמנית צעירה. הקונספט האדריכלי שממנו יצאתי היה די כללי. אני אוהב פרויקטים כאלה, כי תנאי פתיחה רחבים מאפשרים לי להכניס לעבודה משהו משלי.

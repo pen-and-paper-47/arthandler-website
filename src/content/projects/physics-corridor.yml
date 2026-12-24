@@ -1,31 +1,32 @@
 en:
+  order: 14
   title: Physics corridor, Pavlovo High School
-  role: Full production
   photos:
-  - /src/assets/projects/physics-corridor-01.webp
-  - /src/assets/projects/physics-corridor-02.webp
-  - /src/assets/projects/physics-corridor-03.webp
-  - /src/assets/projects/physics-corridor-04.webp
-  - /src/assets/projects/physics-corridor-05.webp
-  - /src/assets/projects/physics-corridor-06.webp
-  - /src/assets/projects/physics-corridor-07.webp
-  - /src/assets/projects/physics-corridor-08.webp
-  - /src/assets/projects/physics-corridor-09.webp
-  - /src/assets/projects/physics-corridor-10.webp
-  - /src/assets/projects/physics-corridor-11.webp
-  - /src/assets/projects/physics-corridor-12.webp
-  - /src/assets/projects/physics-corridor-13.webp
-  - /src/assets/projects/physics-corridor-14.webp
-  videos:
-  - file: /video/rubens-tube.mp4
-    poster: /src/assets/projects/physics-corridor-video.webp
+    - /src/assets/projects/physics-corridor-01.webp
+    - /src/assets/projects/physics-corridor-02.webp
+    - /src/assets/projects/physics-corridor-03.webp
+    - /src/assets/projects/physics-corridor-04.webp
+    - /src/assets/projects/physics-corridor-05.webp
+    - /src/assets/projects/physics-corridor-06.webp
+    - /src/assets/projects/physics-corridor-07.webp
+    - /src/assets/projects/physics-corridor-08.webp
+    - /src/assets/projects/physics-corridor-09.webp
+    - /src/assets/projects/physics-corridor-10.webp
+    - /src/assets/projects/physics-corridor-11.webp
+    - /src/assets/projects/physics-corridor-12.webp
+    - /src/assets/projects/physics-corridor-13.webp
+    - /src/assets/projects/physics-corridor-14.webp
+  role: Full production
   text: This project was a continuation of my work on the scientific exposition of the Polytechnic Museum, here I was able to use the ideas I had accumulated over several years of work. In collaboration with Alexey Ivanchenko, I was able to implement 13 unique visual aids here, thanks to which young schoolchildren will be able to see the laws of physics with their own eyes.
   credits: |-
     Manufacturing: Alexey Ivanchenko, Sergey Chebanov, Katya Byalskaya, Maxim Kharin
     Producer: Alina Sarancha
     Photo: Yuri Ushakov
-  order: 13
+  videos:
+    - file: /video/rubens-tube.mp4
+      poster: /src/assets/projects/physics-corridor-video.webp
 ru:
+  order: 14
   title: Коридор физики, Павловская гимназия
   role: Полный производственный цикл
   text: Этот проект стал продолжением моей работы над научной экспозицией Политехнического музея, здесь я смог использовать идеи, накопленные за несколько лет работы. В сотрудничестве с Алексеем Иванченко мне удалось реализовать здесь 13 уникальных наглядных пособий, благодаря которым младшие школьники смогут увидеть законы физики своими глазами.
@@ -34,6 +35,7 @@ ru:
     Продюсер: Алина Саранча
     Фото: Юрий Ушаков
 he:
+  order: 14
   title: מסדרון הפיזיקה, תיכון פבלובו
   role: הפקה מלאה
   text: הפרויקט הזה ממשיך את עבודתי על התצוגה המדעית של המוזיאון הפוליטכני, וכאן יכולתי להשתמש ברעיונות שצברתי לאורך כמה שנות עבודה. יחד עם אלכסיי איבנצ׳נקו בניתי כאן 13 מוצגי המחשה ייחודיים, ובזכותם תלמידים צעירים יוכלו לראות את חוקי הפיזיקה במו עיניהם.
