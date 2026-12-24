@@ -1,13 +1,18 @@
 en:
+  order: 5
   title: Bronzino — Allegorical Portrait of Dante
-  role: Full production
   photos:
-  - /src/assets/projects/bronzino-dante-01.webp
-  - /src/assets/projects/bronzino-dante-03.webp
-  - /src/assets/projects/bronzino-dante-04.webp
-  - /src/assets/projects/bronzino-dante-05.webp
-  - /src/assets/projects/bronzino-dante-07.webp
-  - /src/assets/projects/bronzino-dante-08.webp
+    - /src/assets/projects/bronzino-dante-07.webp
+    - /src/assets/projects/bronzino-dante-03.webp
+    - /src/assets/projects/bronzino-dante-04.webp
+    - /src/assets/projects/bronzino-dante-05.webp
+    - /src/assets/projects/bronzino-dante-88cfa8228514.webp
+    - /src/assets/projects/bronzino-dante-08.webp
+    - /src/assets/projects/bronzino-dante-01.webp
+    - /src/assets/projects/bronzino-dante-17b5e8898c7c.webp
+    - /src/assets/projects/bronzino-dante-1a3bd1578da6.webp
+    - /src/assets/projects/bronzino-dante-e08aaa8fe66d.webp
+  role: Full production
   text: |-
     I made some modest but elegant display cases for vintage books and Renaissance portraiture. Tidy accents are given here by layered vinyl applications with different textures, and the graphics are authentically printed directly onto the walls.
 
@@ -17,7 +22,8 @@ en:
     Curator: Viktoria Markowa
     Architect: Anna Kamenskih
     Manufacturing: Igor Kudryavtsev
-  order: 5
+  year: ''
+  videos: []
 ru:
   title: Бронзино — Аллегорический портрет Данте
   role: Полный производственный цикл
