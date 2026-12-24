@@ -2,7 +2,7 @@ en:
   title: Rube Goldberg machine
   role: Full production
   videos:
-  - url: https://youtu.be/HJK6mNFfyH0
+  - file: /video/goldberg-machine.mp4
     poster: /src/assets/projects/rube-goldberg-machine-video.webp
   text: |-
     This machine was commissioned by the Rukami Festival, an event for young engineers, which is why this project is so unlike the others; here all the complexity is turned outward instead of being decorated with beautiful cladding.

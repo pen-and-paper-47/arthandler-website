@@ -17,7 +17,7 @@ en:
   - /src/assets/projects/physics-corridor-13.webp
   - /src/assets/projects/physics-corridor-14.webp
   videos:
-  - url: https://youtu.be/IkZgXVNWiMs
+  - file: /video/rubens-tube.mp4
     poster: /src/assets/projects/physics-corridor-video.webp
   text: This project was a continuation of my work on the scientific exposition of the Polytechnic Museum, here I was able to use the ideas I had accumulated over several years of work. In collaboration with Alexey Ivanchenko, I was able to implement 13 unique visual aids here, thanks to which young schoolchildren will be able to see the laws of physics with their own eyes.
   credits: |-

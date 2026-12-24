@@ -40,8 +40,8 @@ en:
     link: https://www.rsuh.ru/en/
   languages:
   - English (fluent)
-  - Russian (fluent)
   - Hebrew (fluent)
+  - Russian (fluent)
   - Spanish (basic)
 ru:
   handshake: |-
@@ -83,8 +83,8 @@ ru:
     place: Российский государственный гуманитарный университет
     link: https://www.rsuh.ru/en/
   languages:
-  - Английский (свободно)
   - Русский (свободно)
+  - Английский (свободно)
   - Иврит (свободно)
   - Испанский (базовый)
 he:
@@ -127,7 +127,7 @@ he:
     place: האוניברסיטה הרוסית למדעי הרוח
     link: https://www.rsuh.ru/en/
   languages:
+  - עברית (שוטפת)
   - אנגלית (שוטפת)
   - רוסית (שוטפת)
-  - עברית (שוטפת)
   - ספרדית (בסיסית)

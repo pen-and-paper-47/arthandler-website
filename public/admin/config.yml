@@ -60,12 +60,21 @@ collections:
       - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина», «Фото: Женя Жуланова».' }
       - { name: year, label: Год, widget: string, required: false }
       - name: videos
-        label: Видео с YouTube
+        label: Видео
         label_singular: Видео
         widget: list
         required: false
         fields:
-          - { name: url, label: Ссылка на видео, widget: string }
+          - name: file
+            label: Файл видео (MP4)
+            widget: file
+            required: false
+            accept: video/mp4,video/webm
+            hint: Играет прямо на стене проекта, в том числе в России. До 12 МБ, это около 40 секунд в Full HD. Файл больше GitHub из админки может не принять.
+            media_folder: /public/video
+            public_folder: /video
+            media_libraries: { default: { config: { max_file_size: 12000000, filename_template: '{{slug}}-{{uuid_short}}' } } }
+          - { name: url, label: Или ссылка на YouTube, widget: string, required: false, hint: 'Нужна, только если файла нет. В России YouTube не открывается. С такой ссылкой добавьте в политику, что после нажатия данные получает Google.' }
           - { name: poster, label: Кадр-обложка, widget: image, required: false, media_folder: /src/assets/projects, public_folder: /src/assets/projects }
 
 singletons:

@@ -60,7 +60,8 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 :lang(he) .mark{width:.64em;height:.64em}
 .trades{font-size:var(--s);color:#555;white-space:nowrap}.trades i{margin:0 .22em;font-style:normal}
 .top nav{display:flex;flex-wrap:wrap;gap:0 24px}
-.langs{display:flex;gap:16px}
+/* The three languages stand in the same order on every version, also in Hebrew. */
+.langs{display:flex;gap:16px}[dir=rtl] .langs{flex-direction:row-reverse}
 .top nav a,.langs a{padding:10px 0;color:#000;text-decoration:none}
 .top nav a:hover,.langs a:hover,.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 .top [aria-current]{font-weight:700}
@@ -149,7 +150,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .play,.turn{position:absolute;inset-inline-start:14px;bottom:14px}
 .play svg,.turn svg{width:20px;fill:currentColor;stroke:none}
 .work.video>a{background:#000;color:#000;text-decoration:none}
-.work iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.work iframe,.work video{display:block;width:100%;height:100%;border:0;background:#000}.work a video{pointer-events:none;object-fit:cover}
 .frames{display:grid}
 .frames button{grid-area:1/1;visibility:hidden;opacity:0}
 .frames .was{visibility:visible;opacity:1}

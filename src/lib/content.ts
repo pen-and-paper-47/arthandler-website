@@ -52,7 +52,8 @@ export async function photo(path?: string): Promise<Photo | undefined> {
   return shape(src, all.map((i) => i.src));
 }
 
-export type Video = { id: string; url: string; poster?: Photo };
+/** A video is a file on this site, or a YouTube link when there is no file. */
+export type Video = { file?: string; id: string; url: string; poster?: Photo };
 export type Project = {
   slug: string; order: number; title: string; role: string; year: string; html: string;
   credits: { who: string; name: string }[]; photos: Photo[]; videos: Video[]; cover?: Photo;
@@ -81,7 +82,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
   const all = await Promise.all((await getCollection('projects')).map(async ({ id, data }) => {
     const read = reader(data, lang), t = (k: string): string => read(k) ?? '';
     const photos = (await Promise.all((read('photos') ?? []).map(photo))).filter(Boolean) as Photo[];
-    const videos = (await Promise.all((read('videos') ?? []).map(async (v: any) => ({ id: videoId(v.url ?? ''), url: v.url, poster: await photo(v.poster) })))).filter((v) => v.id) as Video[];
+    const videos = (await Promise.all((read('videos') ?? []).map(async (v: any) => ({ file: v.file || undefined, id: videoId(v.url ?? ''), url: v.url, poster: await photo(v.poster) })))).filter((v) => v.file || v.id) as Video[];
     return {
       slug: id, order: data.order ?? read('order') ?? 1e6, title: dash(t('title')) || id, role: t('role'), year: t('year'),
       html: t('text') && md(t('text')),

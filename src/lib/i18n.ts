@@ -8,9 +8,7 @@ export const dirOf = (lang: Lang) => (lang === 'he' ? 'rtl' : 'ltr');
 export const langPaths = () => langs.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
 export const href = (lang: Lang) => (lang === 'en' ? '/' : `/${lang}`);
 
-/** The switch in the header starts with the language of the page. */
-export const langOrder: Record<Lang, readonly Lang[]> = { en: ['en', 'he', 'ru'], ru: ['ru', 'en', 'he'], he: ['he', 'en', 'ru'] };
-/** The language's own short name, for the same switch. */
+/** The language's own short name, for the switch in the header. */
 export const langNames = { en: ['EN', 'English'], ru: ['RU', 'Русский'], he: ['עב', 'עברית'] } as const;
 
 export const ui = {

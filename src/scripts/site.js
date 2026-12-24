@@ -111,7 +111,7 @@ for (const hang of $$('[data-hang]')) {
   for (const touch of ['wheel', 'touchstart']) track.addEventListener(touch, halt, { passive: true });
   track.addEventListener('keydown', (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (dir && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(dir * way(track)); }
+    if (dir && !e.altKey && !e.metaKey && !e.ctrlKey && !e.target.controls) { e.preventDefault(); go(dir * way(track)); }
   });
 
   let hand = null;
@@ -125,7 +125,7 @@ for (const hang of $$('[data-hang]')) {
   plan.addEventListener('pointermove', (e) => { if (plan.hasPointerCapture(e.pointerId)) { halt(); track.classList.add('held'); track.scrollLeft = way(track) * point(e); } });
   plan.addEventListener('lostpointercapture', () => { if (goal === null) { track.classList.remove('held'); settle(); } });
 
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { halt(); hand = { x: e.clientX, left: track.scrollLeft, moved: false, trail: [] }; } });
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0 && !e.target.controls) { halt(); hand = { x: e.clientX, left: track.scrollLeft, moved: false, trail: [] }; } });
   addEventListener('pointermove', (e) => {
     if (!hand) return;
     const d = e.clientX - hand.x;
@@ -276,6 +276,7 @@ if (zoom) {
     const b = e.target.closest('button[data-full]');
     if (!b) return;
     const wall = b.closest('.wall'), n = (shown = hung(wall)).indexOf(b);
+    hush();
     zoom.dir = getComputedStyle(wall).direction;
     slides.replaceChildren(...shown.map((x) => {
       const d = document.createElement('div'), i = new Image(), small = x.querySelector('img');
@@ -325,7 +326,23 @@ if (zoom) {
   zoom.addEventListener('close', () => { halt(); home?.focus({ preventScroll: true }); slides.replaceChildren(); });
 }
 
-/* A video loads from YouTube only after a click. The player wants to know which site it is on, or it shows error 153. */
+/* A video from this site plays right on the wall. It pauses when it leaves the screen, when another one starts and under an enlarged photo. */
+const hush = (but) => { for (const film of $$('.video video')) if (film !== but) film.pause(); };
+const away = new IntersectionObserver((all) => { for (const { target, intersectionRatio } of all) if (intersectionRatio < 0.15 && !document.fullscreenElement) target.pause(); }, { threshold: 0.15 });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-film]');
+  if (!a || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  const film = document.createElement('video');
+  Object.assign(film, { src: a.dataset.film, poster: a.querySelector('img')?.currentSrc ?? '', controls: true, playsInline: true });
+  film.setAttribute('aria-label', a.closest('.wall').querySelector('h2').textContent);
+  film.addEventListener('play', () => hush(film));
+  a.replaceWith(film);
+  film.focus({ preventScroll: true });
+  film.play().catch(() => {});
+  away.observe(film);
+});
+/* A video from YouTube loads only after a click. The player wants to know which site it is on, or it shows error 153. */
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-video]');
   if (!a || e.ctrlKey || e.metaKey || document.documentElement.dataset.preview) return;

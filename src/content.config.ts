@@ -15,7 +15,7 @@ const project = z
     text,
     credits: text,
     photos: list(z.string()),
-    videos: list(z.object({ url: text, poster: text })),
+    videos: list(z.object({ file: text, url: text, poster: text })),
     order: z.coerce.number().nullish(),
   })
   .partial();

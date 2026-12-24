@@ -12,7 +12,9 @@ const t = ui[lang];
 // The best photo opens the row, the video hangs next to it.
 const photos = p.photos.map((photo, i) => ({ photo, n: i + 1 }));
 const works = [...photos.slice(0, 1), ...p.videos, ...photos.slice(1)];
-const shape = (x: (typeof works)[number]) => ('id' in x ? { ratio: 16 / 9, big: true } : { ratio: x.photo.width / x.photo.height, big: !!x.photo.frames });
+// A film is 16:9 unless its cover has clearly another shape.
+const film = (c?: { width: number; height: number }) => { const r = c ? c.width / c.height : 16 / 9; return Math.abs(r - 16 / 9) < 0.15 ? 16 / 9 : r; };
+const shape = (x: (typeof works)[number]) => ('id' in x ? { ratio: film(x.poster), big: true } : { ratio: x.photo.width / x.photo.height, big: !!x.photo.frames });
 const { wide, tall } = hang(works.map(shape));
 const cut = (n: number) => +n.toFixed(4);
 const at = (s: Spot, k = '') => `--x${k}:${cut(s.x)};--y${k}:${cut(s.y)};--w${k}:${cut(s.w)};--h${k}:${cut(s.h)}`;
@@ -30,8 +32,8 @@ const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] 
           {tall.stops.map((s) => <i class="stop small" style={at(s, 's')}></i>)}
           {hung.map(({ work: x, style, sizes }) => 'id' in x ? (
             <figure class="work video" style={style}>
-              <a href={x.url} data-video={x.id} aria-label={t.play}>
-                {x.poster && <Pic p={x.poster} alt="" sizes={sizes} />}
+              <a href={x.file || x.url} data-film={x.file} data-video={x.file ? undefined : x.id} aria-label={t.play}>
+                {x.poster ? <Pic p={x.poster} alt="" sizes={sizes} /> : x.file && <video src={`${x.file}#t=0.1`} preload="metadata" muted playsinline tabindex="-1"></video>}
                 <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
               </a>
             </figure>
