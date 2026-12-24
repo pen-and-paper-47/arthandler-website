@@ -1,5 +1,5 @@
 ---
-// One project is one wall: the title and text on a partition, works hung in an even strip, a floor to walk along.
+// One project is one wall: the title and text on a partition, works hung in an even strip, a visitor who walks along it.
 import Flip from './Flip.astro';
 import Pic from './Pic.astro';
 import Way from './Way.astro';
@@ -17,7 +17,7 @@ const { wide, tall } = hang(works.map(shape));
 const cut = (n: number) => +n.toFixed(4);
 const at = (s: Spot, k = '') => `--x${k}:${cut(s.x)};--y${k}:${cut(s.y)};--w${k}:${cut(s.w)};--h${k}:${cut(s.h)}`;
 const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] })).sort((m, n) => m.a.x - n.a.x || m.a.y - n.a.y)
-  .map(({ work, a, b }) => ({ work, style: `${at(a)};${at(b, 's')}`, sizes: `(min-width:1100px) calc(${cut(a.w)}*(100vh - 252px)), (min-width:700px) ${Math.round(a.w * 57)}vw, ${Math.round(b.w * tall.scale * 88)}vw` }));
+  .map(({ work, a, b }) => ({ work, style: `${at(a)};${at(b, 's')}`, sizes: `(min-width:1100px) calc(${cut(a.w)}*(100vh - 215px)), (min-width:700px) ${Math.round(a.w * 57)}vw, ${Math.round(b.w * tall.scale * 88)}vw` }));
 ---
 <section class:list={['wall', { dark, fit: wide.length < 2, lone: tall.length * tall.scale < 1 }]} id={p.slug} aria-labelledby={`${p.slug}-title`}
   style={`--len:${cut(wide.length)};--lens:${cut(tall.length)};--ks:${cut(tall.scale)}`}>

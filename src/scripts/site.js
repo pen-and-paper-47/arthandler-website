@@ -2,37 +2,45 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* In Hebrew a row starts at the right edge and scrolls to negative numbers. */
 const way = (el) => (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
 
+const between = (min, x, max) => Math.min(max, Math.max(min, x));
+
+/* What a visitor sets in motion moves frame by frame. It sets off gently, or goes on at the speed it already has (pixels per
+   millisecond), and slows down before it stops. The browser's own smooth scrolling and anything tied to "reduced motion" would
+   jump on every computer where Windows animations are off, and those are many. */
+const drift = (from, to, time, draw, end, speed = 0) => {
+  const start = performance.now(), path = to - from, push = between(-3 * Math.abs(path), speed * time, 3 * Math.abs(path));
+  const run = { speed, stop: () => cancelAnimationFrame(run.id) };
+  run.id = requestAnimationFrame(function step(now) {
+    const p = between(0, (now - start) / time, 1), left = 1 - p;
+    draw(from + path * p * p * (3 - 2 * p) + push * p * left * left);
+    run.speed = (6 * path * p * left + push * left * (1 - 3 * p)) / time;
+    if (p < 1) run.id = requestAnimationFrame(step); else end();
+  });
+  return run;
+};
+/* Only a flight across the whole screen is left out for those who asked their system for less motion. */
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover)');
+
 /* Strips of works: arrows, drag with the mouse, a miniature plan. Touch, trackpad and arrow keys scroll natively. */
 const columns = (track) => {
   const to = way(track), r = track.getBoundingClientRect(), pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
   return $$('.stop', track).filter((s) => s.offsetWidth).map((s) => { const x = s.getBoundingClientRect(); return to > 0 ? { from: x.left - r.left - pad, till: x.right - r.left } : { from: r.right - x.right - pad, till: r.right - x.left }; });
 };
-const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover)');
-const between = (min, x, max) => Math.min(max, Math.max(min, x));
 for (const hang of $$('[data-hang]')) {
   const track = hang.querySelector('.track'), plan = hang.parentElement.querySelector('.plan'), [back, on] = $$(':scope>[data-step]', hang);
   const room = () => track.scrollWidth - track.clientWidth, here = () => Math.abs(track.scrollLeft);
   plan.prepend(...$$('.work', track).map((w) => { const i = document.createElement('i'); i.style.cssText = w.style.cssText; return i; }));
 
-  // The strip never jerks: it sets off slowly and slows down before it stops.
-  let going = 0, goal = null;
-  const halt = () => { cancelAnimationFrame(going); goal = null; track.classList.remove('held'); };
-  const glide = (to, thrown = 0) => {
+  // `hand` is the speed at which the mouse has thrown the strip: then it only slows down.
+  let move = null, goal = null;
+  const halt = () => { move?.stop(); move = goal = null; track.classList.remove('held'); };
+  const glide = (to, hand = 0) => {
+    const from = here(), till = between(0, to, room()), path = Math.abs(till - from), side = way(track), speed = hand || move?.speed;
     halt();
-    const from = here(), path = between(0, to, room()) - from, side = way(track), start = performance.now();
-    if (Math.abs(path) < 1) return;
-    if (calm.matches) { track.scrollLeft = side * (from + path); return; }
-    // Thrown by the mouse it only slows down, starting at the speed of the hand.
-    const time = thrown ? between(420, 3 * Math.abs(path / thrown), 1000) : between(650, 600 + Math.abs(path) * 0.7, 1500);
-    const ease = thrown ? (p) => 1 - (1 - p) ** 3 : (p) => 0.5 - Math.cos(Math.PI * p) / 2;
-    goal = from + path;
+    if (path < 1) return;
+    goal = till;
     track.classList.add('held');
-    const step = (now) => {
-      const p = between(0, (now - start) / time, 1);
-      track.scrollLeft = side * (from + path * ease(p));
-      if (p < 1) going = requestAnimationFrame(step); else halt();
-    };
-    going = requestAnimationFrame(step);
+    move = drift(from, till, hand ? between(420, (3 * path) / Math.abs(hand), 1000) : between(650, 600 + path * 0.7, 1500), (x) => { track.scrollLeft = side * x; }, halt, speed);
   };
   // Forward: the first column that does not fit comes to the front. Back: as many columns as fit.
   const go = (dir) => {
@@ -41,8 +49,28 @@ for (const hang of $$('[data-hang]')) {
     if (next) glide(next.x);
   };
   // The strip always comes to rest at a whole work: after a drag, a wheel, a click on the miniature.
-  const whole = (x) => columns(track).map((c) => between(0, here() + c.from, room())).reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a), 0);
-  const settle = (speed = 0) => glide(whole(here() + speed * 260), Math.abs(speed) > 0.2 ? speed : 0);
+  const rests = () => columns(track).map((c) => between(0, here() + c.from, room()));
+  const whole = (x) => rests().reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a), 0);
+  // Left between two works it goes on the way it was moving, and turns back only from the very first steps.
+  let heading = 1, was = 0;
+  const settle = (speed = 0) => {
+    if (Math.abs(speed) > 0.2) return glide(whole(here() + speed * 260), speed);
+    const x = here(), a = Math.max(0, ...rests().filter((s) => s <= x + 1)), b = Math.min(room(), ...rests().filter((s) => s >= x - 1)), share = b > a ? (x - a) / (b - a) : 0;
+    glide(share > (heading > 0 ? 0.12 : 0.88) ? b : a);
+  };
+
+  // Photos of the next screen load before the strip gets there, but only on a wall that is near.
+  let near = false;
+  const later = $$('img[loading=lazy]', track);
+  const fetchNext = () => {
+    if (!near || !later.length) return;
+    const edge = track.getBoundingClientRect(), reach = track.clientWidth * 2.2;
+    for (const i of later.splice(0)) {
+      const r = i.getBoundingClientRect();
+      if ((way(track) > 0 ? r.left - edge.left : edge.right - r.right) < reach) i.loading = 'eager'; else later.push(i);
+    }
+  };
+  new IntersectionObserver(([e], all) => { if (e.isIntersecting) { near = true; all.disconnect(); fetchNext(); } }, { rootMargin: '50% 0px' }).observe(track);
 
   // The visitor under the strip walks after it, he never jumps.
   let at = 0, to = 0, last = 0, walking = 0;
@@ -52,17 +80,20 @@ for (const hang of $$('[data-hang]')) {
     last = now;
     if (Math.abs(to - at) * path < 0.15) at = to;
     plan.style.setProperty('--at', at.toFixed(5));
-    plan.style.setProperty('--swing', at === to ? 0 : (Math.sin((at * path) / 3.4) * 25).toFixed(1));
+    plan.style.setProperty('--swing', at === to ? 0 : (Math.sin((at * path * 11.8) / plan.clientHeight) * 25).toFixed(1));
     plan.classList.toggle('walking', at !== to);
     walking = at === to ? 0 : requestAnimationFrame(walk);
   };
   const state = () => {
     const max = room(), x = here();
+    if (goal === null && x !== was) heading = x - was;
+    was = x;
+    fetchNext();
     back.hidden = x < 8;
     on.hidden = x > max - 8;
     plan.hidden = max < 8;
     to = max > 0 ? between(0, x / max, 1) : 0;
-    if (calm.matches) { at = to; plan.style.setProperty('--at', at.toFixed(5)); } else if (!walking) { last = performance.now(); walking = requestAnimationFrame(walk); }
+    if (!walking) { last = performance.now(); walking = requestAnimationFrame(walk); }
   };
 
   back.addEventListener('click', () => go(-1));
@@ -115,15 +146,21 @@ for (const rest of $$('.rest')) {
   const base = rest.nextElementSibling;
   rest.addEventListener('beforematch', () => uncover(rest));
   base.firstElementChild.addEventListener('click', (e) => {
-    const keys = e.detail === 0, end = () => { uncover(rest); if (keys) rest.querySelector('.track').focus({ preventScroll: true }); };
     if (rest.style.overflow) return;
-    if (calm.matches) return end();
-    // The next wall needs some room on the screen to be seen.
-    const low = base.getBoundingClientRect().top - innerHeight * 0.45;
+    // The next wall needs some room on the screen to be seen, so the page follows the band unless the visitor scrolls.
+    const keys = e.detail === 0, top = scrollY, low = Math.max(0, base.getBoundingClientRect().top - innerHeight * 0.45), high = innerHeight * 1.5, own = new AbortController();
+    for (const hand of ['wheel', 'touchstart', 'keydown']) addEventListener(hand, () => own.abort(), { passive: true, signal: own.signal });
+    Object.assign(rest.style, { overflow: 'clip', height: 0 });
     rest.hidden = false;
-    rest.style.overflow = 'clip';
-    rest.animate([{ height: 0 }, { height: `${innerHeight * 1.5}px` }], { duration: 1500, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.then(() => { rest.style.overflow = ''; end(); });
-    if (low > 0) scrollBy({ top: low });
+    drift(0, 1, 1500, (k) => {
+      rest.style.height = `${high * k}px`;
+      if (!own.signal.aborted) scrollTo({ top: top + low * k, behavior: 'instant' });
+    }, () => {
+      own.abort();
+      Object.assign(rest.style, { overflow: '', height: '' });
+      uncover(rest);
+      if (keys) rest.querySelector('.track').focus({ preventScroll: true });
+    });
   });
 }
 
@@ -158,7 +195,7 @@ mark();
 /* Flipbook: turns by itself while it is in view, stops on a chosen frame */
 for (const flip of $$('[data-flip]')) {
   const frames = $$('.frames button', flip), bar = flip.querySelector('.turn'), play = bar.querySelector('[data-play]'), nums = $$('[data-frame]', bar);
-  let at = 0, turning = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = false, timer;
+  let at = 0, turning = true, seen = false, timer;
   const show = (to) => {
     if (to === at) return;
     frames.forEach((f, i) => { f.classList.toggle('was', i === at); f.classList.toggle('on', i === to); });
@@ -191,18 +228,30 @@ if (zoom) {
   // Photos differ in width, so the current one is the one nearest to the middle of the screen.
   const off = (d) => { const r = d.getBoundingClientRect(); return r.left + r.width / 2 - innerWidth / 2; };
   const at = () => [...slides.children].reduce((best, d, i, all) => (Math.abs(off(d)) < Math.abs(off(all[best])) ? i : best), 0);
-  const to = (n, behavior) => { const d = slides.children[n]; if (d) slides.scrollBy({ left: off(d), behavior }); };
+  // `aim` is the photo on its way in: a second click during the move goes on from there.
+  let move = null, aim = null;
+  const halt = () => { move?.stop(); move = aim = null; slides.classList.remove('held'); };
+  const to = (n) => {
+    const d = slides.children[n], from = slides.scrollLeft, speed = move?.speed;
+    if (!d) return;
+    const path = off(d);
+    halt();
+    aim = n;
+    slides.classList.add('held');
+    move = drift(from, from + path, between(450, 380 + Math.abs(path) * 0.2, 1000), (x) => { slides.scrollLeft = x; }, halt, speed);
+  };
   const show = () => { const n = at(); prev.hidden = n === 0; next.hidden = n === slides.children.length - 1; };
   // The arrows come up when the mouse moves and leave when it rests.
   let rest;
   const wake = () => { zoom.classList.add('awake'); clearTimeout(rest); rest = setTimeout(() => zoom.classList.remove('awake'), 1800); };
   zoom.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') wake(); });
   // The photo itself moves between the wall and the screen where the browser can do that.
-  const move = (from, change) => {
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return change();
+  const fly = (from, change) => {
+    if (!document.startViewTransition) return change();
     let end;
-    from.style.viewTransitionName = 'work';
-    const going = document.startViewTransition(() => { from.style.viewTransitionName = ''; end = change(); end.style.viewTransitionName = 'work'; });
+    const name = calm.matches ? '' : 'work';
+    from.style.viewTransitionName = name;
+    const going = document.startViewTransition(() => { from.style.viewTransitionName = ''; end = change(); end.style.viewTransitionName = name; });
     const done = () => { if (end) end.style.viewTransitionName = ''; };
     going.ready.catch(() => {});
     going.finished.then(done, done);
@@ -230,9 +279,9 @@ if (zoom) {
     }));
     slides.style.setProperty('--first', slides.firstChild.firstChild.style.getPropertyValue('--r'));
     slides.style.setProperty('--final', slides.lastChild.firstChild.style.getPropertyValue('--r'));
-    move(b.querySelector('img'), () => {
+    fly(b.querySelector('img'), () => {
       zoom.showModal();
-      to(n, 'instant');
+      slides.scrollLeft += off(slides.children[n]);
       show();
       wake();
       return slides.children[n].firstChild;
@@ -250,21 +299,22 @@ if (zoom) {
     }
     const flip = home.closest('[data-flip]');
     if (flip) flip.querySelector(`[data-frame="${[...home.parentElement.children].indexOf(home)}"]`).click();
-    move(slides.children[n].firstChild, () => { zoom.close(); return home.querySelector('img'); });
+    fly(slides.children[n].firstChild, () => { zoom.close(); return home.querySelector('img'); });
   };
   slides.addEventListener('scroll', show, { passive: true });
+  for (const touch of ['wheel', 'touchstart']) slides.addEventListener(touch, halt, { passive: true });
   zoom.addEventListener('click', (e) => {
     const s = e.target.closest('[data-step]'), near = [...slides.children].indexOf(e.target.closest('.slides div')), n = at();
-    if (s) to(n + +s.dataset.step);
+    if (s) to((aim ?? n) + +s.dataset.step);
     else if (near >= 0 && near !== n) to(near);
     else shut();
   });
   zoom.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
   zoom.addEventListener('keydown', (e) => {
     const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (dir) { e.preventDefault(); to(at() + dir * way(slides)); }
+    if (dir) { e.preventDefault(); to((aim ?? at()) + dir * way(slides)); }
   });
-  zoom.addEventListener('close', () => { home?.focus({ preventScroll: true }); slides.replaceChildren(); });
+  zoom.addEventListener('close', () => { halt(); home?.focus({ preventScroll: true }); slides.replaceChildren(); });
 }
 
 /* A video loads from YouTube only after a click */

@@ -41,7 +41,7 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
     </>
   )}
 
-  <section class="cv" id="resume">
+  <section class:list={['cv', { dark: all.length % 2 > 0 }]} id="resume">
     <header><h2>{t.resume}</h2>{twice(cv.cv, russia.cv).map(([file, to]) => <a class:list={['glass', to]} href={file}>{t.cv}</a>)}</header>
     <div class="paper">
       {cv.handshake && <section><h3>{t.handshake}</h3><div class="text" set:html={md(cv.handshake)} /></section>}

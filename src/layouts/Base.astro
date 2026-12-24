@@ -3,7 +3,7 @@ import '../styles/site.css';
 import Name from '../components/Name.astro';
 import Way from '../components/Way.astro';
 import { getPage } from '../lib/content';
-import { dirOf, href, langNames, langs, ui, type Lang } from '../lib/i18n';
+import { dirOf, href, langNames, langOrder, langs, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; title: string; description?: string; image?: string; lost?: boolean }
 const { lang, title, description, image, lost } = Astro.props;
@@ -61,7 +61,7 @@ const names = (await Promise.all(['home', 'russia'].map((id) => getPage(id, lang
       </a>
       <nav aria-label={t.menu}>{nav.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
       <p class="langs" role="group" aria-label={t.language}>
-        {langs.map((l) => <a class={l === 'he' ? 'abroad' : undefined} href={href(l)} hreflang={l} lang={l} data-lang={l} aria-label={langNames[l][1]} aria-current={l === lang ? 'true' : undefined}>{langNames[l][0]}</a>)}
+        {langOrder[lang].map((l) => <a class={l === 'he' ? 'abroad' : undefined} href={href(l)} hreflang={l} lang={l} data-lang={l} aria-label={langNames[l][1]} aria-current={l === lang ? 'true' : undefined}>{langNames[l][0]}</a>)}
       </p>
     </header>
     <main id="main"><slot /></main>
