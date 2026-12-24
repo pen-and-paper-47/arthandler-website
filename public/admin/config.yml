@@ -137,7 +137,7 @@ singletons:
     i18n: { locales: [en, ru] }
     editor: { preview: false }
     fields:
-      - { name: name, label: Имя, widget: string, i18n: true, required: false, hint: 'Посетители из России видят это имя, телефон и резюме вместо обычных. Версия на иврите для них скрыта.' }
+      - { name: name, label: Имя, widget: string, i18n: true, required: false, hint: 'Посетители из России видят это имя, телефон и резюме вместо обычных. Версия на иврите и ссылки на LinkedIn, Facebook и Instagram для них скрыты.' }
       - { name: phone, label: Телефон, widget: string, required: false }
       - { name: cv, label: Файл резюме (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
   - name: legal

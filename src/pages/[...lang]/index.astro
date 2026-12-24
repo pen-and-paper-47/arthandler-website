@@ -20,6 +20,7 @@ const face = await photo(home.portrait);
 const parts = [[t.experience, cv.experience], [t.education, cv.education]] as [string, any[]][];
 // What differs for visitors from Russia is on the page twice, the styles show one of the two.
 const twice = (own?: string, inRussia?: string) => (inRussia ? [[own, 'abroad'], [inRussia, 'in-russia']] : [[own, undefined]]).filter(([v]) => v) as [string, string?][];
+// These sites are blocked in Russia, so their links are not shown there.
 const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], ['Instagram', contact.instagram]].filter(([, url]) => url);
 ---
 <Base lang={lang} title={`${home.name} | ${t.title}`} description={home.seo} image={first[0]?.cover?.full}>
@@ -65,7 +66,7 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
     <p class="ways">{twice(contact.phone, russia.phone).map(([phone, to]) => <a class={to} href={`tel:${String(phone).replace(/[^+\d]/g, '')}`}>{phone}</a>)}<a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     <p class="go">
       {contact.calendly && <a class="glass" href={contact.calendly}>{t.book}</a>}
-      {social.map(([name, url]) => <a class="glass" href={url} rel="me">{name}</a>)}
+      {social.map(([name, url]) => <a class="glass abroad" href={url} rel="me">{name}</a>)}
     </p>
   </section>
 

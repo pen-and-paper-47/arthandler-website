@@ -325,13 +325,13 @@ if (zoom) {
   zoom.addEventListener('close', () => { halt(); home?.focus({ preventScroll: true }); slides.replaceChildren(); });
 }
 
-/* A video loads from YouTube only after a click */
+/* A video loads from YouTube only after a click. The player wants to know which site it is on, or it shows error 153. */
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-video]');
   if (!a || e.ctrlKey || e.metaKey || document.documentElement.dataset.preview) return;
   e.preventDefault();
   const f = document.createElement('iframe');
-  Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`, allow: 'autoplay; fullscreen; picture-in-picture', allowFullscreen: true, title: a.getAttribute('aria-label') });
+  Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`, allow: 'autoplay; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin', title: a.getAttribute('aria-label') });
   a.replaceWith(f);
 });
 
