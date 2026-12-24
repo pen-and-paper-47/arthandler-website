@@ -1,33 +1,35 @@
 ---
 // The whole site: title, projects one under another, resume, contacts.
 import Base from '../../layouts/Base.astro';
+import Name from '../../components/Name.astro';
 import Pic from '../../components/Pic.astro';
 import Show from '../../components/Show.astro';
 import Way from '../../components/Way.astro';
-import { getPage, getProjects, md, photo } from '../../lib/content';
+import { getPage, getProjects, md, photo, regional } from '../../lib/content';
 import { langPaths, ui, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const [home, cv, contact, privacy, legal] = await Promise.all(['home', 'resume', 'contact', 'privacy', 'legal'].map((id) => getPage(id, lang)));
+const [home, cv, contact, privacy, legal, russia] = await Promise.all(['home', 'resume', 'contact', 'privacy', 'legal', 'russia'].map((id) => getPage(id, lang)));
 const all = await getProjects(lang);
-// Projects picked in the CMS come first, the button "More projects" unfolds the rest.
+// Projects picked in the CMS come first, the button "See more" uncovers the rest.
 const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter(Boolean) as typeof all;
 const first = picked.length ? picked : all, rest = all.filter((p) => !first.includes(p));
 const face = await photo(home.portrait);
 const parts = [[t.experience, cv.experience], [t.education, cv.education]] as [string, any[]][];
+// What differs for visitors from Russia is on the page twice, the styles show one of the two.
+const twice = (own?: string, inRussia?: string) => (inRussia ? [[own, 'abroad'], [inRussia, 'in-russia']] : [[own, undefined]]).filter(([v]) => v) as [string, string?][];
 const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], ['Instagram', contact.instagram]].filter(([, url]) => url);
 ---
 <Base lang={lang} title={`${home.name} | ${t.title}`} description={home.seo} image={first[0]?.cover?.full}>
   <section class="hero" id="top">
     <h1><span class="hello">{home.greeting}</span> {home.lead}</h1>
-    {face && <figure><Pic p={face} alt={home.name} eager sizes="(max-width:699px) 56vw, 330px" /><figcaption class="tag"><b>{home.name}</b><br />{home.position}</figcaption></figure>}
+    {face && <figure><Pic p={face} alt={t.portrait} eager sizes="(max-width:699px) 56vw, 330px" /><figcaption class="tag"><b><Name lang={lang} /></b><br />{home.position}</figcaption></figure>}
     <div class="lead">
       <div class="text" set:html={md(home.about)} />
       {contact.calendly && <a class="glass" href={contact.calendly}>{t.book}</a>}
     </div>
-    <a class="glass sign" href="#projects">{t.projects}<Way to="down" /></a>
   </section>
 
   <section class="start" id="projects"><h2>{t.projects}</h2><p>{home.intro}</p></section>
@@ -35,12 +37,12 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
   {rest.length > 0 && (
     <>
       <div class="rest" id="more" hidden="until-found">{rest.map((p, i) => <Show lang={lang} p={p} dark={(first.length + i) % 2 > 0} />)}</div>
-      <div class="base"><button class="glass" aria-controls="more" aria-expanded="false">{t.moreProjects}<Way to="down" /></button></div>
+      <div class="base"><button class="glass" aria-controls="more" aria-expanded="false">{t.more}<Way to="down" /></button></div>
     </>
   )}
 
   <section class="cv" id="resume">
-    <header><h2>{t.resume}</h2>{cv.cv && <a class="glass" href={cv.cv}>{t.cv}</a>}</header>
+    <header><h2>{t.resume}</h2>{twice(cv.cv, russia.cv).map(([file, to]) => <a class:list={['glass', to]} href={file}>{t.cv}</a>)}</header>
     <div class="paper">
       {cv.handshake && <section><h3>{t.handshake}</h3><div class="text" set:html={md(cv.handshake)} /></section>}
       {parts.map(([title, items]) => items?.length > 0 && (
@@ -60,7 +62,7 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
 
   <section class="say" id="contact">
     <h2>{contact.title}</h2>
-    <p class="ways"><a href={`tel:${String(contact.phone).replace(/[^+\d]/g, '')}`}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    <p class="ways">{twice(contact.phone, russia.phone).map(([phone, to]) => <a class={to} href={`tel:${String(phone).replace(/[^+\d]/g, '')}`}>{phone}</a>)}<a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     <p class="go">
       {contact.calendly && <a class="glass" href={contact.calendly}>{t.book}</a>}
       {social.map(([name, url]) => <a class="glass" href={url} rel="me">{name}</a>)}
@@ -69,8 +71,8 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
 
   <footer class="foot" slot="foot">
     {([['privacy', privacy], ['legal', legal]] as const).map(([id, page]) => (
-      <details id={id}><summary>{page.title}</summary><div class="fine" set:html={md(page.text)} /></details>
+      <details id={id}><summary>{page.title}</summary><div class="fine" set:html={regional(md(page.text), contact.phone, russia.phone)} /></details>
     ))}
-    <p>© {new Date().getFullYear()} {t.name}</p>
+    <p>© {new Date().getFullYear()} <Name lang={lang} /></p>
   </footer>
 </Base>

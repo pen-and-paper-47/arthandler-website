@@ -79,7 +79,7 @@ singletons:
       - { name: greeting, label: Приветствие, widget: string, i18n: true }
       - { name: lead, label: Подзаголовок, widget: string, i18n: true }
       - { name: intro, label: Вступление к проектам, widget: text, i18n: true, required: false }
-      - { name: featured, label: Первые проекты, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false, hint: 'Идут сразу после заголовка, в этом порядке. Остальные открывает кнопка «Больше проектов».' }
+      - { name: featured, label: Первые проекты, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false, hint: 'Идут сразу после заголовка, в этом порядке. Остальные открывает кнопка «Смотреть ещё».' }
       - { name: portrait, label: Портрет, widget: image, required: false }
       - { name: name, label: Имя, widget: string, i18n: true }
       - { name: position, label: Должность, widget: string, i18n: true }
@@ -130,6 +130,16 @@ singletons:
       - { name: linkedin, label: LinkedIn, widget: string, required: false }
       - { name: facebook, label: Facebook, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
+  - name: russia
+    label: Вид из России
+    icon: visibility
+    file: /src/content/site/russia.yml
+    i18n: { locales: [en, ru] }
+    editor: { preview: false }
+    fields:
+      - { name: name, label: Имя, widget: string, i18n: true, required: false, hint: 'Посетители из России видят это имя, телефон и резюме вместо обычных. Версия на иврите для них скрыта.' }
+      - { name: phone, label: Телефон, widget: string, required: false }
+      - { name: cv, label: Файл резюме (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
   - name: legal
     label: Правовая информация
     icon: gavel

@@ -27,6 +27,6 @@ export const collections = {
   }),
   site: defineCollection({
     loader: glob({ pattern: '*.yml', base: './src/content/site' }),
-    schema: z.object({ en: z.any(), ru: z.any(), he: z.any() }),
+    schema: z.object({ en: z.any().optional(), ru: z.any().optional(), he: z.any().optional() }),
   }),
 };

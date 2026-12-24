@@ -63,6 +63,11 @@ const dash = (s: string) => s.replace(/ ([—–]) /g, '\u00a0$1 ');
 /** Markdown from the CMS editor to HTML. Single line breaks stay line breaks. */
 export const md = (s = '') => dash(marked.parse(String(s), { async: false, breaks: true }) as string);
 
+/** Longer texts for both views: "Theodor Ivanov (Fedor Ivanov)" keeps only the second name in Russia, the foreign phone on its own line goes away there. */
+export const regional = (html: string, phone = '', inRussia = '') => (!inRussia ? html : html
+  .replace(/((?:Theodor|Теодор)[a-zа-я]* [A-ZА-Я][a-zа-я]+) \(([FФ][^)]+)\)/g, '<span class="abroad">$1 ($2)</span><span class="in-russia">$2</span>')
+  .replace(/<p>([^<]*)<\/p>/g, (p, text) => (text.replace(/\D/g, '') === String(phone).replace(/\D/g, '') ? `<p class="abroad">${text}</p>` : p)));
+
 const videoId = (url: string) => url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1] ?? '';
 
 /** Text of a field in this language. An untranslated field shows in the first language that has it. */

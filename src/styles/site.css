@@ -14,7 +14,7 @@
   --bar:72px;--edge:clamp(20px,4.4vw,68px);--gap:clamp(24px,3.2vw,56px);--col:clamp(290px,27vw,460px);
   --ink:#000;--pane:rgb(255 255 255/.34);--shine:rgb(255 255 255/.42);
   --hung:0 1px 1px rgb(0 0 0/.35),0 5px 9px rgb(0 0 0/.18);
-  --rail:64px;
+  --rail:48px;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar)}
@@ -66,12 +66,14 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .top nav a:hover,.langs a:hover,.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 .top [aria-current]{font-weight:700}
 
+/* What visitors from Russia see differently, see layouts/Base.astro */
+.from-russia .abroad,:root:not(.from-russia) .in-russia{display:none!important}
+
 /* Every room stands on the same floor, --rail high. */
 .hero,.wall{background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%),linear-gradient(var(--floor),var(--floor));background-position:bottom;background-size:100% var(--rail);background-repeat:no-repeat}
 
 /* Entrance: everything gathers around the portrait */
-.hero{--tag:86px;--rail:76px;display:grid;grid-template:minmax(0,1fr) var(--rail)/minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(22px,4svh,44px) var(--gap);min-height:calc(100svh - var(--bar));padding:clamp(26px,5svh,60px) var(--edge) 0;background-color:var(--blush)}
-.sign{grid-column:1/-1;justify-self:center}
+.hero{--tag:86px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(22px,4svh,44px) var(--gap);min-height:calc(100svh - var(--bar));padding:clamp(26px,5svh,60px) var(--edge) calc(var(--rail) + clamp(12px,3svh,34px));background-color:var(--blush)}
 .hero h1,.hero .lead{padding-bottom:var(--tag)}
 .hero h1{text-align:end}
 .hello{display:block;margin:0 0 .12em;font-size:var(--hello);line-height:.95}
@@ -87,8 +89,9 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .wall.dark{--paint:var(--grey);--panel:var(--light)}
 .wall.fit{--S:min(57vw,56svh,var(--room)/var(--len))}
 .wall>h2,.wall>.about{margin-inline:var(--edge)}
-.hang{position:relative}
-.track{margin-block:-12px;padding-block:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.works{display:grid;gap:22px;min-width:0}
+.hang{position:relative;min-width:0}
+.track{margin-block:-12px;padding-block:12px;overflow-x:auto;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar,.slides::-webkit-scrollbar{display:none}
 .track:focus-visible{outline-offset:-4px;box-shadow:none}
 .row{position:relative;height:var(--S);width:calc(var(--len)*var(--S) + var(--pad) + var(--edge))}
@@ -108,8 +111,11 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .plan{position:relative;width:calc(var(--len)*var(--S));height:calc(var(--S) + 7px);margin-inline:var(--pad);border-bottom:1px solid;cursor:pointer;touch-action:pan-y}
 .plan i{inset-inline-start:calc(var(--x0)*var(--S));border:1px solid transparent;background:rgb(0 0 0/.24) padding-box}
 .plan[hidden]{display:block;visibility:hidden}.fit .plan.plan{display:none}
-.who{position:absolute;bottom:0;inset-inline-start:calc(var(--S)*(.35 + var(--at,0)*(var(--len) - .7)));width:13px;margin-inline-start:-6.5px;fill:#000;stroke:none}
-.who .step,.stride .stand{display:none}.stride .step{display:inline}
+.who{position:absolute;bottom:0;overflow:visible;translate:0 calc(13px*(1 - cos(var(--swing,0)*1deg)));inset-inline-start:calc(var(--S)*(.35 + var(--at,0)*(var(--len) - .7)));width:13px;margin-inline-start:-6.5px;fill:#000;stroke:none}
+/* --swing turns the legs in opposite directions, both around the hips; at rest they stand side by side. */
+.leg{transform-origin:8px 19px;transform:rotate(calc(var(--swing,0)*1deg)) translateX(var(--in,0px));transition:transform .25s}
+.leg+.leg{transform:rotate(calc(var(--swing,0)*-1deg)) translateX(calc(-1*var(--in,0px)))}
+.walking{--in:1.95px}.walking .leg{transition:none}
 
 .about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px var(--gap);align-items:start}
 .about .text{max-width:62ch}
@@ -117,19 +123,18 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 
 /* Wide screens: the text stands on a partition in front of the wall, the strip passes behind it */
 @media(min-width:1100px) and (min-aspect-ratio:1/1){
-  .wall,.wall.fit{--w1:clamp(384px,34vw,580px);--pad:clamp(28px,3.2vw,60px);--room:calc(100vw - var(--w1) - var(--pad) - var(--edge) - 18px);--tall:calc(100svh - var(--bar) - var(--rail) - 104px);
+  .wall,.wall.fit{--w1:clamp(384px,34vw,580px);--pad:clamp(28px,3.2vw,60px);--room:calc(100vw - var(--w1) - var(--pad) - var(--edge) - 18px);--tall:calc(100svh - var(--bar) - var(--rail) - 136px);
     --S:max(240px,min(var(--tall),var(--room)/1.5));
     grid-template:auto minmax(0,1fr) var(--rail)/var(--w1) minmax(0,1fr);gap:0;min-height:calc(100svh - var(--bar));padding:0}
   .wall.fit{--S:max(200px,min(var(--tall),var(--room)/var(--len)))}
-  .wall::before{content:'';z-index:1;grid-area:1/1/3/2;margin:40px 0 -14px;background:var(--panel);box-shadow:0 0 1px rgb(0 0 0/.4),0 0 34px rgb(0 0 0/.24),0 6px 8px -2px rgb(0 0 0/.3)}
+  .wall::before{content:'';z-index:1;grid-area:1/1/3/2;margin-top:40px;background:var(--panel);box-shadow:0 0 1px rgb(0 0 0/.4),0 0 34px rgb(0 0 0/.24);clip-path:inset(-40px -40px 0)}
   .wall>h2,.wall>.about{z-index:2;grid-column:1;margin:0;padding-inline:var(--edge) clamp(24px,2.4vw,40px)}
   .wall>h2{grid-row:1;padding-top:72px;font-size:clamp(25px,2.2vw,38px)}
   .wall>.about{grid-row:2;font-size:clamp(17px,1.05vw,21px);display:flex;flex-direction:column;gap:22px;padding-block:18px 24px}
   .about .tag{margin-top:auto}
   /* Next to a long text the strip stays in sight until the text ends. */
-  .hang{--air:max(24px,(100svh - var(--bar) - var(--rail) - var(--S))/2);grid-area:1/2/3/3;align-self:start;position:sticky;top:calc(var(--bar) + var(--air));margin-block:var(--air);overflow-x:clip}
-  .plan{grid-area:3/2;align-self:center}
-  .plan i{background-color:rgb(255 255 255/.55)}
+  .works{--air:max(28px,(100svh - var(--bar) - var(--rail) - var(--S) - 63px)/2);grid-area:1/2/4/3;align-self:start;position:sticky;top:calc(var(--bar) + var(--air));margin-block:var(--air) calc(var(--air) + var(--rail))}
+  .hang{overflow-x:clip}
 }
 
 /* Labels, like the ones next to a work in a museum */
@@ -154,11 +159,10 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .turn [aria-current]{background:#000;color:#fff}
 .turn .is-off,.turn.idle .is-on{display:none}.turn.idle .is-off{display:block}
 
-/* The rest of the projects: a button on the floor of the last wall. The floor slides down and uncovers them. */
-.base{position:relative;z-index:2;display:grid;place-items:center end;height:max(64px,var(--rail));margin-top:calc(-1*var(--rail));padding-inline:var(--edge);background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%) var(--floor)}
+/* The rest of the projects: a band with a button. The band slides down and uncovers them. */
+.base{position:relative;z-index:2;display:grid;place-items:center;height:104px;background:var(--blush)}
 .base[hidden]{display:none}
 .rest{isolation:isolate}
-.plan{z-index:3}
 
 /* Resume and contacts */
 .cv{padding:clamp(36px,4.4vw,70px) var(--edge);background:var(--light)}
@@ -231,7 +235,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   .langs a{padding:3px 0}
 }
 @media(max-width:999px){
-  .hero{grid-template:auto auto var(--rail)/auto auto;justify-content:center;min-height:0}
+  .hero{grid-template-columns:auto auto;justify-content:center;min-height:0}
   .hero .lead{grid-column:1/-1;display:grid;justify-items:center;padding:0;text-align:center}
 }
 /* Phones */
@@ -239,7 +243,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   :root{--hello:25vw;--p:16px}
   .top nav{justify-content:space-between;gap:0 10px}
   .trades{font-size:13px}
-  .hero{grid-template:auto auto auto var(--rail)/minmax(0,1fr);justify-items:center;gap:22px;padding-block:30px 0}
+  .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px;padding-block:30px calc(var(--rail) + 30px)}
   .hero h1{padding:0;text-align:center}
   .hero img{width:56vw}
   .glass:not(.sq):not(.turn){padding-inline:18px}
@@ -250,18 +254,19 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
   .row>*,.plan i{--x0:var(--xs);--y0:var(--ys);--w0:var(--ws);--h0:var(--hs)}
   .stop{display:none}.stop.small{display:block}
   .fit .plan.plan{display:block}.lone .plan.plan{display:none}
-  .track{scroll-snap-type:x mandatory}
   .sq{width:48px;height:48px}.hang>.sq{top:calc(var(--S)/2 - 24px)}.hang>.back{inset-inline-start:6px}.hang>.on{inset-inline-end:6px}
   .about{grid-template-columns:minmax(0,1fr)}
   .about .tag{order:-1;justify-self:start}
   .paper section,.paper article{grid-template-columns:minmax(0,1fr)}
   .say{gap:14px}
   .lost{grid-template-columns:minmax(0,1fr)}
-  .wall{--rail:44px}.base{--rail:44px;place-items:center}
+  :root{--rail:44px}
   .say .go{flex-wrap:nowrap;gap:8px}.say .glass.glass{flex:auto;min-height:46px;padding-inline:8px;font-size:var(--s)}
   .ways{gap:4px 20px;font-size:17px}
 }
-@media(prefers-reduced-motion:no-preference){.loaded,.track,.slides{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){.loaded,.slides{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.frames .on{transition:none}}
-.dragging .track,.track.held{scroll-behavior:auto;scroll-snap-type:none}
+/* Fingers get the browser's own snapping. For a mouse the script brings the strip to rest, gently. */
+@media(hover:none){.track{scroll-snap-type:x proximity}@media(max-width:699px){.track{scroll-snap-type:x mandatory}}}
+.track.held{scroll-snap-type:none}
 @media print{.top,.hero,.start,.wall,.base,.say,.foot,.cv header .glass{display:none}.cv{padding:0;background:none}.paper{box-shadow:none;padding:0}.paper article{break-inside:avoid}}

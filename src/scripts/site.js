@@ -7,55 +7,109 @@ const columns = (track) => {
   const to = way(track), r = track.getBoundingClientRect(), pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
   return $$('.stop', track).filter((s) => s.offsetWidth).map((s) => { const x = s.getBoundingClientRect(); return to > 0 ? { from: x.left - r.left - pad, till: x.right - r.left } : { from: r.right - x.right - pad, till: r.right - x.left }; });
 };
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), mouse = matchMedia('(hover:hover)');
+const between = (min, x, max) => Math.min(max, Math.max(min, x));
 for (const hang of $$('[data-hang]')) {
   const track = hang.querySelector('.track'), plan = hang.parentElement.querySelector('.plan'), [back, on] = $$(':scope>[data-step]', hang);
-  const room = () => track.scrollWidth - track.clientWidth;
+  const room = () => track.scrollWidth - track.clientWidth, here = () => Math.abs(track.scrollLeft);
   plan.prepend(...$$('.work', track).map((w) => { const i = document.createElement('i'); i.style.cssText = w.style.cssText; return i; }));
-  const state = () => {
-    const max = room(), at = Math.abs(track.scrollLeft);
-    back.hidden = at < 8;
-    on.hidden = at > max - 8;
-    plan.hidden = max < 8;
-    plan.style.setProperty('--at', max > 0 ? Math.min(1, at / max).toFixed(4) : 0);
-    plan.classList.toggle('stride', Math.floor(at / 44) % 2 > 0);
+
+  // The strip never jerks: it sets off slowly and slows down before it stops.
+  let going = 0, goal = null;
+  const halt = () => { cancelAnimationFrame(going); goal = null; track.classList.remove('held'); };
+  const glide = (to, thrown = 0) => {
+    halt();
+    const from = here(), path = between(0, to, room()) - from, side = way(track), start = performance.now();
+    if (Math.abs(path) < 1) return;
+    if (calm.matches) { track.scrollLeft = side * (from + path); return; }
+    // Thrown by the mouse it only slows down, starting at the speed of the hand.
+    const time = thrown ? between(420, 3 * Math.abs(path / thrown), 1000) : between(650, 600 + Math.abs(path) * 0.7, 1500);
+    const ease = thrown ? (p) => 1 - (1 - p) ** 3 : (p) => 0.5 - Math.cos(Math.PI * p) / 2;
+    goal = from + path;
+    track.classList.add('held');
+    const step = (now) => {
+      const p = between(0, (now - start) / time, 1);
+      track.scrollLeft = side * (from + path * ease(p));
+      if (p < 1) going = requestAnimationFrame(step); else halt();
+    };
+    going = requestAnimationFrame(step);
   };
   // Forward: the first column that does not fit comes to the front. Back: as many columns as fit.
   const go = (dir) => {
-    const all = columns(track), view = track.clientWidth;
+    const at = here(), base = goal ?? at, view = track.clientWidth, all = columns(track).map((c) => ({ x: at + c.from, from: at + c.from - base, till: at + c.till - base }));
     const next = dir > 0 ? all.find((c) => c.from > 8 && c.till > view) ?? all.at(-1) : all.find((c) => c.from < -8 && c.from > 60 - view) ?? all.findLast((c) => c.from < -8);
-    if (next) track.scrollBy({ left: way(track) * next.from });
+    if (next) glide(next.x);
   };
+  // The strip always comes to rest at a whole work: after a drag, a wheel, a click on the miniature.
+  const whole = (x) => columns(track).map((c) => between(0, here() + c.from, room())).reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a), 0);
+  const settle = (speed = 0) => glide(whole(here() + speed * 260), Math.abs(speed) > 0.2 ? speed : 0);
+
+  // The visitor under the strip walks after it, he never jumps.
+  let at = 0, to = 0, last = 0, walking = 0;
+  const walk = (now) => {
+    const path = plan.clientWidth;
+    at += (to - at) * (1 - Math.exp(-between(1, now - last, 50) / 90));
+    last = now;
+    if (Math.abs(to - at) * path < 0.15) at = to;
+    plan.style.setProperty('--at', at.toFixed(5));
+    plan.style.setProperty('--swing', at === to ? 0 : (Math.sin((at * path) / 3.4) * 25).toFixed(1));
+    plan.classList.toggle('walking', at !== to);
+    walking = at === to ? 0 : requestAnimationFrame(walk);
+  };
+  const state = () => {
+    const max = room(), x = here();
+    back.hidden = x < 8;
+    on.hidden = x > max - 8;
+    plan.hidden = max < 8;
+    to = max > 0 ? between(0, x / max, 1) : 0;
+    if (calm.matches) { at = to; plan.style.setProperty('--at', at.toFixed(5)); } else if (!walking) { last = performance.now(); walking = requestAnimationFrame(walk); }
+  };
+
   back.addEventListener('click', () => go(-1));
   on.addEventListener('click', () => go(1));
   track.addEventListener('scroll', state, { passive: true });
   new ResizeObserver(state).observe(track);
-
-  const walk = (e) => {
-    const r = plan.getBoundingClientRect(), x = way(plan) > 0 ? e.clientX - r.left : r.right - e.clientX;
-    track.scrollTo({ left: way(track) * room() * Math.min(1, Math.max(0, (x - 10) / (r.width - 20))) });
-  };
-  plan.addEventListener('pointerdown', (e) => { plan.setPointerCapture(e.pointerId); walk(e); });
-  plan.addEventListener('pointermove', (e) => { if (plan.hasPointerCapture(e.pointerId)) { track.classList.add('held'); walk(e); } });
-  plan.addEventListener('lostpointercapture', () => track.classList.remove('held'));
-
-  let from = null;
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, left: track.scrollLeft, moved: false }; });
-  addEventListener('pointermove', (e) => {
-    if (!from) return;
-    const d = e.clientX - from.x;
-    if (!from.moved && Math.abs(d) < 6) return;
-    from.moved = true;
-    hang.classList.add('dragging');
-    track.scrollLeft = from.left - d;
+  for (const touch of ['wheel', 'touchstart']) track.addEventListener(touch, halt, { passive: true });
+  track.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (dir && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(dir * way(track)); }
   });
-  addEventListener('pointerup', () => {
-    if (from?.moved) addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+
+  let hand = null;
+  track.addEventListener('scrollend', () => { if (mouse.matches && goal === null && !hand) settle(); });
+
+  const point = (e) => {
+    const r = plan.getBoundingClientRect(), x = way(plan) > 0 ? e.clientX - r.left : r.right - e.clientX;
+    return room() * between(0, (x - 10) / (r.width - 20), 1);
+  };
+  plan.addEventListener('pointerdown', (e) => { plan.setPointerCapture(e.pointerId); glide(whole(point(e))); });
+  plan.addEventListener('pointermove', (e) => { if (plan.hasPointerCapture(e.pointerId)) { halt(); track.classList.add('held'); track.scrollLeft = way(track) * point(e); } });
+  plan.addEventListener('lostpointercapture', () => { if (goal === null) { track.classList.remove('held'); settle(); } });
+
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { halt(); hand = { x: e.clientX, left: track.scrollLeft, moved: false, trail: [] }; } });
+  addEventListener('pointermove', (e) => {
+    if (!hand) return;
+    const d = e.clientX - hand.x;
+    if (!hand.moved && Math.abs(d) < 6) return;
+    hand.moved = true;
+    hang.classList.add('dragging');
+    track.classList.add('held');
+    track.scrollLeft = hand.left - d;
+    hand.trail = [...hand.trail.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, e.clientX]];
+  });
+  addEventListener('pointerup', (e) => {
+    if (!hand) return;
+    const { moved, trail: [first] } = hand;
+    hand = null;
+    if (!moved) return;
+    addEventListener('click', (c) => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true });
     setTimeout(() => hang.classList.remove('dragging'));
-    from = null;
+    const spent = first ? e.timeStamp - first[0] : 0;
+    settle(spent > 10 ? (way(track) * (first[1] - e.clientX)) / spent : 0);
   });
 }
 
-/* "More projects" is a button on the floor under the last wall. The floor slides down and uncovers the walls behind it. */
+/* "See more" is a button on a band under the last wall. The band slides down and uncovers the walls behind it. */
 const uncover = (rest) => { rest.hidden = false; rest.nextElementSibling.hidden = true; };
 for (const rest of $$('.rest')) {
   const base = rest.nextElementSibling;
@@ -63,7 +117,7 @@ for (const rest of $$('.rest')) {
   base.firstElementChild.addEventListener('click', (e) => {
     const keys = e.detail === 0, end = () => { uncover(rest); if (keys) rest.querySelector('.track').focus({ preventScroll: true }); };
     if (rest.style.overflow) return;
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+    if (calm.matches) return end();
     // The next wall needs some room on the screen to be seen.
     const low = base.getBoundingClientRect().top - innerHeight * 0.45;
     rest.hidden = false;

@@ -22,31 +22,33 @@ const hung = works.map((work, i) => ({ work, a: wide.spots[i], b: tall.spots[i] 
 <section class:list={['wall', { dark, fit: wide.length < 2, lone: tall.length * tall.scale < 1 }]} id={p.slug} aria-labelledby={`${p.slug}-title`}
   style={`--len:${cut(wide.length)};--lens:${cut(tall.length)};--ks:${cut(tall.scale)}`}>
   <h2 id={`${p.slug}-title`}>{p.title}</h2>
-  <div class="hang" data-hang>
-    <div class="track" tabindex="0" role="region" aria-label={p.title}>
-      <div class="row">
-        {wide.stops.map((s) => <i class="stop" style={at(s)}></i>)}
-        {tall.stops.map((s) => <i class="stop small" style={at(s, 's')}></i>)}
-        {hung.map(({ work: x, style, sizes }) => 'id' in x ? (
-          <figure class="work video" style={style}>
-            <a href={x.url} data-video={x.id} aria-label={t.play}>
-              {x.poster && <Pic p={x.poster} alt="" sizes={sizes} />}
-              <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
-            </a>
-          </figure>
-        ) : x.photo.frames ? (
-          <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} sizes={sizes} style={style} />
-        ) : (
-          <figure class="work" style={style}>
-            <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} sizes={sizes} /></button>
-          </figure>
-        ))}
+  <div class="works">
+    <div class="hang" data-hang>
+      <div class="track" tabindex="0" role="region" aria-label={p.title}>
+        <div class="row">
+          {wide.stops.map((s) => <i class="stop" style={at(s)}></i>)}
+          {tall.stops.map((s) => <i class="stop small" style={at(s, 's')}></i>)}
+          {hung.map(({ work: x, style, sizes }) => 'id' in x ? (
+            <figure class="work video" style={style}>
+              <a href={x.url} data-video={x.id} aria-label={t.play}>
+                {x.poster && <Pic p={x.poster} alt="" sizes={sizes} />}
+                <span class="glass over play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.play}</span>
+              </a>
+            </figure>
+          ) : x.photo.frames ? (
+            <Flip lang={lang} p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} label={`${t.enlarge} ${x.n}`} sizes={sizes} style={style} />
+          ) : (
+            <figure class="work" style={style}>
+              <button data-full={x.photo.full} aria-label={`${t.enlarge} ${x.n}`}><Pic p={x.photo} alt={`${p.title}, ${t.photo} ${x.n}`} sizes={sizes} /></button>
+            </figure>
+          ))}
+        </div>
       </div>
+      <button class="glass over sq back" data-step="-1" aria-label={t.prevPhoto} hidden><Way to="back" /></button>
+      <button class="glass over sq on" data-step="1" aria-label={t.nextPhoto} hidden><Way to="on" /></button>
     </div>
-    <button class="glass over sq back" data-step="-1" aria-label={t.prevPhoto} hidden><Way to="back" /></button>
-    <button class="glass over sq on" data-step="1" aria-label={t.nextPhoto} hidden><Way to="on" /></button>
+    <div class="plan" aria-hidden="true" hidden><svg class="who" viewBox="0 0 16 34"><circle cx="8" cy="3.4" r="3" /><path d="M4 9.6C4 8 5 7.2 6.4 7.2h3.2C11 7.2 12 8 12 9.6V20H4z" /><path class="leg" d="M4.6 18h2.9v16H4.6z" /><path class="leg" d="M8.5 18h2.9v16H8.5z" /></svg></div>
   </div>
-  <div class="plan" aria-hidden="true" hidden><svg class="who" viewBox="0 0 16 34"><circle cx="8" cy="3.4" r="3" /><path d="M4 9.6C4 8 5 7.2 6.4 7.2h3.2C11 7.2 12 8 12 9.6V20H4z" /><path class="stand" d="M4.6 19h2.9v15H4.6zM8.5 19h2.9v15H8.5z" /><path class="step" d="M4.8 19h3L5.6 34H2.5zM8.2 19h3l2.3 15h-3.1z" /></svg></div>
   <div class="about">
     {p.html && <div class="text" set:html={p.html} />}
     <div class="tag">

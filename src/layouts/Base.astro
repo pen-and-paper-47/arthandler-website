@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
+import Name from '../components/Name.astro';
 import Way from '../components/Way.astro';
+import { getPage } from '../lib/content';
 import { dirOf, href, langNames, langs, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; title: string; description?: string; image?: string; lost?: boolean }
@@ -10,6 +12,7 @@ const abs = (p: string) => new URL(p, Astro.site).href.replace(/\/$/, '');
 const home = lost ? href(lang) : '';
 const nav = [['top', t.about], ['projects', t.projects], ['resume', t.resume], ['contact', t.contact]];
 const own = { ru: href('ru'), he: href('he') };
+const names = (await Promise.all(['home', 'russia'].map((id) => getPage(id, lang)))).map((x) => x.name);
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang)}>
@@ -35,23 +38,30 @@ const own = { ru: href('ru'), he: href('he') };
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
     <noscript><style>.rest{display:block!important;content-visibility:visible!important}.base{display:none!important}</style></noscript>
-    {!lost && lang === 'en' && (
-      <script is:inline define:vars={{ own }}>
-        // First visit with a Russian or Hebrew browser opens that version.
-        try { const to = own[navigator.language.slice(0, 2).toLowerCase().replace('iw', 'he')]; if (to && !localStorage.lang && !document.referrer.startsWith(location.origin)) location.replace(to + location.hash); } catch {}
-      </script>
-    )}
+    <script is:inline define:vars={{ lang, lost, own, names }}>
+      // Visitors from Russia see another spelling of the name, another phone and no Hebrew version. The country is
+      // guessed from the time zone of the device, nothing is sent anywhere. ?from=ru and ?from=world show either view.
+      let from, to;
+      try { from = new URLSearchParams(location.search).get('from') ?? sessionStorage.from; if (from) sessionStorage.from = from; } catch {}
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const russia = from ? from === 'ru' : /^(W-SU|Europe\/(Astrakhan|Kaliningrad|Kirov|Moscow|Samara|Saratov|Ulyanovsk|Volgograd)|Asia\/(Anadyr|Barnaul|Chita|Irkutsk|Kamchatka|Khandyga|Krasnoyarsk|Magadan|Novokuznetsk|Novosibirsk|Omsk|Sakhalin|Srednekolymsk|Tomsk|Ust-Nera|Vladivostok|Yakutsk|Yekaterinburg))$/.test(zone);
+      if (russia && names[1]) { document.documentElement.classList.add('from-russia'); document.title = document.title.replace(names[0], names[1]); }
+      // First visit with a Russian or Hebrew browser opens that version.
+      try { if (lang === 'en' && !lost && !localStorage.lang && !document.referrer.startsWith(location.origin)) to = own[navigator.language.slice(0, 2).toLowerCase().replace('iw', 'he')]; } catch {}
+      if (russia && (lang === 'he' || to === own.he)) to = own.ru;
+      if (to) location.replace(to + location.hash);
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="top">
       <a class="brand" href={`${home}#top`}>
-        <strong><span class="mark" aria-hidden="true"></span>{t.name}</strong>
+        <strong><span class="mark" aria-hidden="true"></span><Name lang={lang} /></strong>
         <span class="trades">{t.trades.map((x, i) => <>{i > 0 && <i>/</i>}{x}</>)}</span>
       </a>
       <nav aria-label={t.menu}>{nav.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
       <p class="langs" role="group" aria-label={t.language}>
-        {langs.map((l) => <a href={href(l)} hreflang={l} lang={l} data-lang={l} aria-label={langNames[l][1]} aria-current={l === lang ? 'true' : undefined}>{langNames[l][0]}</a>)}
+        {langs.map((l) => <a class={l === 'he' ? 'abroad' : undefined} href={href(l)} hreflang={l} lang={l} data-lang={l} aria-label={langNames[l][1]} aria-current={l === lang ? 'true' : undefined}>{langNames[l][0]}</a>)}
       </p>
     </header>
     <main id="main"><slot /></main>

@@ -13,10 +13,9 @@ export const langNames = { en: ['EN', 'English'], ru: ['RU', 'Русский'], 
 
 export const ui = {
   en: {
-    name: 'Theodor Ivanov',
     trades: ['Designer', 'Builder', 'Project manager'],
     about: 'About me', projects: 'Projects', resume: 'Resume', contact: 'Contact', language: 'Language',
-    moreProjects: 'More projects',
+    more: 'See more', portrait: 'Portrait',
     prevPhoto: 'Previous photo', nextPhoto: 'Next photo', close: 'Close', enlarge: 'Enlarge photo', photo: 'photo', play: 'Play video',
     series: (n: number) => `One spot, ${n} frames`, frame: (i: number, n: number) => `frame ${i} of ${n}`, stop: 'Stop on this frame', turn: 'Turn the frames',
     experience: 'Experience', education: 'Education', handshake: 'My handshake', languages: 'Languages', cv: 'Download CV', book: 'Book a call',
@@ -24,10 +23,9 @@ export const ui = {
     title: 'Art Project Management',
   },
   ru: {
-    name: 'Теодор Иванов',
     trades: ['Дизайнер', 'Строитель', 'Менеджер проекта'],
     about: 'Обо мне', projects: 'Проекты', resume: 'Резюме', contact: 'Контакты', language: 'Язык',
-    moreProjects: 'Больше проектов',
+    more: 'Смотреть ещё', portrait: 'Портрет',
     prevPhoto: 'Предыдущее фото', nextPhoto: 'Следующее фото', close: 'Закрыть', enlarge: 'Увеличить фото', photo: 'фото', play: 'Смотреть видео',
     series: (n: number) => `Одна точка съёмки, кадров: ${n}`, frame: (i: number, n: number) => `кадр ${i} из ${n}`, stop: 'Остановить на этом кадре', turn: 'Листать кадры',
     experience: 'Опыт', education: 'Образование', handshake: 'Моё рукопожатие', languages: 'Языки', cv: 'Скачать резюме на английском', book: 'Забронируйте зум',
@@ -35,10 +33,9 @@ export const ui = {
     title: 'Застройка выставок',
   },
   he: {
-    name: 'טאודור איבנוב',
     trades: ['מעצב', 'בונה', 'מנהל פרויקטים'],
     about: 'עליי', projects: 'פרויקטים', resume: 'קורות חיים', contact: 'יצירת קשר', language: 'שפה',
-    moreProjects: 'עוד פרויקטים',
+    more: 'ראו עוד', portrait: 'דיוקן',
     prevPhoto: 'התמונה הקודמת', nextPhoto: 'התמונה הבאה', close: 'סגירה', enlarge: 'הגדלת תמונה', photo: 'תמונה', play: 'צפייה בווידאו',
     series: (n: number) => `נקודת צילום אחת, ${n} תמונות`, frame: (i: number, n: number) => `תמונה ${i} מתוך ${n}`, stop: 'עצירה בתמונה הזו', turn: 'דפדוף בתמונות',
     experience: 'ניסיון', education: 'השכלה', handshake: 'לחיצת היד שלי', languages: 'שפות', cv: 'הורדת קורות חיים באנגלית', book: 'קביעת שיחה',

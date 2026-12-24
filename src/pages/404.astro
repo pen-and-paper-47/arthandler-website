@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/content';
 import { dirOf, href, langs, ui } from '../lib/i18n';
+const home = await getPage('home', 'en');
 const says = {
   en: ['Nothing hangs here', 'The page was moved or never existed.'],
   ru: ['Здесь ничего не висит', 'Страницу перенесли, или её никогда не было.'],
   he: ['כאן לא תלוי כלום', 'הדף הועבר, או שמעולם לא היה קיים.'],
 };
 ---
-<Base lang="en" title="404 | Theodor Ivanov" lost>
+<Base lang="en" title={`404 | ${home.name}`} lost>
   <script is:inline>
     // Old Wix addresses go to the projects, an address with a slash at the end goes to the same one without it.
     const p = location.pathname;
@@ -16,7 +18,7 @@ const says = {
   </script>
   <div class="lost">
     {langs.map((l) => (
-      <div lang={l} dir={dirOf(l)}><h1>{says[l][0]}</h1><p>{says[l][1]}</p><p class="go"><a class="glass" href={`${href(l)}#projects`}>{ui[l].projects}</a></p></div>
+      <div class={l === 'he' ? 'abroad' : undefined} lang={l} dir={dirOf(l)}><h1>{says[l][0]}</h1><p>{says[l][1]}</p><p class="go"><a class="glass" href={`${href(l)}#projects`}>{ui[l].projects}</a></p></div>
     ))}
   </div>
 </Base>

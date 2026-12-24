@@ -1,0 +1,9 @@
+---
+// The owner's name. Visitors from Russia see the spelling from "Вид из России" in the admin.
+import { getPage } from '../lib/content';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const [home, russia] = await Promise.all([getPage('home', lang), getPage('russia', lang)]);
+---
+{russia.name ? <><span class="abroad">{home.name}</span><span class="in-russia">{russia.name}</span></> : home.name}
