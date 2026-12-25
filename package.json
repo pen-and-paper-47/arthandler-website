@@ -19,7 +19,7 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@sveltia/cms": "5.21.1",
+    "@sveltia/cms": "5.22.0",
     "playwright-core": "1.66.0",
     "vite": "8.4.5",
     "yaml": "2.9.1"
