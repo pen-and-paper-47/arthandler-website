@@ -3,8 +3,8 @@ backend:
   name: github
   repo: pen-and-paper-47/arthandler-website
   branch: main
-  # Кнопка «Войти через GitHub» заработает, когда к ней будет подключён сервис входа. До этого вход по токену.
-  auth_methods: [token]
+  # Кнопка «Войти через GitHub» работает через этот проект на Netlify, Client ID и секрет приложения arthandler-login лежат там
+  site_domain: beautiful-concha-90d548.netlify.app
 
 app_title: arthandler.online
 site_url: https://www.arthandler.online
