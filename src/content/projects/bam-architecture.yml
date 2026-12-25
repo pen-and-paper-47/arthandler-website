@@ -1,12 +1,16 @@
 en:
+  order: 2
   title: BAM Architecture
-  role: Full production
   photos:
-  - /src/assets/projects/bam-architecture-01.webp
-  - /src/assets/projects/bam-architecture-02.webp
-  - /src/assets/projects/bam-architecture-03.webp
-  - /src/assets/projects/bam-architecture-04.webp
-  - /src/assets/projects/bam-architecture-05.webp
+    - /src/assets/projects/bam-architecture-01.webp
+    - /src/assets/projects/bam-architecture-02.webp
+    - /src/assets/projects/bam-architecture-03.webp
+    - /src/assets/projects/bam-architecture-04.webp
+    - /src/assets/projects/bam-architecture-05.webp
+    - /src/assets/projects/bam-architecture-c6afb7f48019.webp
+    - /src/assets/projects/bam-architecture-fe3589116945.webp
+    - /src/assets/projects/bam-architecture-24e62ad2a4aa.webp
+  role: Full production
   text: This project had many different finished curved surfaces and some good lighting tasks.
   credits: |-
     Curator: Mark Akopian
@@ -14,7 +18,8 @@ en:
     Production: Me
     Technical design: Igor Kudryavtsev
     Photo: Zhenya Zhulanova
-  order: 2
+  year: ''
+  videos: []
 ru:
   title: Архитектура БАМ
   role: Полный производственный цикл
