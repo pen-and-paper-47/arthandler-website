@@ -1,13 +1,16 @@
 en:
+  order: 6
   title: Temporary pavilion for Juno and Avos show
-  role: Full production
   photos:
-  - /src/assets/projects/juno-and-avos-01.webp
-  - /src/assets/projects/juno-and-avos-02.webp
-  - /src/assets/projects/juno-and-avos-03.webp
-  - /src/assets/projects/juno-and-avos-04.webp
-  - /src/assets/projects/juno-and-avos-05.webp
-  - /src/assets/projects/juno-and-avos-06.webp
+    - /src/assets/projects/juno-and-avos-01.webp
+    - /src/assets/projects/juno-and-avos-02.webp
+    - /src/assets/projects/juno-and-avos-03.webp
+    - /src/assets/projects/juno-and-avos-04.webp
+    - /src/assets/projects/juno-and-avos-05.webp
+    - /src/assets/projects/juno-and-avos-06.webp
+    - /src/assets/projects/juno-and-avos-6111c86df419.webp
+    - /src/assets/projects/juno-and-avos-cea4a9346fbf.webp
+  role: Full production
   text: |-
     I built a pavilion for the exhibition celebrating the 40th anniversary of the rock opera Juno and Avos.
 
@@ -20,7 +23,8 @@ en:
     Architect: Ilya Voznesensky
     Production: Me
     Photo: Anastasia Soboleva
-  order: 6
+  year: ''
+  videos: []
 ru:
   title: Временный павильон для шоу «Юнона и Авось»
   role: Полный производственный цикл
