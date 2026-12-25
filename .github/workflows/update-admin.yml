@@ -1,0 +1,95 @@
+name: Обновление админки
+
+# Служба обновления. Раз в неделю ищет новую версию программы админки, собирает с ней сайт и испытывает её на копии материалов.
+# Если всё в порядке, записывает версию в репозиторий и публикует сайт. Если нет, на сайте остаётся прежняя, а владельцу приходит письмо.
+on:
+  schedule: [{ cron: '40 2 * * 1' }]
+  workflow_dispatch:
+    inputs:
+      days: { description: 'Сколько дней версия должна быть опубликована', default: '7' }
+
+permissions: {}
+concurrency: { group: update-admin }
+
+jobs:
+  # Незнакомая ещё программа запускается здесь, без права менять что-либо в репозитории
+  check:
+    name: Проверка
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    outputs:
+      version: ${{ steps.find.outputs.version }}
+      big: ${{ steps.find.outputs.big }}
+      patch: ${{ steps.save.outputs.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .node-version, cache: npm }
+      - run: npm ci
+      - name: Поиск новой версии
+        id: find
+        run: node admin/update.mjs
+        env: { DAYS: '${{ inputs.days || 7 }}' }
+      - name: Подписи пакетов
+        if: steps.find.outputs.version
+        run: npm audit signatures
+      - name: Сборка сайта
+        if: steps.find.outputs.version
+        run: npm run build
+      - name: Испытание админки
+        if: steps.find.outputs.version
+        run: npm run check:admin
+      - name: Снимок экрана
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: screenshot, path: '${{ runner.temp }}/admin-check.png', if-no-files-found: ignore }
+      - id: save
+        if: steps.find.outputs.version
+        run: echo "patch=$(git diff package.json package-lock.json | base64 -w0)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Публикация
+    needs: check
+    if: needs.check.outputs.version
+    runs-on: ubuntu-latest
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          echo "$PATCH" | base64 -d | git apply
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Программа админки обновлена до $VERSION"
+          git push
+          gh workflow run site.yml
+        env:
+          PATCH: ${{ needs.check.outputs.patch }}
+          VERSION: ${{ needs.check.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+
+  letter:
+    name: Письмо владельцу
+    needs: [check, publish]
+    if: always() && (failure() || needs.check.outputs.big)
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - run: |
+          write() { # заголовок, текст, среди каких записей искать такую же: о большой версии пишем один раз, о неудаче каждый раз
+            old=$(gh issue list --state "$3" --limit 100 --json number,title | TITLE="$1" jq -r 'map(select(.title == env.TITLE)) | .[0].number // empty')
+            if [ -z "$old" ]; then gh issue create --title "$1" --body "$2" --assignee "$GITHUB_REPOSITORY_OWNER"
+            elif [ "$3" = open ]; then gh issue comment "$old" --body "$2"; fi
+          }
+          if [ -n "$BIG" ]; then
+            write "Вышла новая большая версия программы админки: ${BIG%%.*}" "Сама она не ставится: в ней могли измениться настройки. Нынешняя версия продолжает работать. Когда будет удобно, попросите Claude перейти на версию ${BIG%%.*}." all
+          fi
+          if [ -n "$FAILED" ]; then
+            write "Админка не обновилась" "Новая версия программы не прошла проверку, поэтому на сайте осталась прежняя. Сайт и админка работают как раньше, делать ничего не нужно: через неделю служба попробует ещё раз. Если такое письмо приходит не в первый раз, пришлите в чат с Claude эту ссылку: $RUN" open
+          fi
+        env:
+          BIG: ${{ needs.check.outputs.big }}
+          FAILED: ${{ contains(needs.*.result, 'failure') && 'yes' || '' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
