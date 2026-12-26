@@ -1,10 +1,10 @@
 ---
 // The whole site: title, projects one under another, handshake, resume, contacts.
 import Base from '../../layouts/Base.astro';
-import Meet from '../../components/Meet.astro';
 import Name from '../../components/Name.astro';
 import Pic from '../../components/Pic.astro';
 import Show from '../../components/Show.astro';
+import Strap from '../../components/Strap.astro';
 import Way from '../../components/Way.astro';
 import { getPage, getProjects, md, photo, regional } from '../../lib/content';
 import { langPaths, ui, type Lang } from '../../lib/i18n';
@@ -47,7 +47,7 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
     <section class="deal" id="resume" aria-labelledby="deal">
       <h2 id="deal">{t.handshake}</h2>
       <div class="text" set:html={md(cv.handshake)} />
-      <Meet />
+      <Strap />
     </section>
   )}
   <section class:list={['cv', { dark: all.length % 2 > 0 }]} id={cv.handshake ? undefined : 'resume'}>

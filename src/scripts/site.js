@@ -235,20 +235,6 @@ for (const flip of $$('[data-flip]')) {
   run();
 }
 
-/* The handshake: two visitors walk up to each other when their wall comes into view, and shake hands once. A whole number of
-   steps fits into their path, so they stop with their feet together. Its length is in their own heights. */
-for (const meet of $$('[data-meet]')) {
-  const path = calm.matches ? 0 : 0.123 * Math.PI * 8;
-  const place = (far) => { meet.style.setProperty('--far', -far); meet.style.setProperty('--swing', Math.sin((path - far) / 0.123) * 25); };
-  meet.classList.add('apart', 'walking');
-  place(path);
-  new IntersectionObserver(([e], all) => {
-    if (!e.isIntersecting) return;
-    all.disconnect();
-    drift(path, 0, path ? 2200 : 1, place, () => meet.classList.remove('apart', 'walking'));
-  }, { threshold: 1 }).observe(meet);
-}
-
 /* Step up to a photo, step back: a tap enlarges it, a second tap returns it to its place on the wall. */
 const zoom = document.querySelector('[data-zoom]');
 if (zoom) {

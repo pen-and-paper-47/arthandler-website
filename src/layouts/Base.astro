@@ -37,7 +37,7 @@ const names = (await Promise.all(['home', 'russia'].map((id) => getPage(id, lang
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
-    <noscript><style>.rest{display:block!important;content-visibility:visible!important}.base{display:none!important}</style></noscript>
+    <noscript><style>.rest{display:block!important;content-visibility:visible!important}.base,.strap{display:none!important}</style></noscript>
     <script is:inline define:vars={{ lang, lost, own, names }}>
       // Visitors from Russia see another spelling of the name, another phone and no Hebrew version. The country is
       // guessed from the time zone of the device, nothing is sent anywhere. ?from=ru and ?from=world show either view.
