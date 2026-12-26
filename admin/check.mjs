@@ -17,7 +17,7 @@ const HELPER = config.backend.base_url; // посредник для кнопк�
 const ALLOWED = [HELPER, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
 const PROJECTS = 'src/content/projects';
 // Чем должно редактироваться поле каждого типа; если новая версия его не понимает, такого элемента в форме не будет
-const CONTROLS = { string: 'input', text: 'textarea', richtext: '[contenteditable=true]', image: 'input[type=file]', file: 'input[type=file]', list: '[role=group]', relation: ':is([role=group], [role=combobox])' };
+const CONTROLS = { string: 'input', number: 'input', text: 'textarea', richtext: '[contenteditable=true]', image: 'input[type=file]', file: 'input[type=file]', list: '[role=group]' };
 
 const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])))).flat();
 const hash = (buffer) => createHash('sha256').update(buffer).digest('hex');
@@ -111,6 +111,10 @@ try {
   const slugs = (await readdir(PROJECTS)).filter((f) => f.endsWith('.yml')).map((f) => f.slice(0, -4));
   const data = Object.fromEntries(await Promise.all(slugs.map(async (s) => [s, parse(await readFile(`${PROJECTS}/${s}.yml`, 'utf8'))])));
   for (const s of slugs) await page.getByText(data[s].en.title, { exact: true }).first().waitFor();
+  const onSite = [...(await readFile('dist/index.html', 'utf8')).matchAll(/<section class="wall[^"]*" id="([^"]+)"/g)].map(([, s]) => data[s].en.title);
+  const inList = (await page.getByRole('row').allInnerTexts()).map((row) => row.split('\n').map((line) => line.trim()).find((line) => onSite.includes(line)));
+  assert.deepEqual(inList, onSite, 'проекты в списке админки идут не в том порядке, что на сайте');
+  say('порядок проектов в админке и на сайте один и тот же');
   const form = config.collections.find((c) => c.name === 'projects');
   for (const s of slugs) {
     await open(`/collections/projects/entries/${s}`, form);

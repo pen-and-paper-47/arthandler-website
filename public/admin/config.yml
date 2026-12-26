@@ -91,7 +91,7 @@ singletons:
       - { name: greeting, label: Приветствие, widget: string, i18n: true }
       - { name: lead, label: Подзаголовок, widget: string, i18n: true }
       - { name: intro, label: Вступление к проектам, widget: text, i18n: true, required: false }
-      - { name: featured, label: Первые проекты, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false, hint: 'Идут сразу после заголовка, в этом порядке. Остальные открывает кнопка «Смотреть ещё».' }
+      - { name: shown, label: Сколько проектов видно сразу, widget: number, value_type: int, min: 1, required: false, default: 7, hint: 'Остальные открывает кнопка «Смотреть ещё». Порядок такой же, как в списке проектов. Если оставить пустым, видны все.' }
       - { name: portrait, label: Портрет, widget: image, required: false }
       - { name: name, label: Имя, widget: string, i18n: true }
       - { name: position, label: Должность, widget: string, i18n: true }

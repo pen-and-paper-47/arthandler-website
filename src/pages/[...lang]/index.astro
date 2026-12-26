@@ -13,9 +13,9 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const [home, cv, contact, privacy, legal, russia] = await Promise.all(['home', 'resume', 'contact', 'privacy', 'legal', 'russia'].map((id) => getPage(id, lang)));
 const all = await getProjects(lang);
-// Projects picked in the CMS come first, the button "See more" uncovers the rest.
-const picked = (home.featured ?? []).map((s: string) => all.find((p) => p.slug === s)).filter(Boolean) as typeof all;
-const first = picked.length ? picked : all, rest = all.filter((p) => !first.includes(p));
+// The projects go exactly as in the list of the CMS, the button "See more" uncovers those after the first few.
+const shown = Number(home.shown) || all.length;
+const first = all.slice(0, shown), rest = all.slice(shown);
 const face = await photo(home.portrait);
 const parts = [[t.experience, cv.experience], [t.education, cv.education]] as [string, any[]][];
 // What differs for visitors from Russia is on the page twice, the styles show one of the two.

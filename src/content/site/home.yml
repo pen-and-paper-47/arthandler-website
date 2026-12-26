@@ -2,14 +2,7 @@ en:
   greeting: Hello
   lead: I am handling art projects
   intro: Here is a selection of projects I led as technical director, with my area of responsibility for each.
-  featured:
-  - juno-and-avos
-  - sculpture-installation
-  - bronzino-dante
-  - blazar-art-fair
-  - physics-corridor
-  - habitat-for-life
-  - bam-architecture
+  shown: 7
   portrait: /src/assets/site/theodor-ivanov.webp
   name: Theodor Ivanov
   position: Technical director
