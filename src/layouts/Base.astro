@@ -49,7 +49,8 @@ const names = (await Promise.all(['home', 'russia'].map((id) => getPage(id, lang
       // First visit with a Russian or Hebrew browser opens that version.
       try { if (lang === 'en' && !lost && !localStorage.lang && !document.referrer.startsWith(location.origin)) to = own[navigator.language.slice(0, 2).toLowerCase().replace('iw', 'he')]; } catch {}
       if (russia && (lang === 'he' || to === own.he)) to = own.ru;
-      if (to) location.replace(to + location.hash);
+      // The statistics want to know where the visitor came from before this step.
+      if (to) { try { sessionStorage.came = document.referrer; } catch {} location.replace(to + location.search + location.hash); }
     </script>
   </head>
   <body>

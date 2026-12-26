@@ -3,7 +3,7 @@ backend:
   name: github
   repo: pen-and-paper-47/arthandler-website
   branch: main
-  # Кнопка «Войти через GitHub» работает через посредника на Netlify, его код лежит в папке signin
+  # Кнопка «Войти через GitHub» работает через посредника на Netlify, его код лежит в папке helper
   base_url: https://beautiful-concha-90d548.netlify.app
 
 app_title: arthandler.online
@@ -34,7 +34,7 @@ collections:
   - name: projects
     label: Проекты
     label_singular: Проект
-    description: Порядок в списке — это порядок на сайте. Меняется кнопкой «Изменить порядок».
+    description: 'Порядок в списке — это порядок на сайте. Меняется кнопкой «Изменить порядок». [Статистика посещений](https://www.arthandler.online/stats)'
     icon: gallery_thumbnail
     folder: /src/content/projects
     extension: yml

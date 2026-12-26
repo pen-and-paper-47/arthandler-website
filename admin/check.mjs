@@ -13,7 +13,7 @@ import { parse } from 'yaml';
 const LIVE = 'https://www.arthandler.online';
 const COPY = 'http://localhost:4321'; // вместо GitHub админка умеет работать с папкой, но только на localhost
 const config = parse(await readFile('public/admin/config.yml', 'utf8'), { merge: true });
-const HELPER = config.backend.base_url; // посредник для кнопки «Войти через GitHub», его код в папке signin
+const HELPER = config.backend.base_url; // посредник для кнопки «Войти через GitHub», его код в папке helper
 const ALLOWED = [HELPER, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
 const PROJECTS = 'src/content/projects';
 // Чем должно редактироваться поле каждого типа; если новая версия его не понимает, такого элемента в форме не будет

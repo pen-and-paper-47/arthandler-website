@@ -77,6 +77,7 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
     </p>
   </section>
 
+  <script>import '../../scripts/visits.js';</script>
   <footer class="foot" slot="foot">
     {([['privacy', privacy], ['legal', legal]] as const).map(([id, page]) => (
       <details id={id}><summary>{page.title}</summary><div class="fine" set:html={regional(md(page.text), contact.phone, russia.phone)} /></details>

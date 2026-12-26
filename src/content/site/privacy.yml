@@ -1,19 +1,21 @@
 en:
   title: Privacy policy
   text: |-
-    Last updated: 24 December 2026
+    Last updated: 26 December 2026
 
     This website is the portfolio of Theodor Ivanov (Fedor Ivanov), technical director of exhibitions. I run it myself and I am responsible for the data described here. Questions and requests: [1385179@gmail.com](mailto:1385179@gmail.com).
 
     ## In short
 
-    The website shows my projects. It has no registration, no forms, no advertising and no visitor counters. It sets no cookies of its own.
+    The website shows my projects. It has no registration, no forms and no advertising. It sets no cookies of its own and counts visits without names or addresses.
 
     ## When you visit
 
     **Server logs.** The website is hosted on GitHub Pages. GitHub records the IP address of every visitor for security. I do not receive these records. More about it: [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-    **Language and contacts.** The website picks the language and the contact details by the settings of your browser: its language and time zone. When you choose a language yourself, the browser remembers the choice on your own device. None of this is sent to me or to anyone else. To erase it, clear the data of this website in your browser.
+    **Language and contacts.** The website picks the language and the contact details by the settings of your browser: its language and time zone. When you choose a language yourself, the browser remembers the choice on your own device. To erase it, clear the data of this website in your browser.
+
+    **Visit statistics.** The website counts visits, so that I know which projects people look at. The counter receives the language of the page, the type of your device, the website you came from, the projects you stopped at and the buttons you pressed. It takes the country and the city from your IP address and does not store the address itself. To count one person once a day, it makes a mark from the address, the browser and the date. The mark is new every day, so tomorrow the counter will not recognise you. I do not pass these numbers on and do not combine them with anything else. The counter runs on a server of [Netlify](https://www.netlify.com/privacy/), which keeps its own server logs, as GitHub does.
 
     **Video.** Videos are stored on this website and load when you press the play button. There are no third-party players here.
 
@@ -33,19 +35,21 @@ en:
 ru:
   title: Политика конфиденциальности
   text: |-
-    Обновлено 24 декабря 2026 года
+    Обновлено 26 декабря 2026 года
 
     Этот сайт — портфолио Теодора Иванова (Федора Иванова), технического директора выставок. Я веду его сам и отвечаю за данные, о которых здесь написано. Вопросы и просьбы: [1385179@gmail.com](mailto:1385179@gmail.com).
 
     ## Коротко
 
-    Сайт показывает мои проекты. На нём нет регистрации, форм, рекламы и счётчиков посещений. Своих файлов cookie сайт не ставит.
+    Сайт показывает мои проекты. На нём нет регистрации, форм и рекламы. Своих файлов cookie сайт не ставит, посещения считает без имён и адресов.
 
     ## Когда вы заходите на сайт
 
     **Журналы сервера.** Сайт размещён на GitHub Pages. GitHub записывает IP-адрес каждого посетителя в целях безопасности. Мне эти записи не передаются. Подробнее: [заявление о конфиденциальности GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-    **Язык и контакты.** Язык и контакты сайт подбирает по настройкам вашего браузера: по его языку и часовому поясу. Когда вы выбираете язык сами, браузер запоминает выбор на вашем устройстве. Ни мне, ни кому-либо ещё эти сведения не отправляются. Чтобы стереть их, очистите в браузере данные этого сайта.
+    **Язык и контакты.** Язык и контакты сайт подбирает по настройкам вашего браузера: по его языку и часовому поясу. Когда вы выбираете язык сами, браузер запоминает выбор на вашем устройстве. Чтобы стереть его, очистите в браузере данные этого сайта.
+
+    **Статистика посещений.** Сайт считает посещения, чтобы я знал, какие проекты смотрят. Счётчик получает язык страницы, тип устройства, сайт, с которого вы пришли, проекты, у которых вы задержались, и кнопки, которые вы нажали. Страну и город он определяет по IP-адресу, сам адрес не сохраняет. Чтобы один человек за день считался один раз, из адреса, браузера и даты получается метка. Каждый день она новая, поэтому назавтра счётчик вас не узнает. Эти числа я никому не передаю и ни с чем не объединяю. Счётчик работает на сервере компании [Netlify](https://www.netlify.com/privacy/), у неё, как и у GitHub, есть свои журналы сервера.
 
     **Видео.** Ролики хранятся на самом сайте и загружаются, когда вы нажимаете кнопку просмотра. Сторонних плееров здесь нет.
 
@@ -65,19 +69,21 @@ ru:
 he:
   title: מדיניות פרטיות
   text: |-
-    עודכן ב־24 בדצמבר 2026
+    עודכן ב־26 בדצמבר 2026
 
     האתר הזה הוא תיק העבודות של טאודור איבנוב (פיודור איבנוב), מנהל טכני של תערוכות. אני מנהל אותו בעצמי ואחראי לנתונים שמתוארים כאן. לשאלות ולבקשות: [1385179@gmail.com](mailto:1385179@gmail.com).
 
     ## בקצרה
 
-    האתר מציג את הפרויקטים שלי. אין בו הרשמה, טפסים, פרסומות או מוני מבקרים. האתר אינו שומר קובצי cookie משלו.
+    האתר מציג את הפרויקטים שלי. אין בו הרשמה, טפסים או פרסומות. האתר אינו שומר קובצי cookie משלו, וסופר ביקורים בלי שמות ובלי כתובות.
 
     ## כשאתם נכנסים לאתר
 
     **יומני שרת.** האתר מאוחסן ב־GitHub Pages. לצורכי אבטחה GitHub שומרת את כתובת ה־IP של כל מבקר. הרישומים האלה לא מועברים אליי. מידע נוסף: [הצהרת הפרטיות של GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-    **שפה ופרטי קשר.** האתר בוחר את השפה ואת פרטי הקשר לפי הגדרות הדפדפן שלכם: השפה ואזור הזמן. כשאתם בוחרים שפה בעצמכם, הדפדפן זוכר את הבחירה במכשיר שלכם. שום דבר מזה לא נשלח אליי או לאף אחד אחר. כדי למחוק את הבחירה, נקו בדפדפן את הנתונים של האתר הזה.
+    **שפה ופרטי קשר.** האתר בוחר את השפה ואת פרטי הקשר לפי הגדרות הדפדפן שלכם: השפה ואזור הזמן. כשאתם בוחרים שפה בעצמכם, הדפדפן זוכר את הבחירה במכשיר שלכם. כדי למחוק את הבחירה, נקו בדפדפן את הנתונים של האתר הזה.
+
+    **סטטיסטיקת ביקורים.** האתר סופר ביקורים כדי שאדע באילו פרויקטים צופים. המונה מקבל את שפת הדף, את סוג המכשיר, את האתר שממנו הגעתם, את הפרויקטים שהתעכבתם לידם ואת הכפתורים שלחצתם עליהם. את המדינה ואת העיר הוא מזהה לפי כתובת ה־IP, ואת הכתובת עצמה אינו שומר. כדי לספור כל אדם פעם אחת ביום, הוא יוצר סימן מהכתובת, מהדפדפן ומהתאריך. בכל יום הסימן חדש, ולכן מחר המונה לא יזהה אתכם. אני לא מעביר את המספרים האלה לאיש ולא מצליב אותם עם שום דבר אחר. המונה פועל על שרת של חברת [Netlify](https://www.netlify.com/privacy/), שמנהלת יומני שרת משלה, כמו GitHub.
 
     **וידאו.** הסרטונים נשמרים באתר עצמו ונטענים כשאתם לוחצים על כפתור הצפייה. אין כאן נגנים של צד שלישי.
 

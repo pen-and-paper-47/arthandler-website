@@ -1,0 +1,53 @@
+---
+// Visit statistics for the owner of the site. Everybody else sees only the sign-in button: the numbers come from the helper
+// on Netlify, and only to those who signed in on GitHub and may change the site.
+import '../styles/site.css';
+import '../styles/stats.css';
+import { getProjects } from '../lib/content';
+
+const titles = Object.fromEntries((await getProjects('ru')).map((p) => [p.slug, p.title]));
+const lists = [['country', 'Страны'], ['city', 'Города'], ['from', 'Откуда пришли'], ['project', 'У каких проектов задержались'], ['click', 'Что нажимали'], ['lang', 'Язык страницы'], ['device', 'С чего смотрели']];
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Посещения | arthandler.online</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body data-titles={JSON.stringify(titles)}>
+    <header class="head">
+      <strong><span class="mark" aria-hidden="true"></span>Посещения</strong>
+      <nav aria-label="Другие страницы"><a href="/ru">Сайт</a><a href="/admin">Админка</a></nav>
+    </header>
+    <main>
+      <section class="gate" data-gate hidden>
+        <h1>Статистика посещений</h1>
+        <p>Её видит только тот, кто может менять сайт. Войдите через GitHub, так же как в админку.</p>
+        <button class="glass" data-enter>Войти через GitHub</button>
+        <p data-note role="status"></p>
+      </section>
+      <div data-room hidden>
+        <section class="total">
+          <div class="spans" role="group" aria-label="За какой срок">
+            <button class="glass" data-span="7">7 дней</button><button class="glass" data-span="30">30 дней</button><button class="glass" data-span="12">12 месяцев</button>
+          </div>
+          <div class="sum"><p class="figure" data-figure></p><div><p class="unit" data-unit></p><p data-compare></p><p data-now></p></div></div>
+          <figure class="chart">
+            <div class="plot" data-plot tabindex="0" role="img"></div>
+            <div class="dates" data-dates aria-hidden="true"></div>
+          </figure>
+          <details class="table"><summary>Таблицей</summary><table><tbody data-table></tbody></table></details>
+        </section>
+        <section class="lists">
+          {lists.map(([id, name]) => <article class="list" data-list={id}><h2>{name}</h2><ol></ol><p hidden>За этот срок пусто</p></article>)}
+        </section>
+        <p class="notes">Посещение — это один человек за один день. Открыл сайт утром и вечером: одно посещение. Списки считают людей так же, поэтому сумма в них может отличаться от общего числа. Страна и город определяются по адресу в интернете, VPN их меняет. Роботы и ваши собственные заходы с устройств, где вы вошли в админку или сюда, не считаются.</p>
+      </div>
+    </main>
+    <script>import '../scripts/stats.js';</script>
+  </body>
+</html>
