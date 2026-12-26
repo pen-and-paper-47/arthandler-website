@@ -105,7 +105,7 @@ singletons:
     editor: { preview: false }
     fields:
       - { name: cv, label: Файл резюме (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
-      - { name: handshake, label: Моё рукопожатие, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
+      - { name: handshake, label: Моё рукопожатие, hint: 'Отдельная стена перед резюме. Если оставить пустым, её не будет.', widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
       - name: experience
         label: Опыт
         label_singular: Место работы

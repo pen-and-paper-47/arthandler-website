@@ -30,7 +30,7 @@ const shape = (src: ImageMetadata, urls: string[]): Photo => ({
 const flipbook = async (path: string) => {
   if (!/\.(gif|webp)$/i.test(path)) return;
   const { pages = 1, delay } = await sharp(`.${path}`).metadata();
-  return pages > 1 && pages <= 12 ? { pages, hold: Math.max(delay?.[0] ?? 0, 1500) } : undefined;
+  return pages > 1 && pages <= 12 ? { pages, hold: Math.min(Math.max(delay?.[0] ?? 0, 500), 1200) } : undefined;
 };
 const frameName = (path: string, page: number, width: number) => `${basename(path).replace(/\.\w+$/, '')}-${page + 1}-${width}`;
 

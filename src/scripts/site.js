@@ -200,22 +200,29 @@ const mark = () => {
 addEventListener('scroll', mark, { passive: true });
 mark();
 
-/* Flipbook: turns by itself while it is in view, stops on a chosen frame */
+/* Flipbook: turns by itself while it is in view, stops on a chosen frame. The first round starts at once and goes quickly,
+   so that those who scroll past notice it, then the pages turn at a calmer pace. */
 for (const flip of $$('[data-flip]')) {
   const frames = $$('.frames button', flip), bar = flip.querySelector('.turn'), play = bar.querySelector('[data-play]'), nums = $$('[data-frame]', bar);
-  let at = 0, turning = true, seen = false, timer;
+  let at = 0, turning = true, seen = false, quick = 0, timer;
   const show = (to) => {
     if (to === at) return;
     frames.forEach((f, i) => { f.classList.toggle('was', i === at); f.classList.toggle('on', i === to); });
     nums.forEach((b, i) => (i === to ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     at = to;
   };
+  // The next frame waits until its photo has loaded.
+  const turn = () => {
+    const next = (at + 1) % frames.length, ready = frames[next].firstElementChild.complete;
+    if (ready) { show(next); quick -= 1; }
+    timer = setTimeout(turn, !ready ? 100 : quick > 0 ? 400 : +flip.dataset.flip);
+  };
   const run = () => {
-    clearInterval(timer);
+    clearTimeout(timer);
+    quick = frames.length;
     bar.classList.toggle('idle', !turning);
     play.setAttribute('aria-label', turning ? play.dataset.stop : play.dataset.go);
-    // The next frame waits until its photo has loaded.
-    if (turning && seen) timer = setInterval(() => { const next = (at + 1) % frames.length; if (frames[next].firstElementChild.complete) show(next); }, +flip.dataset.flip + 800);
+    if (turning && seen) timer = setTimeout(turn, 120);
   };
   flip.addEventListener('click', (e) => {
     const num = e.target.closest('[data-frame]');
@@ -226,6 +233,20 @@ for (const flip of $$('[data-flip]')) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(flip);
   bar.hidden = false;
   run();
+}
+
+/* The handshake: two visitors walk up to each other when their wall comes into view, and shake hands once. A whole number of
+   steps fits into their path, so they stop with their feet together. Its length is in their own heights. */
+for (const meet of $$('[data-meet]')) {
+  const path = calm.matches ? 0 : 0.123 * Math.PI * 8;
+  const place = (far) => { meet.style.setProperty('--far', -far); meet.style.setProperty('--swing', Math.sin((path - far) / 0.123) * 25); };
+  meet.classList.add('apart', 'walking');
+  place(path);
+  new IntersectionObserver(([e], all) => {
+    if (!e.isIntersecting) return;
+    all.disconnect();
+    drift(path, 0, path ? 2200 : 1, place, () => meet.classList.remove('apart', 'walking'));
+  }, { threshold: 1 }).observe(meet);
 }
 
 /* Step up to a photo, step back: a tap enlarges it, a second tap returns it to its place on the wall. */

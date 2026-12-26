@@ -154,7 +154,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .frames{display:grid}
 .frames button{grid-area:1/1;visibility:hidden;opacity:0}
 .frames .was{visibility:visible;opacity:1}
-.frames .on{visibility:visible;opacity:1;z-index:1;transition:opacity .8s}
+.frames .on{visibility:visible;opacity:1;z-index:1;transition:opacity .3s}
 .turn{z-index:2;gap:0;min-height:0;padding:0}
 .turn button{display:grid;place-items:center;width:46px;height:46px;font-weight:700}
 .turn button:hover{background:rgb(255 255 255/.5)}
@@ -165,6 +165,21 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 .base{position:relative;z-index:2;display:grid;place-items:center;height:104px;background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.1) 3px,transparent 60%) var(--floor)}
 .base[hidden]{display:none}
 .rest{isolation:isolate}
+
+/* The handshake answers the greeting: the same paint, the same huge letters. Two visitors meet on the lower edge of the wall. */
+.deal{padding:clamp(40px,5vw,84px) var(--edge) 0;background:var(--blush);overflow-x:clip}
+.deal h2{margin-inline-start:-.04em;font-size:min(var(--hello),13vw);line-height:.98}
+.deal .text{margin-top:clamp(20px,2.6vw,42px);font-size:var(--h2);line-height:1.5}
+@media(min-width:900px){.deal .text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em var(--gap)}.deal .text p{margin:0}}
+.meet{--tall:clamp(88px,8vw,128px);direction:ltr;display:flex;justify-content:center;gap:calc(var(--tall)*.1);margin-top:clamp(28px,3vw,48px)}
+.meet svg{width:calc(var(--tall)*16/34);overflow:visible;fill:#000;stroke:none;translate:calc(var(--far,0)*var(--tall)) calc(var(--tall)*.38*(1 - cos(var(--swing,0)*1deg)))}
+.meet svg+svg{scale:-1 1;translate:calc(var(--far,0)*-1*var(--tall)) calc(var(--tall)*.38*(1 - cos(var(--swing,0)*1deg)))}
+.arm{fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round}
+.reach,.fore{transition:transform .35s}
+.reach{transform-origin:11.5px 8.6px;transform:rotate(-20deg)}
+.fore{transform-origin:11.5px 13.8px;transform:rotate(-73deg);animation:shake .3s .4s 6 alternate ease-in-out}
+.apart .reach{transform:rotate(-3deg)}.apart .fore{transform:none;animation:none}
+@keyframes shake{to{transform:rotate(-86deg)}}
 
 /* Resume and contacts */
 /* The resume takes the next turn of the two paints. */
@@ -244,7 +259,7 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 /* Phones */
 @media(max-width:699px){
   :root{--hello:25vw;--p:16px}
-  .top nav{justify-content:space-between;gap:0 10px}
+  .top nav{justify-content:space-between;gap:0 10px;font-size:min(1em,4.6vw)}
   .trades{font-size:13px}
   .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px;padding-block:30px}
   .hero h1{padding:0;text-align:center}
@@ -270,4 +285,4 @@ svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.2}
 /* Fingers get the browser's own snapping. For a mouse the script brings the strip to rest, gently. */
 @media(hover:none){.track{scroll-snap-type:x proximity}@media(max-width:699px){.track{scroll-snap-type:x mandatory}}}
 .track.held,.slides.held{scroll-snap-type:none}
-@media print{.top,.hero,.start,.wall,.base,.say,.foot,.cv header .glass{display:none}.cv{padding:0;background:none}.paper{box-shadow:none;padding:0}.paper article{break-inside:avoid}}
+@media print{.top,.hero,.start,.wall,.base,.meet,.say,.foot,.cv header .glass{display:none}.deal,.cv{padding:0 0 24pt;background:none}.deal h2{font-size:var(--h1)}.paper{box-shadow:none;padding:0}.paper article{break-inside:avoid}}

@@ -1,6 +1,7 @@
 ---
-// The whole site: title, projects one under another, resume, contacts.
+// The whole site: title, projects one under another, handshake, resume, contacts.
 import Base from '../../layouts/Base.astro';
+import Meet from '../../components/Meet.astro';
 import Name from '../../components/Name.astro';
 import Pic from '../../components/Pic.astro';
 import Show from '../../components/Show.astro';
@@ -42,10 +43,16 @@ const social = [['LinkedIn', contact.linkedin], ['Facebook', contact.facebook], 
     </>
   )}
 
-  <section class:list={['cv', { dark: all.length % 2 > 0 }]} id="resume">
+  {cv.handshake && (
+    <section class="deal" id="resume" aria-labelledby="deal">
+      <h2 id="deal">{t.handshake}</h2>
+      <div class="text" set:html={md(cv.handshake)} />
+      <Meet />
+    </section>
+  )}
+  <section class:list={['cv', { dark: all.length % 2 > 0 }]} id={cv.handshake ? undefined : 'resume'}>
     <header><h2>{t.resume}</h2>{twice(cv.cv, russia.cv).map(([file, to]) => <a class:list={['glass', to]} href={file}>{t.cv}</a>)}</header>
     <div class="paper">
-      {cv.handshake && <section><h3>{t.handshake}</h3><div class="text" set:html={md(cv.handshake)} /></section>}
       {parts.map(([title, items]) => items?.length > 0 && (
         <section>
           <h3>{title}</h3>
