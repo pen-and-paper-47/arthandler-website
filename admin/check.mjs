@@ -12,8 +12,9 @@ import { parse } from 'yaml';
 
 const LIVE = 'https://www.arthandler.online';
 const COPY = 'http://localhost:4321'; // вместо GitHub админка умеет работать с папкой, но только на localhost
-const NETLIFY = 'https://api.netlify.com'; // посредник для кнопки «Войти через GitHub»
-const ALLOWED = [NETLIFY, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
+const config = parse(await readFile('public/admin/config.yml', 'utf8'), { merge: true });
+const HELPER = config.backend.base_url; // посредник для кнопки «Войти через GitHub», его код в папке signin
+const ALLOWED = [HELPER, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
 const PROJECTS = 'src/content/projects';
 // Чем должно редактироваться поле каждого типа; если новая версия его не понимает, такого элемента в форме не будет
 const CONTROLS = { string: 'input', text: 'textarea', richtext: '[contenteditable=true]', image: 'input[type=file]', file: 'input[type=file]', list: '[role=group]', relation: ':is([role=group], [role=combobox])' };
@@ -40,7 +41,7 @@ await context.route('**/*', async (route) => {
   const url = new URL(route.request().url());
   if (url.origin !== LIVE && url.origin !== COPY) {
     if (!ALLOWED.includes(url.origin)) strangers.add(url.origin);
-    if (url.origin === NETLIFY) return route.fulfill({ contentType: 'text/html', body: ANSWER });
+    if (url.origin === HELPER) return route.fulfill({ contentType: 'text/html', body: ANSWER });
     return route.abort();
   }
   const name = decodeURIComponent(url.pathname);
@@ -56,8 +57,7 @@ await context.addInitScript(() => {
   window.showDirectoryPicker = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('repo');
 });
 
-const config = parse(await readFile('public/admin/config.yml', 'utf8'), { merge: true });
-// Так Netlify передаёт админке вход, подтверждённый на GitHub
+// Так посредник передаёт админке вход, подтверждённый на GitHub
 const ANSWER = `<script>
   addEventListener('message', (e) => opener.postMessage('authorization:github:success:{"token":"check","provider":"github"}', e.origin));
   opener.postMessage('authorizing:github', '*');
@@ -76,15 +76,15 @@ try {
   await page.goto(`${LIVE}/admin/`);
   await page.getByRole('button', { name: /токен/i }).waitFor();
   say('экран входа открывается, настройки приняты');
-  const [toNetlify, toGitHub] = await Promise.all([
-    context.waitForEvent('request', (r) => r.url().startsWith(NETLIFY)),
+  const [toHelper, toGitHub] = await Promise.all([
+    context.waitForEvent('request', (r) => r.url().startsWith(HELPER)),
     context.waitForEvent('request', (r) => r.url() === 'https://api.github.com/user' && r.method() === 'GET'),
     page.getByRole('button', { name: /GitHub/ }).click(),
   ]);
-  const { searchParams } = new URL(toNetlify.url());
-  assert.deepEqual([searchParams.get('provider'), searchParams.get('site_id')], ['github', config.backend.site_domain], 'кнопка ведёт не туда');
-  assert.match(toGitHub.headers().authorization, /check$/, 'админка не приняла вход от Netlify');
-  say('кнопка «Войти через GitHub» работает через Netlify');
+  const { searchParams } = new URL(toHelper.url());
+  assert.deepEqual([searchParams.get('provider'), searchParams.get('site_id')], ['github', new URL(LIVE).hostname], 'кнопка ведёт не туда');
+  assert.match(toGitHub.headers().authorization, /check$/, 'админка не приняла вход от посредника');
+  say('кнопка «Войти через GitHub» открывает посредника и принимает от него вход');
 
   // 2. Копия материалов без видео
   const files = (await Promise.all(['src/content', 'src/assets', 'public'].map(walk))).flat().filter((f) => !f.startsWith('public/video/'));
