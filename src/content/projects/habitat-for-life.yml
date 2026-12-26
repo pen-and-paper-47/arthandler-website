@@ -1,5 +1,5 @@
 en:
-  order: 8
+  order: 9
   title: 'Habitat for Life: City and Water'
   photos:
     - /src/assets/projects/habitat-for-life-01.webp
@@ -25,7 +25,7 @@ en:
     Development: Art Drive
     Photo: Julia Zaharova
 ru:
-  order: 8
+  order: 9
   title: 'Среда обитания для жизни: город и вода'
   role: Технический директор
   text: |-
@@ -39,7 +39,7 @@ ru:
     Разработка: Арт Драйв
     Фото: Юлия Захарова
 he:
-  order: 8
+  order: 9
   title: 'סביבת חיים: עיר ומים'
   role: מנהל טכני
   text: |-

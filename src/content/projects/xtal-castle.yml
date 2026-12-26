@@ -1,5 +1,5 @@
 en:
-  order: 11
+  order: 10
   title: Xtal Castle, HSE Art Gallery
   photos:
     - /src/assets/projects/xtal-castle-01.webp
@@ -16,7 +16,7 @@ en:
     Production: Me
     Photo: Dmitry Lyalin
 ru:
-  order: 11
+  order: 10
   title: Xtal Castle, HSE Art Gallery
   role: Полный производственный цикл
   text: Это был небольшой, но очень приятный проект.
@@ -26,7 +26,7 @@ ru:
     Производство: Я
     Фото: Дмитрий Лялин
 he:
-  order: 11
+  order: 10
   title: Xtal Castle, HSE Art Gallery
   role: הפקה מלאה
   text: פרויקט קטן אבל מהנה מאוד.

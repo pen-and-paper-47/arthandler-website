@@ -1,5 +1,5 @@
 en:
-  order: 5
+  order: 3
   title: Bronzino — Allegorical Portrait of Dante
   photos:
     - /src/assets/projects/bronzino-dante-07.webp
@@ -25,6 +25,7 @@ en:
   year: ''
   videos: []
 ru:
+  order: 3
   title: Бронзино — Аллегорический портрет Данте
   role: Полный производственный цикл
   text: |-
@@ -37,6 +38,7 @@ ru:
     Архитекторка: Анна Каменских
     Производство: Игорь Кудрявцев
 he:
+  order: 3
   title: 'ברונזינו: דיוקן אלגורי של דנטה'
   role: הפקה מלאה
   text: |-

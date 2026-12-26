@@ -1,20 +1,21 @@
 en:
+  order: 6
   title: Thaw Studies Center
-  role: Full production
   photos:
-  - /src/assets/projects/thaw-studies-center-01.webp
-  - /src/assets/projects/thaw-studies-center-02.webp
-  - /src/assets/projects/thaw-studies-center-03.webp
-  - /src/assets/projects/thaw-studies-center-04.webp
-  - /src/assets/projects/thaw-studies-center-05.webp
-  - /src/assets/projects/thaw-studies-center-06.webp
-  - /src/assets/projects/thaw-studies-center-07.webp
-  - /src/assets/projects/thaw-studies-center-08.webp
-  - /src/assets/projects/thaw-studies-center-09.webp
-  - /src/assets/projects/thaw-studies-center-10.webp
-  - /src/assets/projects/thaw-studies-center-11.webp
-  - /src/assets/projects/thaw-studies-center-12.webp
-  - /src/assets/projects/thaw-studies-center-13.webp
+    - /src/assets/projects/thaw-studies-center-01.webp
+    - /src/assets/projects/thaw-studies-center-02.webp
+    - /src/assets/projects/thaw-studies-center-03.webp
+    - /src/assets/projects/thaw-studies-center-04.webp
+    - /src/assets/projects/thaw-studies-center-05.webp
+    - /src/assets/projects/thaw-studies-center-06.webp
+    - /src/assets/projects/thaw-studies-center-07.webp
+    - /src/assets/projects/thaw-studies-center-08.webp
+    - /src/assets/projects/thaw-studies-center-09.webp
+    - /src/assets/projects/thaw-studies-center-10.webp
+    - /src/assets/projects/thaw-studies-center-11.webp
+    - /src/assets/projects/thaw-studies-center-12.webp
+    - /src/assets/projects/thaw-studies-center-13.webp
+  role: Full production
   text: |-
     The Thaw is the generally accepted name for a period of more relaxed Soviet domestic policy in the 60s.
 
@@ -24,8 +25,8 @@ en:
     Technical design: Me
     Production: Me
     Manufacturing: Igor Kudryavtsev
-  order: 4
 ru:
+  order: 6
   title: Центр изучения оттепели
   role: Полный производственный цикл
   text: |-
@@ -37,6 +38,7 @@ ru:
     Технический дизайн: Я
     Производство: Игорь Кудрявцев
 he:
+  order: 6
   title: המרכז לחקר ההפשרה
   role: הפקה מלאה
   text: |-

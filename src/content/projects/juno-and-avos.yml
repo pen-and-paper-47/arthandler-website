@@ -1,5 +1,5 @@
 en:
-  order: 6
+  order: 2
   title: Temporary pavilion for Juno and Avos show
   photos:
     - /src/assets/projects/juno-and-avos-01.webp
@@ -26,6 +26,7 @@ en:
   year: ''
   videos: []
 ru:
+  order: 2
   title: Временный павильон для шоу «Юнона и Авось»
   role: Полный производственный цикл
   text: |-
@@ -41,6 +42,7 @@ ru:
     Производство: Я
     Фото: Анастасия Соболева
 he:
+  order: 2
   title: ביתן זמני למופע ״יונונה ואבוס״
   role: הפקה מלאה
   text: |-

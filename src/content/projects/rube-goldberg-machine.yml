@@ -1,5 +1,5 @@
 en:
-  order: 10
+  order: 11
   title: Rube Goldberg machine
   role: Full production
   text: |-
@@ -15,7 +15,7 @@ en:
     - file: /video/goldberg-machine.mp4
       poster: /src/assets/projects/rube-goldberg-machine-video.webp
 ru:
-  order: 10
+  order: 11
   title: Машина Руба Голдберга
   role: Полный производственный цикл
   text: |-
@@ -28,7 +28,7 @@ ru:
     Производитель: Алексей Иванченко
     Сценарист: Настасья Попова
 he:
-  order: 10
+  order: 11
   title: מכונת רוב גולדברג
   role: הפקה מלאה
   text: |-

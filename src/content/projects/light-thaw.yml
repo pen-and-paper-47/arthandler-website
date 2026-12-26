@@ -1,5 +1,5 @@
 en:
-  order: 7
+  order: 5
   title: Light Thaw
   photos:
     - /src/assets/projects/light-thaw-01.webp
@@ -32,7 +32,7 @@ en:
     Audio engineer: Petr Smirnov
     Lighting: Anastasia Golovanova
 ru:
-  order: 7
+  order: 5
   title: Светлая Оттепель
   role: Полный производственный цикл
   text: |-
@@ -46,7 +46,7 @@ ru:
     Аудиоинженер: Петр Смирнов
     Свет: Анастасия Голованова
 he:
-  order: 7
+  order: 5
   title: ההפשרה המוארת
   role: הפקה מלאה
   text: |-
