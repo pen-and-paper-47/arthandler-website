@@ -47,7 +47,8 @@ await context.route('**/*', async (route) => {
   const name = decodeURIComponent(url.pathname);
   let file = name.startsWith('/__copy/') ? name.slice(8) : path.join('dist', name);
   try {
-    if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+    if (await stat(`${file}.html`).catch(() => null)) file += '.html';
+    else if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
     return await route.fulfill({ path: file });
   } catch {
     return route.fulfill({ status: 404, body: '' });
@@ -123,6 +124,10 @@ try {
   say(`проектов в списке: ${slugs.length}, все открываются, поля на месте`);
   for (const p of config.singletons) await open(`/collections/_singletons/entries/${p.name}`, p);
   say(`страниц: ${config.singletons.length}, все открываются, поля на месте`);
+  await page.goto(`${COPY}/admin/#/collections/projects`);
+  await page.getByLabel('Статистика посещений', { exact: true }).first().click();
+  await page.frameLocator('iframe').getByRole('button', { name: /GitHub/ }).waitFor();
+  say('статистика открывается из меню админки');
 
   // 4. Правка: новое название и новое фото
   const slug = slugs.find((s) => data[s].en.photos?.length);

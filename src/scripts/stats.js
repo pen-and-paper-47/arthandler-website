@@ -1,4 +1,5 @@
-/* The page of visit statistics. The pass is given out by the helper after the sign-in on GitHub and is kept on this device. */
+/* The page of visit statistics. The pass is given out by the helper after the sign-in on GitHub and is kept on this device.
+   Whoever is signed in to the admin gets it without another sign-in. The admin shows this page inside itself. */
 import { HELPER } from '../lib/helper';
 
 const $ = (name) => document.querySelector(`[data-${name}]`);
@@ -92,15 +93,18 @@ const show = () => {
   for (const button of document.querySelectorAll('[data-span]')) button.setAttribute('aria-pressed', String(+button.dataset.span === span));
 };
 
-const ask = (key) => fetch(`${HELPER}/stats`, { method: 'POST', body: new URLSearchParams({ key }) });
+const admin = () => { try { return JSON.parse(localStorage['sveltia-cms.user']).token ?? ''; } catch { return ''; } };
+const ask = (key, token = '') => fetch(`${HELPER}/stats`, { method: 'POST', body: new URLSearchParams({ key, token }) });
+const silent = 'Счётчик на Netlify не отвечает. Проверьте, что туда загружен файл arthandler-helper.zip и проект не остановлен.';
 const lock = (text = '') => { gate.hidden = false; room.hidden = true; note.textContent = text; };
 const load = async () => {
-  const key = store.get();
-  if (!key) return lock();
-  const answer = await ask(key).catch(() => null);
-  if (answer?.status === 401) { store.set(''); return lock('Вход закончился, войдите ещё раз.'); }
-  if (!answer?.ok) return lock('Счётчик на Netlify сейчас не отвечает. Обновите страницу чуть позже.');
+  const key = store.get() ?? '', token = admin();
+  if (!key && !token) return lock();
+  const answer = await ask(key, token).catch(() => null);
+  if (answer?.status === 401) { store.set(''); return lock(key ? 'Вход закончился, войдите ещё раз.' : ''); }
+  if (!answer?.ok) return lock(silent);
   data = await answer.json();
+  if (data.key) store.set(data.key);
   gate.hidden = true;
   room.hidden = false;
   show();
@@ -111,13 +115,21 @@ const words = { again: 'Вход не завершился. Попробуйте
 const [came, pass] = location.hash.slice(1).split(/=(.*)/s);
 if (came) history.replaceState(null, '', location.pathname);
 if (came === 'key') store.set(pass);
+// The sign-in was started from inside the admin: back there.
+const inside = window.top !== window, back = (() => { try { return sessionStorage.stats; } catch { return ''; } })();
+document.documentElement.classList.toggle('inside', inside);
+if (came && back) { sessionStorage.removeItem('stats'); if (came === 'key') location.replace(back); }
 if (words[came]) lock(words[came]); else load();
 
 $('enter').addEventListener('click', async () => {
   note.textContent = 'Открываю GitHub…';
   // The helper answers "sign in" when it is there and knows about statistics.
-  if ((await ask('').catch(() => null))?.status === 401) location.href = `${HELPER}/auth?for=stats`;
-  else note.textContent = 'Счётчик на Netlify не отвечает. Проверьте, что туда загружен файл arthandler-helper.zip и проект не остановлен.';
+  if ((await ask('').catch(() => null))?.status === 401) {
+    // GitHub does not open inside another page.
+    if (inside) { try { sessionStorage.stats = window.top.location.href; } catch {} }
+    window.top.location.href = `${HELPER}/auth?for=stats`;
+  }
+  else note.textContent = silent;
 });
 for (const button of document.querySelectorAll('[data-span]')) button.addEventListener('click', () => { span = +button.dataset.span; show(); });
 const under = (e) => point(Math.min(bars.length - 1, Math.max(0, Math.floor(((e.clientX - plot.getBoundingClientRect().left) / plot.clientWidth) * bars.length))));

@@ -34,7 +34,7 @@ collections:
   - name: projects
     label: Проекты
     label_singular: Проект
-    description: 'Порядок в списке — это порядок на сайте. Меняется кнопкой «Изменить порядок». [Статистика посещений](https://www.arthandler.online/stats)'
+    description: Порядок в списке — это порядок на сайте. Меняется кнопкой «Изменить порядок».
     icon: gallery_thumbnail
     folder: /src/content/projects
     extension: yml

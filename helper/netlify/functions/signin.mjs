@@ -3,11 +3,10 @@
 // окно передаёт вход админке. Через восемь часов админка сама продлевает вход запросом POST /auth.
 // Тем же входом открывается статистика: /auth?for=stats возвращает на www.arthandler.online/stats с пропуском.
 // Секрет: переменная GITHUB_CLIENT_SECRET в настройках проекта на Netlify.
-import { issue } from '../key.mjs';
+import { canWrite, issue } from '../access.mjs';
 
 const SITE = 'https://www.arthandler.online'; // вход отдаётся только этому адресу
 const CLIENT_ID = 'Iv23liLivUWvjcaUPnCy'; // приложение arthandler-login; не секрет, виден в адресе при каждом входе
-const REPO = 'pen-and-paper-47/arthandler-website';
 const COOKIE = 'signin';
 
 const cookie = (value, age) => `${COOKIE}=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${age}`;
@@ -37,12 +36,6 @@ const page = (result) => {
   return new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>arthandler.online</title><p style="font:16px/1.5 sans-serif;padding:24px">${result.token ? 'Вход подтверждён, возвращаю вас в админку…' : 'Войти не получилось, подробности в окне админки.'}</p><script>${script}</script></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'set-cookie': cookie('', 0) },
   });
-};
-
-// Статистику видит тот, кто может менять сайт
-const canWrite = async (token) => {
-  const response = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${token}`, 'user-agent': 'arthandler-login' } });
-  return !!(await response.json()).permissions?.push;
 };
 
 export default async (request) => {

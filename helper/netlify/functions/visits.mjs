@@ -1,10 +1,11 @@
 // Счётчик посещений. Страница сайта сообщает сюда, что её открыли, какие проекты рассматривали и что нажимали (POST /hello).
-// Владелец сайта получает сводку по дням на странице www.arthandler.online/stats (POST /stats с пропуском).
+// Владелец сайта получает сводку по дням на странице www.arthandler.online/stats (POST /stats с пропуском). Тому, кто уже вошёл
+// в админку, пропуск выдаётся по этому входу, второй раз входить не нужно.
 // Cookie нет, IP-адрес не записывается. Из адреса, браузера и даты получается метка: один человек за день считается один раз,
 // а назавтра метка у него уже другая.
 import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import { valid } from '../key.mjs';
+import { canWrite, issue, valid } from '../access.mjs';
 
 const SITE = 'https://www.arthandler.online';
 const FIRST_MONTH = '2026-12';
@@ -66,11 +67,12 @@ const month = async (name, current) => {
 
 const stats = async (request) => {
   const cors = { 'access-control-allow-origin': SITE, 'cache-control': 'no-store', vary: 'origin' };
-  const { key } = Object.fromEntries(await request.formData().catch(() => []));
-  if (!valid(key)) return Response.json({ error: 'sign in' }, { status: 401, headers: cors });
+  const { key, token } = Object.fromEntries(await request.formData().catch(() => []));
+  const pass = !valid(key) && token && (await canWrite(token).catch(() => false)) ? issue() : undefined;
+  if (!valid(key) && !pass) return Response.json({ error: 'sign in' }, { status: 401, headers: cors });
   const current = today().slice(0, 7), [year, last] = current.split('-').map(Number);
   const names = Array.from({ length: 13 }, (_, i) => new Date(Date.UTC(year, last - 1 - i, 1)).toISOString().slice(0, 7)).filter((name) => name >= FIRST_MONTH);
-  return Response.json({ today: today(), days: Object.assign({}, ...(await Promise.all(names.map((name) => month(name, current))))) }, { headers: cors });
+  return Response.json({ key: pass, today: today(), days: Object.assign({}, ...(await Promise.all(names.map((name) => month(name, current))))) }, { headers: cors });
 };
 
 export default (request, context) => {

@@ -4,6 +4,8 @@
 .head nav{display:flex;gap:22px}.head a{padding:10px 0;color:#000}
 .gate{display:grid;justify-items:start;gap:20px;min-height:calc(100svh - 64px);align-content:center;padding:40px var(--edge);background:var(--blush)}
 .gate p{max-width:44ch}
+/* Inside the admin, which has a header of its own */
+.inside .head{display:none}.inside .gate{min-height:100svh}
 .total{display:grid;gap:clamp(22px,2.6vw,38px);padding:clamp(26px,3.4vw,52px) var(--edge);background:var(--blush)}
 .spans{display:flex;flex-wrap:wrap;gap:10px}
 .spans .glass{min-height:46px;padding-inline:18px}
