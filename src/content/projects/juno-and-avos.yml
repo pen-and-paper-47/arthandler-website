@@ -1,6 +1,6 @@
-en:
+ru:
   order: 2
-  title: Temporary pavilion for Juno and Avos show
+  title: Временный павильон для шоу «Юнона и Авось»
   photos:
     - /src/assets/projects/juno-and-avos-01.webp
     - /src/assets/projects/juno-and-avos-02.webp
@@ -10,24 +10,6 @@ en:
     - /src/assets/projects/juno-and-avos-06.webp
     - /src/assets/projects/juno-and-avos-6111c86df419.webp
     - /src/assets/projects/juno-and-avos-cea4a9346fbf.webp
-  role: Full production
-  text: |-
-    I built a pavilion for the exhibition celebrating the 40th anniversary of the rock opera Juno and Avos.
-
-    I was lucky enough to work on this project with one of my favorite artists, Irina Korina. The project was transformed several times due to covid constraints. We got the last drawings from the architects literally on the construction site, picking up the idea and design on the fly.
-
-    Thanks to my wonderful team, we completed the full production run in just 9 days.
-  credits: |-
-    Artist: Irina Korina
-    Curator: Dmitry Khvorostov
-    Architect: Ilya Voznesensky
-    Production: Me
-    Photo: Anastasia Soboleva
-  year: ''
-  videos: []
-ru:
-  order: 2
-  title: Временный павильон для шоу «Юнона и Авось»
   role: Полный производственный цикл
   text: |-
     Я построил павильон для выставки, посвящённой 40-летию рок-оперы «Юнона и Авось».
@@ -41,6 +23,24 @@ ru:
     Архитектор: Илья Вознесенский
     Производство: Я
     Фото: Анастасия Соболева
+  year: ''
+  videos: []
+en:
+  order: 2
+  title: Temporary pavilion for Juno and Avos show
+  role: Full production
+  text: |-
+    I built a pavilion for the exhibition celebrating the 40th anniversary of the rock opera Juno and Avos.
+
+    I was lucky enough to work on this project with one of my favorite artists, Irina Korina. The project was transformed several times due to covid constraints. We got the last drawings from the architects literally on the construction site, picking up the idea and design on the fly.
+
+    Thanks to my wonderful team, we completed the full production run in just 9 days.
+  credits: |-
+    Artist: Irina Korina
+    Curator: Dmitry Khvorostov
+    Architect: Ilya Voznesensky
+    Production: Me
+    Photo: Anastasia Soboleva
 he:
   order: 2
   title: ביתן זמני למופע ״יונונה ואבוס״

@@ -1,76 +1,125 @@
-// Перевод через Gemini в админке. Если модель ответила ошибкой или прислала не все тексты, тот же запрос уходит следующей модели.
-// Когда не справилась ни одна, внизу экрана появляется причина: сама админка пишет только «Не удалось перевести».
-const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/';
-const CLOUD = 'https://translation.googleapis.com/';
-const SPARE = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
-const LIMIT = 30000; // дольше полуминуты одну модель не ждём
+// Кнопка «Перевести на другие языки» над проектом или страницей.
+// Русский главный: с него заполняются остальные языки. Переводится то, чего ещё нет, и то, что с открытия изменили по-русски.
+// Переводы, которые вписали или поправили руками, кнопка не трогает.
+import { ask } from './gemini.js';
 
-const send = window.fetch.bind(window);
-const better = {}; // какая модель справилась вместо выбранной: дальше в этом окне начинаем с неё
+const MAIN = 'ru';
+const TEXT = ['string', 'text', 'richtext', undefined];
+const TO = { ru: 'русский', en: 'английский', he: 'иврит' };
 
-const tell = (text) => {
-  document.getElementById('why')?.remove();
-  const note = Object.assign(document.createElement('div'), { id: 'why', role: 'alert', title: 'Нажмите, чтобы закрыть' });
+// Программа админки помечает открытую форму и кладёт её тексты в WeakMap. Отсюда они и берутся: другого пути к соседнему языку у неё нет.
+// Если новая версия устроена иначе, испытание admin/check.mjs не пройдёт, и на сайт она не попадёт.
+let editor;
+const { set } = WeakMap.prototype;
+WeakMap.prototype.set = function remember(key, value) {
+  if (key instanceof HTMLElement && key.hasAttribute('data-entry-draft-root')) editor = value;
+  return set.call(this, key, value);
+};
+export const titleIn = (locale) => editor?.current?.currentValues[locale]?.title;
+
+const made = new WeakMap(); // что перевела сама кнопка: язык → поле → { from, text }
+const full = (value) => typeof value === 'string' && value.trim() !== '';
+const isText = ({ i18n, widget }) => i18n === true && TEXT.includes(widget);
+
+// Поля, которые переводятся: простые и внутри списков (место работы)
+const keysOf = (draft, locale) => draft.fields.flatMap((field) => {
+  if (isText(field)) return [field.name];
+  if (field.widget !== 'list' || field.i18n !== true || !field.fields) return [];
+  const count = new Set(Object.keys(draft.currentValues[locale]).filter((key) => key.startsWith(`${field.name}.`)).map((key) => key.split('.')[1])).size;
+  return Array.from({ length: count }, (_, i) => field.fields.filter(isText).map(({ name }) => `${field.name}.${i}.${name}`)).flat();
+});
+// Каким поле было, когда форму открыли. Место в списке могли с тех пор подвинуть
+const before = (draft, locale, key) => {
+  const [, item, rest] = key.match(/^(\w+\.\d+)\.(.+)$/) ?? [];
+  if (!item) return draft.originalValues[locale]?.[key];
+  const now = draft.currentValues[locale];
+  const place = now[`${item}.__sc_item_original_key_path`] ?? (now[`${item}.__sc_item_id`] ? '' : item);
+  return draft.originalValues[locale]?.[`${place}.${rest}`];
+};
+
+// Простой список строк (языки) в каждом языке идёт в своём порядке, поэтому добавленное по-русски встаёт в конец
+const strings = (values, name) => Object.entries(values ?? {}).filter(([key]) => new RegExp(`^${name}\\.\\d+$`).test(key)).map(([, value]) => value);
+const added = (draft, to) => (to === MAIN ? [] : draft.fields.filter(({ widget, i18n, fields }) => widget === 'list' && i18n === true && !fields)).flatMap(({ name }) => {
+  const now = strings(draft.currentValues[MAIN], name), old = strings(draft.originalValues[MAIN], name), there = strings(draft.currentValues[to], name).length;
+  return now.filter((text) => full(text) && !old.includes(text)).slice(0, Math.max(0, now.length - there)).map((text, i) => [`${name}.${there + i}`, MAIN, { text }]);
+});
+
+// Что именно переводить на этот язык: [поле, с какого языка, задание для переводчика]
+const plan = (draft, to) => added(draft, to).concat(keysOf(draft, MAIN).flatMap((key) => {
+  const now = (locale) => draft.currentValues[locale]?.[key];
+  const from = full(now(MAIN)) ? MAIN : Object.keys(draft.currentValues).find((locale) => full(now(locale)));
+  if (!from || from === to) return [];
+  const text = now(from);
+  if (!full(now(to))) return [[key, from, { text }]];
+  if (to === MAIN) return [];
+  const mine = made.get(draft)?.[to]?.[key];
+  const last = mine?.text === now(to) ? mine.from : now(to) === before(draft, to, key) ? before(draft, from, key) : text; // исправлено руками
+  return last === text || !full(last) ? [] : [[key, from, { text, was: last, translation: now(to) }]];
+}));
+
+const fill = async (draft, to) => {
+  const jobs = plan(draft, to);
+  const answers = await Promise.all([...new Set(jobs.map(([, from]) => from))].map(async (from) => {
+    const part = jobs.filter((job) => job[1] === from);
+    const texts = await ask(part.map(([, , job]) => job), from, to);
+    return part.map(([key, , job], i) => [key, job, texts[i]]);
+  }));
+  const notes = made.get(draft) ?? made.set(draft, {}).get(draft);
+  notes[to] ??= {};
+  let done = 0;
+  for (const [key, job, text] of answers.flat()) {
+    if ((draft.currentValues[to][key] ?? '') !== (job.translation ?? '')) continue; // пока переводилось, сюда что-то вписали
+    draft.currentValues[to][key] = text;
+    notes[to][key] = { from: job.text, text };
+    done += 1;
+  }
+  return done;
+};
+
+const tell = (text, bad = false) => {
+  document.getElementById('note')?.remove();
+  const note = Object.assign(document.createElement('div'), { id: 'note', role: 'status', title: 'Нажмите, чтобы закрыть' });
   // Google иногда повторяет ключ в тексте ошибки, а снимок экрана могут переслать
   note.textContent = text.replace(/AIza[\w-]+|AQ\.[\w.-]+/g, '(ключ)');
-  note.style.cssText = 'position:fixed;z-index:9999;inset:auto 16px 72px;max-width:560px;margin-inline:auto;padding:14px 18px;background:#000;color:#fff;font:15px/1.5 system-ui,sans-serif;white-space:pre-line;overflow-wrap:anywhere;cursor:pointer';
   note.addEventListener('click', () => note.remove());
   document.body.append(note);
-  setTimeout(() => note.remove(), 60000);
+  setTimeout(() => note.remove(), bad ? 60000 : 12000);
 };
 
-const label = (model) => model.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ');
-const reason = (status, message) => {
-  if (status === 429) return 'кончился бесплатный запас запросов, попробуйте позже';
-  if (status >= 500) return 'сейчас перегружена, попробуйте через минуту';
-  return `Google отказал (${status}). ${message}`;
-};
+const button = Object.assign(document.createElement('button'), { type: 'button', id: 'translate', textContent: 'Перевести на другие языки' });
+button.addEventListener('click', async () => {
+  const draft = editor?.current;
+  if (!draft || button.disabled) return;
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Перевожу…';
+  await new Promise((done) => { setTimeout(done, 700); }); // последнее набранное слово доходит до формы не сразу
+  const others = Object.keys(draft.currentValues);
+  const results = await Promise.allSettled(others.map((to) => fill(draft, to)));
+  button.disabled = false;
+  button.textContent = label;
+  const ready = others.filter((_, i) => results[i].value);
+  const failed = [...new Set(results.filter(({ status }) => status === 'rejected').map(({ reason }) => reason.message))];
+  const list = (names) => names.map((name) => TO[name]).join(' и ');
+  if (failed.length) tell(`${ready.length ? `Готов только ${list(ready)}. Остальное перевести` : 'Перевести'} не получилось.\n${failed.join('\n')}`, true);
+  else if (ready.length) tell(`Готово: ${list(ready)}. Посмотрите перевод на вкладках сверху и сохраните.`);
+  else tell('Всё уже переведено. Чтобы перевести какое-то поле заново, сотрите в нём перевод и нажмите кнопку ещё раз.');
+});
 
-// Сколько текстов ушло и сколько пришло: и там, и там это список в формате JSON
-const asked = (body) => {
-  try { return JSON.parse(body.contents.at(-1).parts.at(-1).text.match(/^\[.*\]$/m)[0]).length; } catch { return 0; }
+// Кнопка встаёт над формой на место значка перевода, который умеет только один язык. Такие же значки у полей скрываются
+const style = document.createElement('style');
+document.head.append(style);
+const place = () => {
+  const bar = document.querySelector('#first-pane-header [role="toolbar"]');
+  if (!bar || bar.contains(button) || !editor?.current || Object.keys(editor.current.currentValues).length < 2) return;
+  const icon = [...bar.querySelectorAll('button')].find((item) => item.querySelector('.icon')?.textContent.trim() === 'translate');
+  if (!icon) return;
+  style.textContent = `.content-editor button[aria-label="${CSS.escape(icon.getAttribute('aria-label'))}"]{display:none!important}
+    #translate{flex:none;height:32px;margin-inline:8px 4px;padding:0 14px;border:1.5px solid #000;border-radius:4px;background:#fff;color:#000;font:600 14px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+    #translate:hover{background:#000;color:#fff}#translate:disabled{border-color:#777;background:#777;color:#fff;cursor:progress}#translate:focus-visible{outline:3px solid #1566c0;outline-offset:2px}
+    #first-pane-header [role="radio"]{height:32px;padding-inline:14px;font-size:14px}
+    #first-pane-header [role="radio"][aria-checked="true"]{background:#2c2b2a!important;color:#fff!important}
+    #note{position:fixed;z-index:9999;inset:auto 16px 72px;max-width:560px;margin-inline:auto;padding:14px 18px;background:#000;color:#fff;font:15px/1.5 system-ui,sans-serif;white-space:pre-line;overflow-wrap:anywhere;cursor:pointer}`;
+  icon.before(button);
 };
-const received = ({ candidates: [{ content, finishReason } = {}] = [] }) => {
-  try {
-    const text = content.parts.filter((part) => !part.thought).map((part) => part.text ?? '').join('').trim();
-    const list = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ''));
-    return finishReason !== 'MAX_TOKENS' && Array.isArray(list) ? list.filter((item) => typeof item === 'string' && item.trim()).length : 0;
-  } catch { return 0; }
-};
-
-const translate = async (chosen, init, body) => {
-  const count = asked(body);
-  const failed = [];
-  let last;
-  for (const model of new Set([better[chosen] ?? chosen, chosen, ...SPARE])) {
-    const config = model === chosen ? body.generationConfig : { ...body.generationConfig, thinkingConfig: { thinkingLevel: 'minimal' } };
-    try {
-      const response = await send(`${GEMINI}${model}:generateContent`, { ...init, signal: AbortSignal.timeout(LIMIT), body: JSON.stringify({ ...body, generationConfig: config }) });
-      const data = await response.json().catch(() => ({}));
-      last = Response.json(data, { status: response.status });
-      const got = received(data);
-      if (response.ok && got && got === (count || got)) { better[chosen] = model; return last; }
-      failed.push(`${label(model)}: ${response.ok ? `прислала ${got ? `текстов ${got} из ${count}` : 'пустой ответ'}` : reason(response.status, data.error?.message ?? '')}`);
-      if ([401, 403].includes(response.status) || /api key/i.test(data.error?.message)) break; // дело в ключе, другая модель не поможет
-    } catch (error) {
-      failed.push(`${label(model)}: ${error.name === 'TimeoutError' ? 'не ответила за полминуты' : `нет связи с Google (${error.message})`}`);
-    }
-  }
-  tell(`Перевести не получилось.\n${failed.join('\n')}`);
-  if (last) return last;
-  throw new TypeError('Failed to fetch');
-};
-
-window.fetch = async (input, init) => {
-  if (typeof input === 'string' && input.startsWith(GEMINI) && input.endsWith(':generateContent')) {
-    let body;
-    try { body = JSON.parse(init.body); } catch { /* не наш случай */ }
-    if (/translator/i.test(body?.system_instruction?.parts?.[0]?.text)) return translate(decodeURIComponent(input.slice(GEMINI.length, input.lastIndexOf(':'))), init, body);
-  }
-  const response = await send(input, init);
-  if (typeof input === 'string' && input.startsWith(CLOUD) && !response.ok) {
-    const { error } = await response.clone().json().catch(() => ({}));
-    tell(`Google Cloud Translation не перевёл (${response.status}). ${error?.message ?? ''}\nЕсли у вас ключ от Gemini, выберите одну из моделей Gemini: Настройки → Интернационализация → Служба перевода по умолчанию.`);
-  }
-  return response;
-};
+new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });

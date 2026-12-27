@@ -1,6 +1,6 @@
-en:
+ru:
   order: 1
-  title: Monochrome space on Blazar art fair
+  title: Коралловый зал
   photos:
     - /src/assets/projects/blazar-art-fair-01.webp
     - /src/assets/projects/blazar-art-fair-02.webp
@@ -10,18 +10,6 @@ en:
     - /src/assets/projects/blazar-art-fair-6244bdaa3224.webp
     - /src/assets/projects/blazar-art-fair-8beb2b852df9.webp
     - /src/assets/projects/blazar-art-fair-9ff4b59e897d.webp
-  role: Full production
-  text: My team manufactured a monochrome interior and furnishings with an integrated cafe. The sculptures are courtesy of the authors.
-  credits: |-
-    Artist: Flowgardenz
-    Curator: Julia Yousma
-    Lighting: Anastasia Golovanova
-    Production: Me
-    Photo: Artur Shustrov
-  year: ''
-  videos: []
-ru:
-  title: Коралловый зал
   role: Полный производственный цикл
   text: Моя команда изготовила кастомизированное пространство с комплектом мебели для кафе. Скульптуры были изготовлены коллективом авторов в рамках проекта.
   credits: |-
@@ -30,7 +18,21 @@ ru:
     Свет: Анастасия Голованова
     Производство: Я
     Фото: Артур Шустров
+  year: ''
+  videos: []
+en:
+  order: 1
+  title: Monochrome space on Blazar art fair
+  role: Full production
+  text: My team manufactured a monochrome interior and furnishings with an integrated cafe. The sculptures are courtesy of the authors.
+  credits: |-
+    Artist: Flowgardenz
+    Curator: Julia Yousma
+    Lighting: Anastasia Golovanova
+    Production: Me
+    Photo: Artur Shustrov
 he:
+  order: 1
   title: חלל קונספט ביריד האמנות Blazar
   role: הפקה מלאה
   text: הצוות שלי בנה חלל מונוכרומטי וריהוט, עם בית קפה משולב. הפסלים באדיבות היוצרים.

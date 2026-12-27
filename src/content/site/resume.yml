@@ -1,49 +1,5 @@
-en:
-  cv: /files/theodor-ivanov-cv.pdf
-  handshake: |-
-    When we shake hands on a project, you get a calm person, even on the night before the opening. If something breaks, I look for the reason first and then fix it, quickly and once. I check everything twice and tell you early which part of the plan is risky.
-
-    I treat your budget as if it were my own. I answer messages and talk plainly with artists, curators, suppliers and accountants. I know what I do well, and when it is better to call someone else.
-  experience:
-  - years: 2015–present
-    position: Technical director
-    place: Self-employed
-    text: |-
-      Experience as the lead technical director of art projects with budgets up to $3M.
-      Leading the full production cycle of exhibition development.
-      Strong background in contemporary art and architecture.
-      Experience as both a lead technical director and in collaboration with allied professionals.
-
-      Particularly passionate about taking on projects with emerging artists.
-  - years: 2017–2022
-    position: Technical design manager (part time)
-    place: Polytechnic museum
-    link: https://en.wikipedia.org/wiki/Polytechnic_Museum
-    text: |-
-      Developed technologies for implementing new exhibits for the educational section and temporary installations.
-
-      Contributed as an inhouse science-artist for several public projects.
-  education:
-  - years: 2011–2015
-    position: Art history and curatorial studies
-    place: Russian University for the Humanities
-    link: https://www.rsuh.ru/en/
-    text: 'I took a course in art history and curatorial work. Also, in 2012, I organized my own workshop for curatorial students with guest speakers: directors of museums and galleries, producers, independent curators and technicians.'
-  - years: 2011–2012
-    position: Contemporary art
-    place: Institute of Contemporary Art Moscow
-    link: https://icamoscow.ru/en/
-    text: Here I got my first contacts with practicing artists and began my career as a technician in the world of contemporary art.
-  - years: 2008–2011
-    position: Social anthropology and cross-cultural studies
-    place: Russian University for the Humanities
-    link: https://www.rsuh.ru/en/
-  languages:
-  - English (fluent)
-  - Hebrew (fluent)
-  - Russian (fluent)
-  - Spanish (basic)
 ru:
+  cv: /files/theodor-ivanov-cv.pdf
   handshake: |-
     Если мы ударили по рукам, вы получаете спокойного человека, даже в ночь перед открытием. Когда что-то ломается, я сначала ищу причину, а потом чиню: быстро и один раз. Всё проверяю дважды и заранее говорю, какая часть плана рискованная.
 
@@ -87,6 +43,50 @@ ru:
   - Английский (свободно)
   - Иврит (свободно)
   - Испанский (базовый)
+en:
+  handshake: |-
+    When we shake hands on a project, you get a calm person, even on the night before the opening. If something breaks, I look for the reason first and then fix it, quickly and once. I check everything twice and tell you early which part of the plan is risky.
+
+    I treat your budget as if it were my own. I answer messages and talk plainly with artists, curators, suppliers and accountants. I know what I do well, and when it is better to call someone else.
+  experience:
+  - years: 2015–present
+    position: Technical director
+    place: Self-employed
+    text: |-
+      Experience as the lead technical director of art projects with budgets up to $3M.
+      Leading the full production cycle of exhibition development.
+      Strong background in contemporary art and architecture.
+      Experience as both a lead technical director and in collaboration with allied professionals.
+
+      Particularly passionate about taking on projects with emerging artists.
+  - years: 2017–2022
+    position: Technical design manager (part time)
+    place: Polytechnic museum
+    link: https://en.wikipedia.org/wiki/Polytechnic_Museum
+    text: |-
+      Developed technologies for implementing new exhibits for the educational section and temporary installations.
+
+      Contributed as an inhouse science-artist for several public projects.
+  education:
+  - years: 2011–2015
+    position: Art history and curatorial studies
+    place: Russian University for the Humanities
+    link: https://www.rsuh.ru/en/
+    text: 'I took a course in art history and curatorial work. Also, in 2012, I organized my own workshop for curatorial students with guest speakers: directors of museums and galleries, producers, independent curators and technicians.'
+  - years: 2011–2012
+    position: Contemporary art
+    place: Institute of Contemporary Art Moscow
+    link: https://icamoscow.ru/en/
+    text: Here I got my first contacts with practicing artists and began my career as a technician in the world of contemporary art.
+  - years: 2008–2011
+    position: Social anthropology and cross-cultural studies
+    place: Russian University for the Humanities
+    link: https://www.rsuh.ru/en/
+  languages:
+  - English (fluent)
+  - Hebrew (fluent)
+  - Russian (fluent)
+  - Spanish (basic)
 he:
   handshake: |-
     כשאנחנו לוחצים ידיים על פרויקט, אתם מקבלים אדם רגוע, גם בלילה שלפני הפתיחה. אם משהו מתקלקל, אני קודם מחפש את הסיבה ורק אז מתקן: מהר ופעם אחת. אני בודק הכול פעמיים ואומר מראש איזה חלק בתוכנית כרוך בסיכון.

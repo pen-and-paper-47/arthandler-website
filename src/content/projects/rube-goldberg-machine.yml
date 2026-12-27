@@ -1,19 +1,3 @@
-en:
-  order: 11
-  title: Rube Goldberg machine
-  role: Full production
-  text: |-
-    This machine was commissioned by the Rukami Festival, an event for young engineers, which is why this project is so unlike the others; here all the complexity is turned outward instead of being decorated with beautiful cladding.
-
-    This project was born out of a request to do something big and unusual. It turned out to be personal — a metaphor for the journey of a young man in the pursuit of knowledge through doubt and failure.
-
-    I called two amazing professionals to work on this project. Because each of them put their unique skills into the project, we were able to convey this story through the work of the machine.
-  credits: |-
-    Manufacturer: Alexey Ivanchenko
-    Narrator: Nastassja Popova
-  videos:
-    - file: /video/goldberg-machine.mp4
-      poster: /src/assets/projects/rube-goldberg-machine-video.webp
 ru:
   order: 11
   title: Машина Руба Голдберга
@@ -27,6 +11,22 @@ ru:
   credits: |-
     Производитель: Алексей Иванченко
     Сценарист: Настасья Попова
+  videos:
+    - file: /video/goldberg-machine.mp4
+      poster: /src/assets/projects/rube-goldberg-machine-video.webp
+en:
+  order: 11
+  title: Rube Goldberg machine
+  role: Full production
+  text: |-
+    This machine was commissioned by the Rukami Festival, an event for young engineers, which is why this project is so unlike the others; here all the complexity is turned outward instead of being decorated with beautiful cladding.
+
+    This project was born out of a request to do something big and unusual. It turned out to be personal — a metaphor for the journey of a young man in the pursuit of knowledge through doubt and failure.
+
+    I called two amazing professionals to work on this project. Because each of them put their unique skills into the project, we were able to convey this story through the work of the machine.
+  credits: |-
+    Manufacturer: Alexey Ivanchenko
+    Narrator: Nastassja Popova
 he:
   order: 11
   title: מכונת רוב גולדברג

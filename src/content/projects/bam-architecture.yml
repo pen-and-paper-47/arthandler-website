@@ -1,6 +1,6 @@
-en:
+ru:
   order: 4
-  title: BAM Architecture
+  title: Архитектура БАМ
   photos:
     - /src/assets/projects/bam-architecture-01.webp
     - /src/assets/projects/bam-architecture-02.webp
@@ -10,19 +10,6 @@ en:
     - /src/assets/projects/bam-architecture-c6afb7f48019.webp
     - /src/assets/projects/bam-architecture-fe3589116945.webp
     - /src/assets/projects/bam-architecture-24e62ad2a4aa.webp
-  role: Full production
-  text: This project had many different finished curved surfaces and some good lighting tasks.
-  credits: |-
-    Curator: Mark Akopian
-    Architect: Darya Kiselnikova
-    Production: Me
-    Technical design: Igor Kudryavtsev
-    Photo: Zhenya Zhulanova
-  year: ''
-  videos: []
-ru:
-  order: 4
-  title: Архитектура БАМ
   role: Полный производственный цикл
   text: В этом проекте было много различных готовых изогнутых поверхностей и несколько интересных задач по освещению.
   credits: |-
@@ -31,6 +18,19 @@ ru:
     Производство: Я
     Технический дизайн: Игорь Кудрявцев
     Фото: Женя Жуланова
+  year: ''
+  videos: []
+en:
+  order: 4
+  title: BAM Architecture
+  role: Full production
+  text: This project had many different finished curved surfaces and some good lighting tasks.
+  credits: |-
+    Curator: Mark Akopian
+    Architect: Darya Kiselnikova
+    Production: Me
+    Technical design: Igor Kudryavtsev
+    Photo: Zhenya Zhulanova
 he:
   order: 4
   title: הארכיטקטורה של מסילת באיקל–אמור

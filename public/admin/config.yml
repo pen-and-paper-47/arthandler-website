@@ -25,10 +25,15 @@ slug:
   encoding: ascii
   clean_accents: true
 
+# Русский главный: на нём открывается каждый проект, под ним лежат фото, видео и всё, что не переводится.
+# Остальные языки заполняет кнопка «Перевести на другие языки», её код в admin/translate.js.
 i18n:
   structure: single_file
-  locales: [en, ru, he]
-  default_locale: en
+  locales: [ru, en, he]
+  default_locale: ru
+
+# Одна колонка, язык выбирается переключателем над ней
+editor: { preview: false, second_pane: false }
 
 collections:
   - name: projects
@@ -42,12 +47,11 @@ collections:
     create: true
     reorder: true
     i18n: true
-    slug: '{{title}}'
+    slug: '{{title | english}}'
     summary: '{{title}}'
     preview_path: '#{{slug}}'
-    editor: { preview: false }
     fields:
-      - { name: title, label: Название, widget: string, i18n: true, required: [en], hint: Английское название обязательно — из него получается ссылка на проект. }
+      - { name: title, label: Название, widget: string, i18n: true, required: [ru], hint: 'Ссылка на проект получается из английского названия, поэтому перед первым сохранением нажмите «Перевести на другие языки».' }
       - name: photos
         label: Фото
         widget: image
@@ -58,7 +62,7 @@ collections:
         public_folder: /src/assets/projects
         # Имя файла = имя проекта + случайный хвост, чтобы IMG_0001.jpg из разных проектов не перепутались
         media_libraries: { default: { config: { filename_template: '{{slug}}-{{uuid_short}}', transformations: *compress } } }
-      - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Full production, default_localized: { ru: Полный производственный цикл, he: הפקה מלאה } }
+      - { name: role, label: Роль, widget: string, i18n: true, required: false, default: Полный производственный цикл, default_localized: { en: Full production, he: הפקה מלאה } }
       - { name: text, label: Описание, widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
       - { name: credits, label: Участники, widget: text, i18n: true, required: false, hint: 'По одному на строку: «Художник: Ирина Корина», «Фото: Женя Жуланова».' }
       - { name: year, label: Год, widget: string, required: false }
@@ -86,7 +90,6 @@ singletons:
     icon: home
     file: /src/content/site/home.yml
     i18n: true
-    editor: { preview: false }
     fields:
       - { name: greeting, label: Приветствие, widget: string, i18n: true }
       - { name: lead, label: Подзаголовок, widget: string, i18n: true }
@@ -102,7 +105,6 @@ singletons:
     icon: badge
     file: /src/content/site/resume.yml
     i18n: true
-    editor: { preview: false }
     fields:
       - { name: cv, label: Файл резюме (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files }
       - { name: handshake, label: Моё рукопожатие, hint: 'Отдельная стена перед резюме. Если оставить пустым, её не будет.', widget: richtext, i18n: true, required: false, buttons: [bold, italic, link], editor_components: [], modes: [rich_text] }
@@ -117,7 +119,8 @@ singletons:
           - { name: years, label: Годы, widget: string, i18n: true }
           - { name: position, label: Должность или специальность, widget: string, i18n: true }
           - { name: place, label: Место, widget: string, i18n: true, required: false }
-          - { name: link, label: Ссылка, widget: string, i18n: true, required: false }
+          # Ссылка общая для всех языков, пока в языке нет своей. Заодно админка держит списки парными: место, добавленное на русском, появляется и в остальных
+          - { name: link, label: Ссылка, widget: string, i18n: duplicate_if_empty, required: false }
           - { name: text, label: Описание, widget: text, i18n: true, required: false }
       - name: education
         label: Образование
@@ -133,7 +136,6 @@ singletons:
     icon: mail
     file: /src/content/site/contact.yml
     i18n: true
-    editor: { preview: false }
     fields:
       - { name: title, label: Заголовок, widget: string, i18n: true }
       - { name: phone, label: Телефон, widget: string }
@@ -146,8 +148,7 @@ singletons:
     label: Вид из России
     icon: visibility
     file: /src/content/site/russia.yml
-    i18n: { locales: [en, ru] }
-    editor: { preview: false }
+    i18n: { locales: [ru, en] }
     fields:
       - { name: name, label: Имя, widget: string, i18n: true, required: false, hint: 'Посетители из России видят это имя, телефон и резюме вместо обычных. Версия на иврите и ссылки на LinkedIn, Facebook и Instagram для них скрыты.' }
       - { name: phone, label: Телефон, widget: string, required: false }
@@ -157,7 +158,6 @@ singletons:
     icon: gavel
     file: /src/content/site/legal.yml
     i18n: true
-    editor: { preview: false }
     fields:
       - { name: title, label: Заголовок, widget: string, i18n: true }
       - { name: text, label: Текст, widget: richtext, i18n: true, modes: [rich_text], editor_components: [] }
@@ -166,7 +166,6 @@ singletons:
     icon: shield_person
     file: /src/content/site/privacy.yml
     i18n: true
-    editor: { preview: false }
     fields:
       - { name: title, label: Заголовок, widget: string, i18n: true }
       - { name: text, label: Текст, widget: richtext, i18n: true, modes: [rich_text], editor_components: [] }

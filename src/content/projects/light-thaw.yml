@@ -1,6 +1,6 @@
-en:
+ru:
   order: 5
-  title: Light Thaw
+  title: Светлая Оттепель
   photos:
     - /src/assets/projects/light-thaw-01.webp
     - /src/assets/projects/light-thaw-02.webp
@@ -20,20 +20,6 @@ en:
     - /src/assets/projects/light-thaw-16.webp
     - /src/assets/projects/light-thaw-17.webp
     - /src/assets/projects/light-thaw-18.webp
-  role: Full production
-  text: |-
-    I took this project to heart. Working on it brought me in touch with the artifacts of the famous student design bureau Prometheus and with the people who maintain and restore these unique objects.
-
-    In our work with the space we tried to convey the feel of this engineering school through the materials and the background light.
-  credits: |-
-    Curator: Kirill Maevsky
-    Manufacturing: Igor Kudryavtsev
-    Electromechanics: Evgeny Klimin
-    Audio engineer: Petr Smirnov
-    Lighting: Anastasia Golovanova
-ru:
-  order: 5
-  title: Светлая Оттепель
   role: Полный производственный цикл
   text: |-
     Этот проект я воспринял близко к сердцу, при работе над ним мне удалось соприкоснуться с артефактами знаменитого студенческого КБ «Прометей» и познакомиться с людьми, которые поддерживают и реставрируют эти уникальные предметы.
@@ -45,6 +31,20 @@ ru:
     Электромеханика: Евгений Климин
     Аудиоинженер: Петр Смирнов
     Свет: Анастасия Голованова
+en:
+  order: 5
+  title: Light Thaw
+  role: Full production
+  text: |-
+    I took this project to heart. Working on it brought me in touch with the artifacts of the famous student design bureau Prometheus and with the people who maintain and restore these unique objects.
+
+    In our work with the space we tried to convey the feel of this engineering school through the materials and the background light.
+  credits: |-
+    Curator: Kirill Maevsky
+    Manufacturing: Igor Kudryavtsev
+    Electromechanics: Evgeny Klimin
+    Audio engineer: Petr Smirnov
+    Lighting: Anastasia Golovanova
 he:
   order: 5
   title: ההפשרה המוארת

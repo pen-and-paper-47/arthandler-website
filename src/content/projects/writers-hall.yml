@@ -1,23 +1,23 @@
-en:
+ru:
   order: 7
-  title: Pop-up in Writer's hall
+  title: Андрей Вознесенский — Ностальгия по настоящему
   photos:
     - /src/assets/projects/writers-hall-01.webp
     - /src/assets/projects/writers-hall-02.webp
     - /src/assets/projects/writers-hall-03.webp
-  role: Full production
-  text: Nice pop-up project with unusual application of concrete formwork stands.
-  credits: |-
-    Architect: Dmitry Khvorostov
-    Technical design and production: Me
-ru:
-  order: 7
-  title: Андрей Вознесенский — Ностальгия по настоящему
   role: Полный производственный цикл
   text: Изящный поп-ап проект с оригинальным применением стоек для бетонной опалубки.
   credits: |-
     Архитектор: Дмитрий Хворостов
     Технический дизайн и производство: Я
+en:
+  order: 7
+  title: Pop-up in Writer's hall
+  role: Full production
+  text: Nice pop-up project with unusual application of concrete formwork stands.
+  credits: |-
+    Architect: Dmitry Khvorostov
+    Technical design and production: Me
 he:
   order: 7
   title: פופ־אפ באולם הסופרים

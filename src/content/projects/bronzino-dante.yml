@@ -1,6 +1,6 @@
-en:
+ru:
   order: 3
-  title: Bronzino — Allegorical Portrait of Dante
+  title: Бронзино — Аллегорический портрет Данте
   photos:
     - /src/assets/projects/bronzino-dante-07.webp
     - /src/assets/projects/bronzino-dante-03.webp
@@ -12,21 +12,6 @@ en:
     - /src/assets/projects/bronzino-dante-17b5e8898c7c.webp
     - /src/assets/projects/bronzino-dante-1a3bd1578da6.webp
     - /src/assets/projects/bronzino-dante-e08aaa8fe66d.webp
-  role: Full production
-  text: |-
-    I made some modest but elegant display cases for vintage books and Renaissance portraiture. Tidy accents are given here by layered vinyl applications with different textures, and the graphics are authentically printed directly onto the walls.
-
-    All the enclosures were produced and maintained within the requirements of preventive conservation.
-  credits: |-
-    Artist: Agnolo Bronzino
-    Curator: Viktoria Markowa
-    Architect: Anna Kamenskih
-    Manufacturing: Igor Kudryavtsev
-  year: ''
-  videos: []
-ru:
-  order: 3
-  title: Бронзино — Аллегорический портрет Данте
   role: Полный производственный цикл
   text: |-
     Я сделал несколько скромных, но элегантных витрин для старинных книг и портрета эпохи Возрождения кисти Бронзино. Аккуратные акценты здесь расставлены многослойными виниловыми аппликациями с различной текстурой, а графика аутентично напечатана прямо на стенах.
@@ -37,6 +22,21 @@ ru:
     Кураторка: Виктория Маркова
     Архитекторка: Анна Каменских
     Производство: Игорь Кудрявцев
+  year: ''
+  videos: []
+en:
+  order: 3
+  title: Bronzino — Allegorical Portrait of Dante
+  role: Full production
+  text: |-
+    I made some modest but elegant display cases for vintage books and Renaissance portraiture. Tidy accents are given here by layered vinyl applications with different textures, and the graphics are authentically printed directly onto the walls.
+
+    All the enclosures were produced and maintained within the requirements of preventive conservation.
+  credits: |-
+    Artist: Agnolo Bronzino
+    Curator: Viktoria Markowa
+    Architect: Anna Kamenskih
+    Manufacturing: Igor Kudryavtsev
 he:
   order: 3
   title: 'ברונזינו: דיוקן אלגורי של דנטה'

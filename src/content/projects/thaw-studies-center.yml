@@ -1,6 +1,6 @@
-en:
+ru:
   order: 6
-  title: Thaw Studies Center
+  title: Центр изучения оттепели
   photos:
     - /src/assets/projects/thaw-studies-center-01.webp
     - /src/assets/projects/thaw-studies-center-02.webp
@@ -15,6 +15,18 @@ en:
     - /src/assets/projects/thaw-studies-center-11.webp
     - /src/assets/projects/thaw-studies-center-12.webp
     - /src/assets/projects/thaw-studies-center-13.webp
+  role: Полный производственный цикл
+  text: |-
+    Оттепель — общепринятое название периода смягчённой советской внутренней политики в 60-е годы.
+
+    Для этого проекта я спроектировал и изготовил модульный набор витрин, вдохновлённый модернистским дизайном 60-х, с множеством приятных кастомных деталей. Набор экспонировался в ряде выставок.
+  credits: |-
+    Концепция: Кирилл Благодатских
+    Технический дизайн: Я
+    Производство: Игорь Кудрявцев
+en:
+  order: 6
+  title: Thaw Studies Center
   role: Full production
   text: |-
     The Thaw is the generally accepted name for a period of more relaxed Soviet domestic policy in the 60s.
@@ -25,18 +37,6 @@ en:
     Technical design: Me
     Production: Me
     Manufacturing: Igor Kudryavtsev
-ru:
-  order: 6
-  title: Центр изучения оттепели
-  role: Полный производственный цикл
-  text: |-
-    Оттепель — общепринятое название периода смягчённой советской внутренней политики в 60-е годы.
-
-    Для этого проекта я спроектировал и изготовил модульный набор витрин, вдохновлённый модернистским дизайном 60-х, с множеством приятных кастомных деталей. Набор экспонировался в ряде выставок.
-  credits: |-
-    Концепция: Кирилл Благодатских
-    Технический дизайн: Я
-    Производство: Игорь Кудрявцев
 he:
   order: 6
   title: המרכז לחקר ההפשרה

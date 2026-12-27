@@ -1,6 +1,6 @@
-en:
+ru:
   order: 9
-  title: 'Habitat for Life: City and Water'
+  title: 'Среда обитания для жизни: город и вода'
   photos:
     - /src/assets/projects/habitat-for-life-01.webp
     - /src/assets/projects/habitat-for-life-02.webp
@@ -13,20 +13,6 @@ en:
     - /src/assets/projects/habitat-for-life-09.webp
     - /src/assets/projects/habitat-for-life-10.webp
     - /src/assets/projects/habitat-for-life-11.webp
-  role: Technical director
-  text: |-
-    In this project I acted as technical director, i.e. I coordinated the work of the developers and technical contractors, and in critical cases I acted as a reserve force to eliminate problems. Throughout the project, I was involved in the development of technical solutions and provided logistics and quality control.
-
-    The stand was set up as part of a forum for the exchange of experience between authorities, architects, urbanists and citizens, organized by one of the largest mortgage banks.
-  credits: |-
-    Architect: Planet 9
-    Producer: Simpateka Entertainment Group
-    AV: BSS Group
-    Development: Art Drive
-    Photo: Julia Zaharova
-ru:
-  order: 9
-  title: 'Среда обитания для жизни: город и вода'
   role: Технический директор
   text: |-
     В данном проекте я выступал в роли технического директора, т.е. координировал работу застройщиков и технических подрядчиков, а в критических случаях выступал резервной силой для устранения неполадок. На протяжении всего проекта я занимался разработкой технических решений, обеспечивал логистику и контроль качества.
@@ -38,6 +24,20 @@ ru:
     АВ: Группа BSS
     Разработка: Арт Драйв
     Фото: Юлия Захарова
+en:
+  order: 9
+  title: 'Habitat for Life: City and Water'
+  role: Technical director
+  text: |-
+    In this project I acted as technical director, i.e. I coordinated the work of the developers and technical contractors, and in critical cases I acted as a reserve force to eliminate problems. Throughout the project, I was involved in the development of technical solutions and provided logistics and quality control.
+
+    The stand was set up as part of a forum for the exchange of experience between authorities, architects, urbanists and citizens, organized by one of the largest mortgage banks.
+  credits: |-
+    Architect: Planet 9
+    Producer: Simpateka Entertainment Group
+    AV: BSS Group
+    Development: Art Drive
+    Photo: Julia Zaharova
 he:
   order: 9
   title: 'סביבת חיים: עיר ומים'

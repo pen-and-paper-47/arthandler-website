@@ -1,22 +1,11 @@
-en:
+ru:
   order: 8
-  title: Installation of the sculpture
+  title: Установка скульптуры
   photos:
     - /src/assets/projects/sculpture-installation-01.webp
     - /src/assets/projects/sculpture-installation-02.webp
     - /src/assets/projects/sculpture-installation-03.webp
     - /src/assets/projects/sculpture-installation-04.webp
-  role: Technical director
-  text: In this project, I was responsible for preparing the design for the sculpture installation, site selection, production of the foundation slab, and installation of the sculpture. I coordinated the sculpture manufacturer, the operating company, the construction and design organizations.
-  credits: |-
-    Artist: Dmitri Aske
-    Curator: Sabina Chagina (Winzavod CCA)
-    Producer: Julia Vasilenko
-    Manufacturing: Basebeauty
-    Photo: Dmitri Aske
-ru:
-  order: 8
-  title: Установка скульптуры
   role: Технический директор
   text: В этом проекте я отвечал за подготовку проекта установки скульптуры, выбор места, изготовление фундаментной плиты и монтаж скульптуры. Я координировал работу производителя скульптуры, эксплуатирующей компании, строительной и проектной организаций.
   credits: |-
@@ -25,6 +14,17 @@ ru:
     Продюсер: Юлия Василенко
     Производство: Basebeauty
     Фото: Дмитрий Аске
+en:
+  order: 8
+  title: Installation of the sculpture
+  role: Technical director
+  text: In this project, I was responsible for preparing the design for the sculpture installation, site selection, production of the foundation slab, and installation of the sculpture. I coordinated the sculpture manufacturer, the operating company, the construction and design organizations.
+  credits: |-
+    Artist: Dmitri Aske
+    Curator: Sabina Chagina (Winzavod CCA)
+    Producer: Julia Vasilenko
+    Manufacturing: Basebeauty
+    Photo: Dmitri Aske
 he:
   order: 8
   title: הצבת הפסל

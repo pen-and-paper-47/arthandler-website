@@ -17,6 +17,7 @@ const HELPER = config.backend.base_url; // посредник для кнопк�
 const GEMINI = 'https://generativelanguage.googleapis.com'; // переводчик, если владелец ввёл к нему ключ
 const ALLOWED = [HELPER, GEMINI, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
 const PROJECTS = 'src/content/projects';
+const MAIN = config.i18n.default_locale; // на нём открывается каждая форма, под ним лежат фото
 // Чем должно редактироваться поле каждого типа; если новая версия его не понимает, такого элемента в форме не будет
 const CONTROLS = { string: 'input', number: 'input', text: 'textarea', richtext: '[contenteditable=true]', image: 'input[type=file]', file: 'input[type=file]', list: '[role=group]' };
 
@@ -66,20 +67,22 @@ const ANSWER = `<script>
   addEventListener('message', (e) => opener.postMessage('authorization:github:success:{"token":"check","provider":"github"}', e.origin));
   opener.postMessage('authorizing:github', '*');
 </script>`;
-// Первая модель присылает пустой ответ, следующие переводят
+// Выбранная модель присылает пустой ответ, запасная переводит
+const TITLE = { ru: 'Комната тишины', en: 'Silent room', he: 'חדר השקט' };
 const gemini = (route, url) => {
   const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
   if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-  asked.push(url.pathname.match(/models\/([^:]+)/)[1]);
-  const texts = JSON.parse(route.request().postDataJSON().contents[0].parts[0].text.match(/^\[.*\]$/m)[0]);
-  const text = JSON.stringify(asked.length > 1 ? texts.map((t) => `${t}, translated`) : []);
+  const model = url.pathname.match(/models\/([^:]+)/)[1];
+  asked.push(model);
+  const { system_instruction: { parts: [{ text: rules }] }, contents: [{ parts: [{ text: jobs }] }] } = route.request().postDataJSON();
+  const text = JSON.stringify(model === 'gemini-3.8-flash' ? [] : JSON.parse(jobs).map((job) => (job.text === TITLE.ru ? TITLE[/to English/.test(rules) ? 'en' : 'he'] : `${job.text}?`)));
   return route.fulfill({ headers, json: { candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] } });
 };
 const say = (text) => console.log(`✓ ${text}`);
 const open = async (hashPath, { fields }) => {
   await page.goto(`${COPY}/admin/#${hashPath}`);
   for (const { name, widget } of fields) {
-    await page.locator(`[data-locale="en"] [data-key-path="${name}"] ${CONTROLS[widget]}`).first().waitFor({ state: 'attached' })
+    await page.locator(`[data-locale="${MAIN}"] [data-key-path="${name}"] ${CONTROLS[widget]}`).first().waitFor({ state: 'attached' })
       .catch(() => { throw new Error(`в форме ${hashPath} нет поля «${name}» (${widget})`); });
   }
 };
@@ -124,15 +127,15 @@ try {
   await page.getByRole('button', { name: /локальн/i }).click();
   const slugs = (await readdir(PROJECTS)).filter((f) => f.endsWith('.yml')).map((f) => f.slice(0, -4));
   const data = Object.fromEntries(await Promise.all(slugs.map(async (s) => [s, parse(await readFile(`${PROJECTS}/${s}.yml`, 'utf8'))])));
-  for (const s of slugs) await page.getByText(data[s].en.title, { exact: true }).first().waitFor();
-  const onSite = [...(await readFile('dist/index.html', 'utf8')).matchAll(/<section class="wall[^"]*" id="([^"]+)"/g)].map(([, s]) => data[s].en.title);
+  for (const s of slugs) await page.getByText(data[s][MAIN].title, { exact: true }).first().waitFor();
+  const onSite = [...(await readFile('dist/index.html', 'utf8')).matchAll(/<section class="wall[^"]*" id="([^"]+)"/g)].map(([, s]) => data[s][MAIN].title);
   const inList = (await page.getByRole('row').allInnerTexts()).map((row) => row.split('\n').map((line) => line.trim()).find((line) => onSite.includes(line)));
   assert.deepEqual(inList, onSite, 'проекты в списке админки идут не в том порядке, что на сайте');
   say('порядок проектов в админке и на сайте один и тот же');
   const form = config.collections.find((c) => c.name === 'projects');
   for (const s of slugs) {
     await open(`/collections/projects/entries/${s}`, form);
-    await page.waitForFunction((title) => document.querySelector('[data-locale="en"] [data-key-path="title"] input')?.value === title, data[s].en.title);
+    await page.waitForFunction(([main, title]) => document.querySelector(`[data-locale="${main}"] [data-key-path="title"] input`)?.value === title, [MAIN, data[s][MAIN].title]);
   }
   say(`проектов в списке: ${slugs.length}, все открываются, поля на месте`);
   for (const p of config.singletons) await open(`/collections/_singletons/entries/${p.name}`, p);
@@ -142,24 +145,35 @@ try {
   await page.frameLocator('iframe').getByRole('button', { name: /GitHub/ }).waitFor();
   say('статистика открывается из меню админки');
 
-  // 4. Перевод с русского: пустой ответ первой модели заменяет вторая. Этот проект не сохраняется
+  // 4. Новый проект: пишем по-русски, одна кнопка заполняет остальные языки, ссылка получается из английского названия
   await page.goto(`${COPY}/admin/#/collections/projects/new`);
-  await page.locator('[data-locale="ru"] [data-key-path="title"] input').fill('Комната тишины');
-  await page.getByRole('button', { name: 'Перевести', exact: true }).first().click();
-  await page.getByRole('menuitem', { name: /Русский/ }).click();
-  await page.waitForFunction(() => document.querySelector('[data-locale="en"] [data-key-path="title"] input').value === 'Комната тишины, translated')
-    .catch(() => { throw new Error(`перевод не попал в английское поле, запросы ушли к моделям: ${asked}`); });
-  assert.equal(asked.length, 2, `запросов на перевод ${asked.length}, а должно быть два: ${asked}`);
-  say(`перевод с русского работает, запасная модель тоже: ${asked.join(' → ')}`);
+  await page.locator(`[data-locale="${MAIN}"] [data-key-path="title"] input`).fill(TITLE.ru);
+  await page.getByRole('button', { name: 'Перевести на другие языки' }).click();
+  await page.getByText(/^Готово/).waitFor();
+  for (const locale of ['en', 'he', MAIN]) {
+    await page.locator(`#first-pane-header [role="radio"][value="${locale}"]`).click();
+    await page.waitForFunction(([l, title]) => document.querySelector(`[data-locale="${l}"] [data-key-path="title"] input`)?.value === title, [locale, TITLE[locale]])
+      .catch(() => { throw new Error(`на языке ${locale} нет перевода, запросы ушли к моделям: ${asked}`); });
+  }
+  assert.deepEqual(asked, ['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.6-flash'], 'запросы на перевод ушли не туда');
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  const fresh = `${PROJECTS}/silent-room.yml`;
+  await page.waitForFunction(async (parts) => {
+    let dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('repo');
+    const last = parts.pop();
+    for (const part of parts) dir = await dir.getDirectoryHandle(part);
+    return dir.getFileHandle(last).then(async (file) => (await file.getFile()).size > 0, () => false);
+  }, fresh.split('/'), { polling: 500 });
+  say('кнопка «Перевести на другие языки» заполняет английский и иврит, запасная модель выручает');
 
   // 5. Правка: новое название и новое фото
-  const slug = slugs.find((s) => data[s].en.photos?.length);
-  const title = `${data[slug].en.title}, check`;
+  const slug = slugs.find((s) => data[s][MAIN].photos?.length);
+  const title = `${data[slug][MAIN].title}, check`;
   const photo = await sharp({ create: { width: 3200, height: 2000, channels: 3, background: '#7d8a86', noise: { type: 'gaussian', mean: 128, sigma: 20 } } }).jpeg().toBuffer();
   await open(`/collections/projects/entries/${slug}`, form);
-  await page.locator('[data-locale="en"] [data-key-path="title"] input').fill(title);
-  await page.locator('[data-locale="en"] [data-key-path="photos"] input[type=file][multiple]').first().setInputFiles({ name: 'Фото с выставки 1.jpg', mimeType: 'image/jpeg', buffer: photo });
-  await page.waitForFunction((n) => document.querySelectorAll('[data-locale="en"] [data-key-path="photos"] img').length > n, data[slug].en.photos.length);
+  await page.locator(`[data-locale="${MAIN}"] [data-key-path="title"] input`).fill(title);
+  await page.locator(`[data-locale="${MAIN}"] [data-key-path="photos"] input[type=file][multiple]`).first().setInputFiles({ name: 'Фото с выставки 1.jpg', mimeType: 'image/jpeg', buffer: photo });
+  await page.waitForFunction(([main, n]) => document.querySelectorAll(`[data-locale="${main}"] [data-key-path="photos"] img`).length > n, [MAIN, data[slug][MAIN].photos.length]);
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await page.waitForFunction(async ([file, text]) => {
     const get = async (name) => {
@@ -208,12 +222,16 @@ try {
     return [...new Uint8Array(await (await (await dir.getFileHandle(last)).getFile()).arrayBuffer())];
   }, file));
   const changed = [...before].filter(([f, sum]) => after.get(f) !== sum).map(([f]) => f);
-  const added = [...after.keys()].filter((f) => !before.has(f));
+  const news = [...after.keys()].filter((f) => !before.has(f));
+  assert(news.includes(fresh), 'новый проект записан не туда');
+  const { ru, en, he } = parse(String(await read(fresh)));
+  assert.deepEqual([ru.title, en.title, he.title], [TITLE.ru, TITLE.en, TITLE.he], 'новый проект записан неверно');
+  const added = news.filter((f) => f !== fresh);
   assert.deepEqual(changed, [`${PROJECTS}/${slug}.yml`], 'изменились лишние файлы');
   assert.equal(added.length, 1, `новых файлов ${added.length}, а должен быть один: ${added}`);
   const expected = structuredClone(data[slug]);
-  expected.en.title = title;
-  expected.en.photos.push(`/${added[0]}`);
+  expected[MAIN].title = title;
+  expected[MAIN].photos.push(`/${added[0]}`);
   assert.deepEqual(filled(parse(String(await read(changed[0])))), filled(expected), 'в файле проекта изменилось лишнее');
   say(`правка сохраняется точно: ${changed[0]}`);
   const { format, width, height } = await sharp(await read(added[0])).metadata();

@@ -1,37 +1,3 @@
-en:
-  title: Privacy policy
-  text: |-
-    Last updated: 26 December 2026
-
-    This website is the portfolio of Theodor Ivanov (Fedor Ivanov), technical director of exhibitions. I run it myself and I am responsible for the data described here. Questions and requests: [1385179@gmail.com](mailto:1385179@gmail.com).
-
-    ## In short
-
-    The website shows my projects. It has no registration, no forms and no advertising. It sets no cookies of its own and counts visits without names or addresses.
-
-    ## When you visit
-
-    **Server logs.** The website is hosted on GitHub Pages. GitHub records the IP address of every visitor for security. I do not receive these records. More about it: [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-
-    **Language and contacts.** The website picks the language and the contact details by the settings of your browser: its language and time zone. When you choose a language yourself, the browser remembers the choice on your own device. To erase it, clear the data of this website in your browser.
-
-    **Visit statistics.** The website counts visits, so that I know which projects people look at. The counter receives the language of the page, the type of your device, the website you came from, the projects you stopped at and the buttons you pressed. It takes the country and the city from your IP address and does not store the address itself. To count one person once a day, it makes a mark from the address, the browser and the date. The mark is new every day, so tomorrow the counter will not recognise you. I do not pass these numbers on and do not combine them with anything else. The counter runs on a server of [Netlify](https://www.netlify.com/privacy/), which keeps its own server logs, as GitHub does.
-
-    **Video.** Videos are stored on this website and load when you press the play button. There are no third-party players here.
-
-    **Links.** Websites linked from here, such as Calendly, have their own rules. What you enter there is processed by them.
-
-    ## When you contact me
-
-    If you write, call or book a meeting, I receive what you tell me: your name, your contacts and the content of our conversation. I use it to answer you and to work with you. I do not sell it and do not pass it on for advertising. I keep it for as long as our work or the law requires.
-
-    ## Your rights
-
-    You can ask what data about you I have, correct it or have it deleted. Write to [1385179@gmail.com](mailto:1385179@gmail.com). You can also contact the data protection authority in your country.
-
-    ## Changes
-
-    If the website starts to work differently, I will update this page and the date at the top.
 ru:
   title: Политика конфиденциальности
   text: |-
@@ -66,6 +32,40 @@ ru:
     ## Изменения
 
     Если сайт начнёт работать иначе, я обновлю эту страницу и дату вверху.
+en:
+  title: Privacy policy
+  text: |-
+    Last updated: 26 December 2026
+
+    This website is the portfolio of Theodor Ivanov (Fedor Ivanov), technical director of exhibitions. I run it myself and I am responsible for the data described here. Questions and requests: [1385179@gmail.com](mailto:1385179@gmail.com).
+
+    ## In short
+
+    The website shows my projects. It has no registration, no forms and no advertising. It sets no cookies of its own and counts visits without names or addresses.
+
+    ## When you visit
+
+    **Server logs.** The website is hosted on GitHub Pages. GitHub records the IP address of every visitor for security. I do not receive these records. More about it: [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+    **Language and contacts.** The website picks the language and the contact details by the settings of your browser: its language and time zone. When you choose a language yourself, the browser remembers the choice on your own device. To erase it, clear the data of this website in your browser.
+
+    **Visit statistics.** The website counts visits, so that I know which projects people look at. The counter receives the language of the page, the type of your device, the website you came from, the projects you stopped at and the buttons you pressed. It takes the country and the city from your IP address and does not store the address itself. To count one person once a day, it makes a mark from the address, the browser and the date. The mark is new every day, so tomorrow the counter will not recognise you. I do not pass these numbers on and do not combine them with anything else. The counter runs on a server of [Netlify](https://www.netlify.com/privacy/), which keeps its own server logs, as GitHub does.
+
+    **Video.** Videos are stored on this website and load when you press the play button. There are no third-party players here.
+
+    **Links.** Websites linked from here, such as Calendly, have their own rules. What you enter there is processed by them.
+
+    ## When you contact me
+
+    If you write, call or book a meeting, I receive what you tell me: your name, your contacts and the content of our conversation. I use it to answer you and to work with you. I do not sell it and do not pass it on for advertising. I keep it for as long as our work or the law requires.
+
+    ## Your rights
+
+    You can ask what data about you I have, correct it or have it deleted. Write to [1385179@gmail.com](mailto:1385179@gmail.com). You can also contact the data protection authority in your country.
+
+    ## Changes
+
+    If the website starts to work differently, I will update this page and the date at the top.
 he:
   title: מדיניות פרטיות
   text: |-
