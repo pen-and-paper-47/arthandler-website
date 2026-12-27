@@ -14,7 +14,8 @@ const LIVE = 'https://www.arthandler.online';
 const COPY = 'http://localhost:4321'; // вместо GitHub админка умеет работать с папкой, но только на localhost
 const config = parse(await readFile('public/admin/config.yml', 'utf8'), { merge: true });
 const HELPER = config.backend.base_url; // посредник для кнопки «Войти через GitHub», его код в папке helper
-const ALLOWED = [HELPER, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
+const GEMINI = 'https://generativelanguage.googleapis.com'; // переводчик, если владелец ввёл к нему ключ
+const ALLOWED = [HELPER, GEMINI, 'https://api.github.com', 'https://www.githubstatus.com']; // больше ни к кому она обращаться не должна
 const PROJECTS = 'src/content/projects';
 // Чем должно редактироваться поле каждого типа; если новая версия его не понимает, такого элемента в форме не будет
 const CONTROLS = { string: 'input', number: 'input', text: 'textarea', richtext: '[contenteditable=true]', image: 'input[type=file]', file: 'input[type=file]', list: '[role=group]' };
@@ -34,6 +35,7 @@ const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const strangers = new Set();
 const crashes = [];
+const asked = []; // к каким моделям Gemini уходил перевод
 page.on('pageerror', (e) => crashes.push(String(e)));
 
 // Сервер не нужен: сайт отдаётся прямо из dist, копия материалов из рабочей папки, остальной интернет закрыт
@@ -42,6 +44,7 @@ await context.route('**/*', async (route) => {
   if (url.origin !== LIVE && url.origin !== COPY) {
     if (!ALLOWED.includes(url.origin)) strangers.add(url.origin);
     if (url.origin === HELPER) return route.fulfill({ contentType: 'text/html', body: ANSWER });
+    if (url.origin === GEMINI) return gemini(route, url);
     return route.abort();
   }
   const name = decodeURIComponent(url.pathname);
@@ -63,6 +66,15 @@ const ANSWER = `<script>
   addEventListener('message', (e) => opener.postMessage('authorization:github:success:{"token":"check","provider":"github"}', e.origin));
   opener.postMessage('authorizing:github', '*');
 </script>`;
+// Первая модель присылает пустой ответ, следующие переводят
+const gemini = (route, url) => {
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+  asked.push(url.pathname.match(/models\/([^:]+)/)[1]);
+  const texts = JSON.parse(route.request().postDataJSON().contents[0].parts[0].text.match(/^\[.*\]$/m)[0]);
+  const text = JSON.stringify(asked.length > 1 ? texts.map((t) => `${t}, translated`) : []);
+  return route.fulfill({ headers, json: { candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] } });
+};
 const say = (text) => console.log(`✓ ${text}`);
 const open = async (hashPath, { fields }) => {
   await page.goto(`${COPY}/admin/#${hashPath}`);
@@ -103,6 +115,7 @@ try {
       await out.close();
     }
   }, files);
+  await page.evaluate((prefs) => localStorage.setItem('sveltia-cms.prefs', prefs), JSON.stringify({ apiKeys: { 'google-ai': `AIza${'x'.repeat(35)}` }, defaultTranslationService: 'google-ai', defaultTranslationModel: 'gemini-3.8-flash' }));
   const before = new Map();
   for (const file of files) before.set(file, hash(await readFile(file)));
 
@@ -129,7 +142,17 @@ try {
   await page.frameLocator('iframe').getByRole('button', { name: /GitHub/ }).waitFor();
   say('статистика открывается из меню админки');
 
-  // 4. Правка: новое название и новое фото
+  // 4. Перевод с русского: пустой ответ первой модели заменяет вторая. Этот проект не сохраняется
+  await page.goto(`${COPY}/admin/#/collections/projects/new`);
+  await page.locator('[data-locale="ru"] [data-key-path="title"] input').fill('Комната тишины');
+  await page.getByRole('button', { name: 'Перевести', exact: true }).first().click();
+  await page.getByRole('menuitem', { name: /Русский/ }).click();
+  await page.waitForFunction(() => document.querySelector('[data-locale="en"] [data-key-path="title"] input').value === 'Комната тишины, translated')
+    .catch(() => { throw new Error(`перевод не попал в английское поле, запросы ушли к моделям: ${asked}`); });
+  assert.equal(asked.length, 2, `запросов на перевод ${asked.length}, а должно быть два: ${asked}`);
+  say(`перевод с русского работает, запасная модель тоже: ${asked.join(' → ')}`);
+
+  // 5. Правка: новое название и новое фото
   const slug = slugs.find((s) => data[s].en.photos?.length);
   const title = `${data[slug].en.title}, check`;
   const photo = await sharp({ create: { width: 3200, height: 2000, channels: 3, background: '#7d8a86', noise: { type: 'gaussian', mean: 128, sigma: 20 } } }).jpeg().toBuffer();
@@ -155,7 +178,7 @@ try {
     }
   }, [`${PROJECTS}/${slug}.yml`, title], { polling: 500 });
 
-  // 5. Изменилось только то, что меняли. Снимок папки берётся, когда запись закончилась: два раза подряд одно и то же
+  // 6. Изменилось только то, что меняли. Снимок папки берётся, когда запись закончилась: два раза подряд одно и то же
   const list = () => page.evaluate(async () => {
     const found = [];
     const visit = async (dir, prefix) => {
@@ -197,7 +220,7 @@ try {
   assert.deepEqual({ format, width, height }, { format: 'webp', width: 2400, height: 1500 }, 'фото сжалось не так, как настроено');
   say(`фото сжимается: ${added[0]}`);
 
-  // 6. Ни чужих серверов, ни сбоев
+  // 7. Ни чужих серверов, ни сбоев
   assert.deepEqual([...strangers], [], 'админка обращается к чужим серверам');
   assert.deepEqual(crashes, [], 'в программе были сбои');
   say('чужих серверов и сбоев нет');
