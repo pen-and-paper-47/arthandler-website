@@ -103,6 +103,7 @@ button.addEventListener('click', async () => {
   const list = (names) => names.map((name) => TO[name]).join(' и ');
   if (failed.length) tell(`${ready.length ? `Готов только ${list(ready)}. Остальное перевести` : 'Перевести'} не получилось.\n${failed.join('\n')}`, true);
   else if (ready.length) tell(`Готово: ${list(ready)}. Посмотрите перевод на вкладках сверху и сохраните.`);
+  else if (draft.isNew && !others.some((locale) => full(draft.currentValues[locale].title))) tell('Сначала напишите название и текст по-русски, потом нажмите эту кнопку.');
   else tell('Всё уже переведено. Чтобы перевести какое-то поле заново, сотрите в нём перевод и нажмите кнопку ещё раз.');
 });
 
